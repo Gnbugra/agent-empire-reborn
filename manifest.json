@@ -1,0 +1,15 @@
+{
+  "name": "Agent Empire Reborn v2.4",
+  "short_name": "Agent v2.4",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

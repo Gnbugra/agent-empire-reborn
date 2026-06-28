@@ -1,0 +1,70 @@
+Agent Empire Reborn
+
+
+v2 Güncellemesi:
+- Görevler ekranı eklendi.
+- Görev ödülleri: para + itibar.
+- Kariyer akışı daha net oldu.
+- İlk oyuncu, 3 oyuncu, ilk teklif, ilk sponsor, ofis yükseltme, personel alma, akademi oyuncusu ve 1M kasa hedefleri eklendi.
+- Eski sağlam tek dosyalı yapı korundu.
+
+
+v2.1 Büyük Güncelleme:
+- Transfer dönemi mantığı eklendi: kış/yaz açık, diğer haftalar kapalı.
+- Kulüp ilişkileri eklendi: iyi ilişki teklifleri güçlendirir, kötü pazarlık ilişkiyi düşürür.
+- Finans ekranı eklendi: brüt gelir, gider, net gelir, ofis/personel/kredi maliyeti.
+- Kredi sistemi eklendi: 250K ve 750K kredi, 26 hafta ödeme.
+- Oyuncu talepleri eklendi: sözleşme, transfer, sponsor, oynama süresi, kariyer planı.
+- Sakatlık ve yorgunluk sistemi eklendi.
+- Oyuncu detay ekranına talep/sakatlık çözme butonları eklendi.
+- Sponsor ve transfer mantığı sakatlık/transfer dönemi ile uyumlu hale getirildi.
+- v2 kayıtlarını otomatik okuyan kayıt migrasyonu eklendi.
+- Eski sistemler silinmedi, üzerine mantık katmanı eklendi.
+
+
+v2.2 Dünya Derinliği + Takım Ekranları:
+- Oyuncu NPC sayısı 4.284'ten 8.568'e çıkarıldı.
+- Takımlar sekmesi eklendi.
+- Dünya ekranındaki takım satırları artık tıklanabilir.
+- Kulüp profili eklendi: ilişki, kadro sayısı, ortalama güç, ortalama yaş, toplam değer, ihtiyaçlar.
+- Kulüple toplantı yapma ve transfer ihtiyacı öğrenme eklendi.
+- Müşteri oyuncuyu belirli kulübe önerme ve teklif alma eklendi.
+- Oyuncu kariyer geçmişi, kariyer istatistikleri ve transfer geçmişi eklendi.
+- Temsil sözleşmesi derinleşti: 1 yıl/%6, 2 yıl/%8, 3 yıl/%11 seçenekleri.
+- Ajans seviye sistemi eklendi.
+- Teklif komisyonları oyuncunun komisyon oranına bağlandı.
+- v2.1 kayıtları okunmaya çalışılır; kayıt sistemi bozulmasın diye eski anahtarlar korunur.
+- Paketlenmeden önce JS syntax kontrolü yapılmıştır.
+
+
+v2.3 Canlı Sezon + Oyuncu Detay Güncellemesi:
+- Sezon sekmesi eklendi.
+- Ana ekrana “Bugün Ne Yapmalısın?” aksiyon paneli eklendi.
+- Oyuncuya tıklayınca çıkan detay ekranı büyüdü:
+  - Son 5 maç formu
+  - Sezon puanı
+  - Gol/asist/dakika
+  - Oyuncu mesajı
+  - Transfer hazırlık skoru
+  - Menajer tavsiyesi
+  - Pazarlık notu
+  - En uygun kulüpler ve oyuncuyu önerme
+- Haftayı ilerletince müşteriler için maç simülasyonu yapılır.
+- İyi/kötü maçlar oyuncu değerini, şöhretini ve mutluluğunu etkiler.
+- v2.2 kayıtları okunmaya çalışılır.
+- Paketlenmeden önce JS syntax kontrolü yapılmıştır.
+
+
+v2.4 Yönetim Merkezi + Football Agent ilhamlı sistemler:
+- Tasarım koyu/kompakt yönetim paneli tarzına çevrildi.
+- Yatırım sekmesi eklendi.
+- Şirket kurma ve şirket yükseltme eklendi.
+- Kulüp hissesi alma eklendi.
+- Kulüp hissesi ve şirketlerden pasif gelir eklendi.
+- Kayıtlar ve ödüller sekmesi eklendi.
+- Yılın oyuncusu, en iyi kaleci, gol yıldızı ödül kayıtları eklendi.
+- Piyasa kayıtları: en değerli oyuncular, wonderkidler, ajans rekoru.
+- Maç önizleme sistemi eklendi.
+- Oyuncu detay ekranına maç önizleme bloğu eklendi.
+- App Store’daki oyundan fikir olarak ilham alındı; tasarım ve sistemler birebir kopya değildir.
+- Paketlenmeden önce JS syntax ve özellik testleri yapılmıştır.
