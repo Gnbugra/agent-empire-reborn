@@ -1,6 +1,13 @@
 // Shared world and management extensions for Agent Empire Reborn.
-const LOWER_DIVISIONS={"Türkiye":"Türkiye 2. Lig","İngiltere":"İngiltere 2. Lig"};
-const D2_COUNTRY=Object.fromEntries(Object.entries(LOWER_DIVISIONS).map(([country,division])=>[division,country]));
+const TIER_CHAINS={
+ "Türkiye":["Türkiye","Türkiye 2. Lig","Türkiye 3. Kademe"],
+ "İngiltere":["İngiltere","İngiltere 2. Lig","İngiltere 3. Kademe"],
+ "İspanya":["İspanya","İspanya 2. Lig"],"İtalya":["İtalya","İtalya 2. Lig"],
+ "Almanya":["Almanya","Almanya 2. Lig"],"Fransa":["Fransa","Fransa 2. Lig"],
+ "Portekiz":["Portekiz","Portekiz 2. Lig"],"Hollanda":["Hollanda","Hollanda 2. Lig"]
+};
+const LOWER_DIVISIONS=Object.fromEntries(Object.entries(TIER_CHAINS).map(([country,tiers])=>[country,tiers[1]]));
+const D2_COUNTRY=Object.fromEntries(Object.entries(TIER_CHAINS).flatMap(([country,tiers])=>tiers.slice(1).map(tier=>[tier,country])));
 const FORMATIONS={
  "4-3-3":["GK","RB","CB","CB","LB","DM","CM","AM","RW","ST","LW"],
  "4-4-2":["GK","RB","CB","CB","LB","RM","CM","CM","LM","ST","ST"],
@@ -17,7 +24,10 @@ let simRunning=false;
 let expansionBusy=false;
 let leagueMembershipCache=null;
 let preferenceLocale="tr";
-try{preferenceLocale=localStorage.getItem(EXPANSION_KEY)==="en"?"en":"tr"}catch(e){}
+try{
+ const saved=localStorage.getItem(EXPANSION_KEY);
+ if(Object.hasOwn(INTERFACE_LOCALES,saved))preferenceLocale=saved;
+}catch(e){}
 function countryOfLeague(name){return D2_COUNTRY[name]||name}
 function playerNation(p){
  return p.nationality||countryOfLeague(WORLD_BASE_BY_ID.get(p.id)?.league||p.league);
@@ -45,16 +55,19 @@ function currentClubInfo(club){
 function invalidateDivisions(){leagueMembershipCache=null;leagueSchedules.clear();standingsCache=null}
 function advanceDivisions(entry){
  const groups=Object.fromEntries(divisionLeagues().map(l=>[l.name,[...l.teams]]));
- for(const [country,lower] of Object.entries(LOWER_DIVISIONS)){
-   const topTable=entry.leagues.find(l=>l.name===country)?.table;
-   const bottomTable=entry.leagues.find(l=>l.name===lower)?.table;
-   if(!topTable||!bottomTable)continue;
-   const down=topTable.slice(-2).map(r=>r.club),up=bottomTable.slice(0,2).map(r=>r.club);
-   groups[country]=groups[country].filter(c=>!down.includes(c)).concat(up);
-   groups[lower]=groups[lower].filter(c=>!up.includes(c)).concat(down);
-   S.inbox.unshift(`${country}: ${up.join(", ")} yükseldi, ${down.join(", ")} düştü.`);
-   for(const club of up)S.clubAI[club].cash+=900000;
-   for(const club of down)S.clubAI[club].cash+=300000;
+ for(const [country,tiers] of Object.entries(TIER_CHAINS)){
+   for(let index=0;index<tiers.length-1;index++){
+     const upper=tiers[index],lower=tiers[index+1];
+     const topTable=entry.leagues.find(l=>l.name===upper)?.table;
+     const bottomTable=entry.leagues.find(l=>l.name===lower)?.table;
+     if(!topTable||!bottomTable)continue;
+     const down=topTable.slice(-2).map(r=>r.club),up=bottomTable.slice(0,2).map(r=>r.club);
+     groups[upper]=groups[upper].filter(c=>!down.includes(c)).concat(up);
+     groups[lower]=groups[lower].filter(c=>!up.includes(c)).concat(down);
+     S.inbox.unshift(`${country} · ${index+1}/${index+2}. kademeler: ${up.join(", ")} yükseldi, ${down.join(", ")} düştü.`);
+     for(const club of up)S.clubAI[club].cash+=900000;
+     for(const club of down)S.clubAI[club].cash+=300000;
+   }
  }
  S.divisions=groups;invalidateDivisions();
  syncDivisionPlayers();
@@ -87,6 +100,7 @@ function initExpansion(){
    state.manager??={formation:"4-3-3",target:"top-half",stadium:1,training:1,analysis:1,commercial:1,medical:1,members:0,support:55,staff:{},term:0};
    state.books??={broadcast:0,sponsor:0,gate:0,prize:0,sales:0,wages:0,purchases:0,facilities:0};
  }
+ prepareManagement();
  if(!S.nationalCup||S.nationalCup.year!==S.year)initNationalSeason();
 }
 function clubShape(name){return FORMATIONS[S.clubAI[name]?.manager?.formation]||FORMATIONS["4-3-3"]}
@@ -163,9 +177,8 @@ function governance(name,mode){
    if(m.members||S.money<25000)return;
    S.money-=25000;m.members=1;m.support=Math.max(m.support,55);
  }else if(mode==="election"){
-   if(!m.members||S.rep<55||getRelation(name)<65||m.term>calendarWeek())return toast("Seçim için üyelik, 55 itibar ve 65 kulüp ilişkisi gerekli.");
-   m.term=calendarWeek()+ELECTION_TERM;m.support=Math.max(55,m.support);
-   S.inbox.unshift(`${name} seçiminde iki sezon için başkan seçildin.`);
+   if(!registerElection(name))return toast("Adaylık için üyelik, 55 itibar, 65 kulüp ilişkisi ve açık seçim dönemi gerekir.");
+   S.inbox.unshift(`${name}: başkanlık adaylığın kaydedildi. Oylama dört hafta sonra.`);
  }else return;
  save();showManagement(name);
 }
@@ -185,8 +198,8 @@ function investClubFunds(name,key){
  const state=S.clubAI[name],m=state.manager,isStaff=Object.hasOwn(OWNER_COST,key);
  if(isStaff&&m.staff[key]||!isStaff&&(!FACILITIES.includes(key)||m[key]>=5))return false;
  const cost=isStaff?OWNER_COST[key]:m[key]*420000;
- if(!clubCanFund(name,cost,0))return false;
- if(isStaff)m.staff[key]=true;
+ if(!clubCanFund(name,cost,isStaff?CLUB_TERMS[key]:0)||boardRemaining(name,"facilities")<cost)return false;
+ if(isStaff)m.staff[key]={wage:CLUB_TERMS[key],until:calendarWeek()+104};
  else m[key]++;
  state.cash-=cost;book(name,"facilities",cost);
  clubLog("Yönetim",name,`${OCCUPATIONS[key]||facilityLabel(key)} yatırımı · ${euro(cost)}.`);
@@ -258,13 +271,13 @@ function showManagement(name){
  const income=finance?finance.broadcast+finance.sponsor+finance.gate+finance.prize+finance.sales:0;
  const costs=finance?finance.wages+finance.purchases+finance.facilities:0;
  const sponsorship=S.sponsorContracts[name];
- modal(`<div class="card"><div class="name">${name} · Kulüp yönetimi</div>
+ modal(`<div class="card"><div class="name">${escapePlain(editorClubLabel(name))} · Kulüp yönetimi</div>
  <div class="sub">Pay %${stockPercent(name)} · %1 bedeli ${euro(clubShareValue(name))} · Kulüp kasası ${euro(state.cash)} · Destek ${m.support}/100</div>
  <div class="split">${[1,10,-1,-10].map(amount=>`<button class="ghost" data-act="tradeShares" data-club="${name}" data-amount="${amount}">${amount>0?"Al":"Sat"} %${Math.abs(amount)}</button>`).join("")}</div>
  <div class="sub">Çoğunluk hissesi veya seçimle yönetim yetkisi kazanılır.</div>
- ${m.members?`<button class="gold" data-act="clubGovernance" data-mode="election" data-club="${name}">Başkanlık seçimine gir</button>`:`<button class="ghost" data-act="clubGovernance" data-mode="member" data-club="${name}">Üye ol · €25.000</button>`}
+ ${m.members?`<button class="gold" data-act="clubGovernance" data-mode="election" data-club="${name}" ${m.election?"disabled":""}>Başkanlık seçimine gir</button>`:`<button class="ghost" data-act="clubGovernance" data-mode="member" data-club="${name}">Üye ol · €25.000</button>`}
  ${m.term>calendarWeek()?`<div class="sub">Seçim dönemi sonu ${weekLabel(m.term)}</div>`:""}
- </div>${rights?`<div class="card"><div class="name">Sportif kararlar</div>
+ </div>${electionContent(name)}${rights?`${boardAndStaffCard(name)}<div class="card"><div class="name">Sportif kararlar</div>
  <div class="split">${choice("target",[["title","Şampiyonluk"],["top-four","İlk 4"],["top-half","İlk yarı"]],m.target)}</div>
  <div class="split">${choice("formation",Object.keys(FORMATIONS).map(key=>[key,key]),m.formation)}</div>
  <div class="split">${choice("strategy",Object.entries(CLUB_STRATEGIES).map(([k,v])=>[k,v.label]),state.strategy)}</div>
@@ -320,6 +333,7 @@ function nations(){
  return [...new Set([...LEAGUES.filter(l=>!D2_COUNTRY[l.name]).map(l=>l.name),...(S.customNations||[])])];
 }
 function nationContinent(nation){
+ if(S.editor?.regions?.[nation])return S.editor.regions[nation];
  if(["Brezilya","Arjantin"].includes(nation))return "Güney Amerika";
  if(["Japonya","Güney Kore"].includes(nation))return "Asya";
  if(["Fas","Mısır"].includes(nation))return "Afrika";
@@ -330,13 +344,7 @@ function federation(name){
 }
 function initNationalSeason(){
  const names=nations(),world=(S.year%4===2);
- const competitions=world?[{name:"Dünya Kupası",teams:names}]:
-   ["Avrupa","Güney Amerika","Asya","Afrika"].map(area=>({name:area+" Milli Kupası",teams:names.filter(n=>nationContinent(n)===area)}));
- for(const cup of competitions){
-   cup.teams.sort((a,b)=>federation(b).rep-federation(a).rep||a.localeCompare(b));
-   cup.host=null;cup.round=0;cup.history=[];cup.winner=null;
- }
- S.nationalCup={year:S.year,competitions};
+ S.nationalCup={year:S.year,format:"groups",competitions:prepareNationalGroups(names,world)};
  for(const name of names)federation(name);
 }
 const NATIONAL_WEEKS=[38,41,44,47,49,50];
@@ -361,6 +369,7 @@ function chooseNationalHost(cup){
  S.inbox.unshift(`${name}, ${cup.name} ev sahipliğini kazandı.`);
 }
 function nationalWeek(){
+ if(S.nationalCup?.format==="groups"){playManagedNationalWeek();return}
  if(S.week===36){
    for(const name of nations())federation(name).budget+=220000+federation(name).rep*2100;
    for(const cup of S.nationalCup.competitions)chooseNationalHost(cup);
@@ -413,7 +422,7 @@ function federationDecision(nation,mode){
  }else{
    if(S.federationOffice?.nation!==nation||S.federationOffice.until<=calendarWeek())return;
    if(mode==="host"){
-     if(S.week>=36||state.budget<500000)return toast("Ev sahipliği başvuruları 36. haftada kapanır.");
+     if(S.week>=35||state.budget<500000)return toast("Ev sahipliği başvuruları 35. haftada kapanır.");
      state.hosting=1;
    }else if(mode==="coach"){
      if(state.coach||state.budget<450000)return;
@@ -457,7 +466,7 @@ function youthTable(league){
 function addScoutAssignment(){
  const nation=$("scoutNation").value,pos=$("scoutPosition").value;
  if(!nations().includes(nation)||!(pos===""||EXT_POS.includes(pos)))return;
- const capacity=S.staff.scout?4:2,price=S.staff.scout?24000:32000;
+ const capacity=S.staff.scout?Math.min(12,4+Math.floor(cap()/30)):2,price=S.staff.scout?24000:32000;
  if(S.scoutAssignments.length>=capacity||S.money<price)return toast("Scout bütçesi veya görev kapasitesi yetersiz.");
  if(S.scoutAssignments.some(job=>job.nation===nation&&job.pos===pos))return toast("Bölge ve mevki için görev açık.");
  S.money-=price;S.scoutAssignments.push({nation,pos,due:calendarWeek()+3});
@@ -480,6 +489,7 @@ function planAutomaticTraining(){
  if(!S.agencyAutomation.training)return;
  for(const p of clients().filter(eligibleDevelopment)){
    const plan=ensureDevelopment(p);
+   if(plan.manualUntil>calendarWeek())continue;
    plan.focus=p.injury||(p.fatigue||0)>52?"fitness":plan.loan?"match":"technical";
  }
 }
@@ -492,7 +502,8 @@ function agendaRequiresDecision(){
  const now=calendarWeek();
  return S.offers.some(o=>!o.agreed&&o.expiresAt-now<=1)||clients().some(p=>
    p.demand||(p.clubRenewal?.expiresAt>now&&p.clubRenewal.expiresAt-now<=2)||
-   (promiseActive(p)&&p.playingPromise.deadline-now<=2))||Boolean(S.worldEvent);
+   (promiseActive(p)&&p.playingPromise.deadline-now<=2))||Boolean(S.worldEvent)||
+   pendingElections().some(({name})=>S.clubAI[name].manager.election.at-now<=1);
 }
 async function fastWeeks(){
  if(simRunning)return;
@@ -550,19 +561,21 @@ function openPlayerEditor(id){
  modal(`<div class="card"><div class="name">Oyuncu editörü</div>
  <label for="editName">Ad</label><input id="editName" type="text" maxlength="48">
  <label for="editNation">Vatandaşlık</label><select id="editNation">${nations().map(n=>`<option>${escapePlain(n)}</option>`).join("")}</select>
+ <label for="editPrimary">Birinci mevki</label><select id="editPrimary">${EXT_POS.map(pos=>`<option>${pos}</option>`).join("")}</select>
  <label for="editSecondary">İkinci mevki</label><select id="editSecondary"><option value="">Varsayılan</option>${EXT_POS.map(pos=>`<option>${pos}</option>`).join("")}</select>
  <label for="editSkill">Genel güç</label><input id="editSkill" type="number" min="35" max="98">
+ <label for="editPotential">Potansiyel</label><input id="editPotential" type="number" min="35" max="98">
  </div><button class="gold" data-act="savePlayerEditor" data-id="${id}">Değişiklikleri kaydet</button><button class="ghost" data-act="close">Kapat</button>`);
- $("editName").value=p.name;$("editNation").value=playerNation(p);$("editSecondary").value=p.secondary||"";$("editSkill").value=p.ov;
+ $("editName").value=p.name;$("editNation").value=playerNation(p);$("editPrimary").value=p.pos;$("editSecondary").value=p.secondary||"";$("editSkill").value=p.ov;$("editPotential").value=p.pot;
 }
 function escapePlain(value){
  return String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 }
 function savePlayerEditor(id){
  const p=WORLD_BY_ID.get(id),name=cleanEditorName($("editName").value,48),nation=$("editNation").value;
- const secondary=$("editSecondary").value,skill=Number($("editSkill").value);
- if(!p||!name||!nations().includes(nation)||(secondary&&!EXT_POS.includes(secondary))||!Number.isInteger(skill)||skill<35||skill>98)return toast("Geçerli oyuncu verisi gir.");
- p.name=name;p.nationality=nation;p.secondary=secondary;p.ov=skill;p.pot=Math.max(p.pot,skill);p.edited=true;
+ const primary=$("editPrimary").value,secondary=$("editSecondary").value,skill=Number($("editSkill").value),pot=Number($("editPotential").value);
+ if(!p||!name||!nations().includes(nation)||!EXT_POS.includes(primary)||(secondary&&(!EXT_POS.includes(secondary)||secondary===primary))||!Number.isInteger(skill)||skill<35||skill>98||!Number.isInteger(pot)||pot<skill||pot>98)return toast("Geçerli oyuncu verisi gir.");
+ p.name=name;p.nationality=nation;p.pos=primary;p.secondary=secondary;p.ov=skill;p.pot=pot;p.edited=true;
  mark(p);save();showPlayer(id);
 }
 async function cloudSave(mode){
@@ -601,6 +614,7 @@ function fillSelect(node,values,placeholder){
  if(next.some(([value])=>value===selected))node.value=selected;
 }
 function renderExpansion(){
+ renderBulkAgency();homeElectionAlerts();
  const nationList=nations();
  fillSelect($("federationNation"),nationList);
  fillSelect($("scoutNation"),nationList);
@@ -619,9 +633,12 @@ function renderExpansion(){
  alert.hidden=!S.worldEvent;
  if(!$("expansion").classList.contains("active"))return;
  fillSelect($("youthView"),divisionLeagues().map(l=>l.name));
+ fillSelect($("editorClub"),CLUBS.map(club=>[club.name,editorClubLabel(club.name)]));
+ fillSelect($("editorLeague"),divisionLeagues().map(l=>l.name));
+ fillSelect($("editorNation"),S.customNations);
  const division=divisionLeagues().find(l=>l.name===$("youthView").value)||divisionLeagues()[0];
  $("youthPanel").innerHTML=youthTable(division).map((row,index)=>`<div class="sub">${index+1}. ${row.club} · ${row.played} maç · ${row.points} puan · ${row.for-row.against} AV</div>`).join("");
- $("prestigePanel").innerHTML=divisionLeagues().map(l=>`<div class="sub">${l.name} · İtibar ${S.leaguePrestige[l.name]}${D2_COUNTRY[l.name]?" · 2. kademe":LOWER_DIVISIONS[l.name]?" · 1. kademe":""}</div>`).join("");
+ $("prestigePanel").innerHTML=divisionLeagues().map(l=>`<div class="sub">${l.name} · İtibar ${S.leaguePrestige[l.name]} · Kıta katsayısı ${coefficient(countryOfLeague(l.name)).toFixed(2)}${D2_COUNTRY[l.name]?" · "+(TIER_CHAINS[D2_COUNTRY[l.name]].indexOf(l.name)+1)+". kademe":LOWER_DIVISIONS[l.name]?" · 1. kademe":""}</div>`).join("");
  const name=$("federationNation").value||nationList[0],state=federation(name);
  const office=S.federationOffice?.nation===name&&S.federationOffice.until>calendarWeek();
  $("federationPanel").innerHTML=`<div class="sub">${escapePlain(name)} · İtibar ${state.rep} · Bütçe ${euro(state.budget)} · Yabancı sınırı ${state.quota===28?"Serbest":state.quota}</div>
@@ -632,7 +649,8 @@ function renderExpansion(){
  '<button class="gold" data-act="federationDecision" data-mode="election">Federasyon başkanlığına aday ol</button>'}`;
  $("nationalPanel").innerHTML=S.nationalCup.competitions.map(cup=>`<details open><summary>${cup.name}${cup.winner?" · Şampiyon "+escapePlain(cup.winner):""}</summary>
  ${cup.host?`<div class="sub">Ev sahibi ${escapePlain(cup.host)}</div>`:""}
- ${cup.history.slice(-8).reverse().map(f=>`<div class="sub">${escapePlain(f.home)} ${f.homeGoals}–${f.awayGoals} ${escapePlain(f.away)}${f.homeGoals===f.awayGoals?" · Penaltılarla "+escapePlain(f.winner):""}</div>`).join("")||'<div class="sub">Milli maçlar 38. haftadan itibaren oynanır.</div>'}</details>`).join("")+
+ ${cup.format==="national"?`<div class="sub">${cup.winner?"Tamamlandı":cup.phase==="qualify"?"Eleme":cup.phase==="groups"?"Grup aşaması":"Eleme turları"}${cup.winner?"":" · "+tournamentWeek(cup)+". hafta"}</div>${groupSummary(cup)}`:""}
+ ${cup.history.slice(-8).reverse().map(f=>`<div class="sub">${escapePlain(f.home)} ${f.homeGoals}–${f.awayGoals} ${escapePlain(f.away)}${f.homeGoals===f.awayGoals&&f.winner?" · Penaltılarla "+escapePlain(f.winner):""}</div>`).join("")||'<div class="sub">Milli maçlar 34. haftadan itibaren oynanır.</div>'}</details>`).join("")+
  S.nationalHistory.slice(0,5).map(row=>`<div class="sub">${row.year} · ${row.name} · ${escapePlain(row.winner)}</div>`).join("");
  const market=divisionLeagues().find(l=>l.name===S.home)||divisionLeagues()[0],game=roundFixtures(market,S.year,S.week+1)[0];
  $("eventPanel").innerHTML=(S.worldEvent?`<div class="event">Ajans etkinliği · €28.000 karşılığında açık futbol etkinliği ve +2 itibar.</div>
@@ -674,18 +692,21 @@ const EN_LABELS={
 };
 function localizeInterface(){
  document.documentElement.lang=preferenceLocale;
- if(preferenceLocale!=="en")return;
+ document.documentElement.dir=preferenceLocale==="ar"?"rtl":"ltr";
+ if(preferenceLocale==="tr")return;
+ const core=CORE_TRANSLATIONS[preferenceLocale],extended=preferenceLocale==="en"?EN_LABELS:{};
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;
  while((node=walker.nextNode())){
    if(node.parentElement?.closest("script,textarea,input"))continue;
    const key=node.textContent.trim();
-   if(Object.hasOwn(EN_LABELS,key))node.textContent=node.textContent.replace(key,EN_LABELS[key]);
+   const label=Object.hasOwn(core,key)?core[key]:Object.hasOwn(extended,key)?extended[key]:null;
+   if(label&&label!==key)node.textContent=node.textContent.replace(key,label);
  }
 }
 function setInterfaceLocale(){
  const next=$("localeChoice").value;
- if(next!=="tr"&&next!=="en")return;
+ if(!Object.hasOwn(INTERFACE_LOCALES,next))return;
  if(next===preferenceLocale)return;
  try{localStorage.setItem(EXPANSION_KEY,next);location.reload()}catch(e){toast("Dil ayarı kaydedilemedi.")}
 }
