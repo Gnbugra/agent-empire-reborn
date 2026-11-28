@@ -97,3 +97,10 @@ v2.6.1 Lig Fikstürü ve Kulüp Kariyeri:
 - Pazarlıkta role karşı maaş indirimi, 2/4 yıllık sözleşme ve 10 maçlık performans bonusu seçenekleri var.
 - 21 yaş ve altındaki profesyonel oyuncular açık transfer döneminde 8, 12 veya 18 haftalığına A takıma kiralanabilir.
 - Beş şirketin sportif ve ticari bonusları ilgili sistemlere uygulanır.
+
+
+v2.6.2 Kulüp Yapay Zekâsı:
+- 126 kulüp form, yorgunluk, sakatlık ve mevki uyumundan kadro kurar. İlk 11, maç dakikaları ve lig sonuçları üzerinde etkilidir.
+- Kulüplerin farklı sezon hedefleri, maaş limitleri ve transfer bütçeleri vardır. Puan durumu ve mali duruma göre yaklaşımları değişir.
+- Kulüpler özerk transfer, kiralama ve sözleşme kararı alır. Ajans oyuncularına gerekçeli teklifler ve uygun bütçede satın alma opsiyonlu kiralama gelir.
+- Kulüp profilinde transfer öncelikleri, son kadro, finans ve son hareketler görünür. Önceki kariyerler mevcut kadrolarından yeni sisteme geçer.
