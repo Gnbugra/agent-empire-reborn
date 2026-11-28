@@ -68,3 +68,11 @@ v2.4 Yönetim Merkezi + Football Agent ilhamlı sistemler:
 - Oyuncu detay ekranına maç önizleme bloğu eklendi.
 - App Store’daki oyundan fikir olarak ilham alındı; tasarım ve sistemler birebir kopya değildir.
 - Paketlenmeden önce JS syntax ve özellik testleri yapılmıştır.
+
+
+v2.4.1 Hata Düzeltmeleri:
+- Akademi oyuncuları kayıttan yeniden oluşturulur. Eski kayıtlarda eksik ad ve pozisyon için geçici etiketler gösterilir.
+- Sponsor geliri anlaşma imzalandığında başlar. Peşin komisyon bir kez ödenir. Eski sponsor kaydı, imza mesajı doğrulanabiliyorsa korunur.
+- Normal transferler açık dönemde tamamlanır. Kapalı dönemde imzalanan ön anlaşmalar pencerenin açılmasını bekler.
+- Sezon değişiminde yaş ve sözleşme süreleri güncellenir. Sağlıklı ajans oyuncularının maçları haftalık simüle edilir.
+- Aynı akademi oyuncusu iki kez bağlanamaz ve aynı hafta için ikinci ödül kaydı oluşmaz.
