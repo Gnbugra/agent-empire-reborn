@@ -261,14 +261,14 @@ async function integratedCloud(mode){
      if(!response.ok)throw Error("fetch failed");
      const raw=await response.text();readCareer(raw);
      slotRevision=response.headers.get("ETag");slotKey=code;
-     $("saveText").value=bytesToBase64(new TextEncoder().encode(expandAutosave(raw)));
+     $("saveText").value=bytesToBase64(new TextEncoder().encode(raw));
      previewCareer("code");
      $("slotStatus").textContent="Uzak kayıt önizlemeye alındı.";
      return;
    }
    if(slotKey!==code||!slotRevision)return toast("Göndermeden önce bu cihaz kodundaki kaydı önizle.");
    headers["If-Match"]=slotRevision;headers["Content-Type"]="application/json";
-   const response=await request("/api/cloud/save",{method:"PUT",headers,body:encodeAutosave(S)});
+   const response=await request("/api/cloud/save",{method:"PUT",headers,body:encodeAutosave(S,true)});
    if(response.status===409)return toast("Başka cihaz yeni kayıt yazdı. Güncel kaydı önizle.");
    if(!response.ok)throw Error("upload failed");
    slotRevision=response.headers.get("ETag");
@@ -319,7 +319,7 @@ function tournamentTeamCount(size){
 function plannedTournament(name,league,participants,kind){
  const teams=[...new Set(participants)],target=tournamentTeamCount(teams.length);
  const roundCount=Math.max(0,Math.ceil(Math.log2(teams.length/target)));
- const lastQualifier=kind==="national"?NATIONAL_PHASE_WEEKS.qualify:CLUB_PHASE_WEEKS.qualify;
+ const lastQualifier=kind==="national"?NATIONAL_PHASE_WEEKS.qualify:(S.worldEdition===FULL_SEASON_EDITION?9:CLUB_PHASE_WEEKS.qualify);
  const cup={name,league,format:kind,teams,seed:[],qualifiers:[],phase:"qualify",round:0,history:[],groups:[],host:null,winner:null,
    target,qualifyingAt:lastQualifier-Math.max(0,roundCount-1)*2};
  arrangeQualifiers(cup,teams);

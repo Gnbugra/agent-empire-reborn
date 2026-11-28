@@ -117,9 +117,10 @@ function book(club,account,amount){
 }
 function financeYearArchive(entry){
  entry.clubFinance={};
+ const ranks=new Map(entry.leagues.flatMap(league=>league.table.map((row,rank)=>[row.club,{league,rank}])));
  for(const club of CLUBS){
    const state=S.clubAI[club.name];
-   const league=entry.leagues.find(l=>l.table.some(r=>r.club===club.name)),rank=league?.table.findIndex(r=>r.club===club.name)??-1;
+   const {league,rank} = ranks.get(club.name)||{rank:-1};
    entry.clubFinance[club.name]={...state.books,cash:state.cash,debt:state.debt,wage:clubPayroll(club.name),value:clubShareValue(club.name)*100};
    state.books={broadcast:0,sponsor:0,gate:0,prize:0,sales:0,wages:0,purchases:0,facilities:0};
    if(canManage(club.name)&&rank>=0){
@@ -202,7 +203,10 @@ function investClubFunds(name,key){
  const cost=isStaff?OWNER_COST[key]:m[key]*420000;
  if(!clubCanFund(name,cost,isStaff?CLUB_TERMS[key]:0)||boardRemaining(name,"facilities")<cost)return false;
  if(isStaff)m.staff[key]={wage:CLUB_TERMS[key],until:calendarWeek()+104};
- else m[key]++;
+ else {
+   m[key]++;
+   (m.condition??={})[key]=Math.min(100,facilityCondition(m,key)+15);
+ }
  state.cash-=cost;book(name,"facilities",cost);
  clubLog("Yönetim",name,`${OCCUPATIONS[key]||facilityLabel(key)} yatırımı · ${euro(cost)}.`);
  return true;
@@ -210,15 +214,6 @@ function investClubFunds(name,key){
 function clubInvestment(name,key){
  if(!investClubFunds(name,key))return toast("Yatırım koşulları karşılanmadı.");
  save();showManagement(name);
-}
-function runFacilityAutomation(){
- if(S.week%8!==0)return;
- for(const {name} of CLUBS){
-   const m=S.clubAI[name].manager;
-   if(!m.autoFacilities||!canManage(name)||clubAvailable(name).cash<8000000)continue;
-   const key=FACILITIES.reduce((a,b)=>m[a]<=m[b]?a:b);
-   investClubFunds(name,key);
- }
 }
 function clubRecruitment(name){
  const club=currentClubInfo(CLUB_BY_NAME.get(name)),state=S.clubAI[name];
@@ -286,7 +281,8 @@ function showManagement(name){
  <div class="sub">Direktör transfer ağını güçlendirir. Tesis, sağlık ve analiz yatırımları maç hazırlığını etkiler.</div>
  ${Object.entries(OWNER_COST).map(([key,cost])=>`<button class="ghost" data-act="clubInvest" data-club="${name}" data-key="${key}" ${m.staff[key]?"disabled":""}>${OCCUPATIONS[key]} · ${m.staff[key]?"Atandı":euro(cost)}</button>`).join("")}
  ${m.staff.coordinator?`<button class="ghost" data-act="clubPolicy" data-key="facilities" data-club="${name}">Otomatik tesis · ${m.autoFacilities?"Açık":"Kapalı"}</button>`:""}
- ${FACILITIES.map(key=>`<button class="ghost" data-act="clubInvest" data-club="${name}" data-key="${key}" ${m[key]>=5?"disabled":""}>${facilityLabel(key)} · S${m[key]} ${m[key]<5?"→ "+euro(m[key]*420000):""}</button>`).join("")}</div>
+ </div><div class="card"><div class="name">Tesis bakımı</div>
+ ${facilityRows(name)}</div>
  <div class="card"><div class="name">Kulüp sponsorluğu</div>
  ${clubSponsorCard(name,sponsorship)}</div>
  <div class="card"><div class="name">Transfer hedefleri</div>${clubRecruitment(name).map(p=>`<div class="row"><div class="sub">${p.name} · ${p.pos} · ${p.club} · GEN ${p.ov}</div><button class="ghost" data-act="directRecruit" data-club="${name}" data-id="${p.id}">Teklif ver</button></div>`).join("")||'<div class="sub">Bütçeye ve ihtiyaca uygun aday yok.</div>'}</div>
@@ -339,7 +335,7 @@ function nations(){
  return [...new Set([...LEAGUES.filter(l=>!D2_COUNTRY[l.name]).map(l=>l.name),...(S.customNations||[])])];
 }
 function nationContinent(nation){
- return S?.editor?.regions?.[nation]||WORLD_MARKETS[nation]||"Avrupa";
+ return S?.editor?.regions?.[nation]||editionRegions[nation]||WORLD_MARKETS[nation]||"Avrupa";
 }
 function federation(name){
  return S.federations[name]??={rep:65,budget:2800000,quota:28,hosting:0,coach:false};
@@ -593,13 +589,13 @@ async function cloudSave(mode){
  try{
    if(mode==="upload")headers["Content-Type"]="application/json";
    const response=await fetch(url,{method:mode==="upload"?"PUT":"GET",headers,
-     body:mode==="upload"?encodeAutosave(S):undefined,credentials:"omit",redirect:"error",signal:AbortSignal.timeout(12000)});
+     body:mode==="upload"?encodeAutosave(S,true):undefined,credentials:"omit",redirect:"error",signal:AbortSignal.timeout(12000)});
    if(!response.ok)throw Error("Cloud request failed");
    if(mode==="download"){
      const body=await response.text();
      if(body.length>AUTOSAVE_MAX_BYTES*2)throw Error("Cloud save too large");
      readCareer(body);
-     $("saveText").value=bytesToBase64(new TextEncoder().encode(expandAutosave(body)));
+     $("saveText").value=bytesToBase64(new TextEncoder().encode(body));
      previewCareer("code");
    }else toast("Bulut kaydı gönderildi.");
  }catch(e){toast("Bulut kaydına erişilemedi. Adresi, erişim anahtarını ve sunucu izinlerini kontrol et.")}
