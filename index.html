@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Agent Empire Reborn v2.6.5</title>
+<title>Agent Empire Reborn v2.6.6</title>
 <meta name="theme-color" content="#07111f">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -98,8 +98,8 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 <body>
 <header>
   <div class="top">
-    <div><h1 class="title">Agent Empire Reborn v2.6.5</h1><div id="agencyLine" class="muted">Yeni ajans kariyeri</div></div>
-    <div class="right"><div id="moneyLine" class="money"></div><div id="dateLine" class="muted">v2.6.5 Yönetim Merkezi</div></div>
+    <div><h1 class="title">Agent Empire Reborn v2.6.6</h1><div id="agencyLine" class="muted">Yeni ajans kariyeri</div></div>
+    <div class="right"><div id="moneyLine" class="money"></div><div id="dateLine" class="muted">v2.6.6 Yönetim Merkezi</div></div>
   </div>
   <nav id="tabs">
     <button class="tab active" data-tab="home">Ajans</button>
@@ -151,7 +151,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
     <div class="event good">v2.1: Transfer dönemi, oyuncu istekleri, sakatlık, kulüp ilişkileri, finans giderleri ve kayıt tamiri eklendi.</div>
     <div class="event good">v2.2: Takımlar tıklanabilir oldu, NPC sayısı 8.568 oldu, oyuncu kariyer geçmişi, ajans seviyesi ve temsil sözleşmesi derinleşti.</div>
     <div class="event good">v2.3: Oyuncu detay ekranına canlı sezon, son 5 maç, oyuncu mesajı, transfer uyumu ve menajer tavsiyesi eklendi.</div>
-    <div class="event good">v2.6.5: Lig zincirleri, seçimler, kıta turnuvaları, büyük ajans yönetimi, editör ve cihaz kodlu kayıt.</div>
+    <div class="event good">v2.6.6: Yeni pazarlar, oyuncu tercihleri, kadro uyumu, sponsorluklar ve kariyer sonu.</div>
     <div class="event">Cloudflare/GitHub için uygun: index.html tek başına çalışır.</div>
   </div>
   <button class="ghost" data-act="openSave">Kayıt kodu veya yedek aç</button>
@@ -358,7 +358,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 
 
 <section id="investments" class="screen">
-  <div class="card"><div class="row"><div><div class="name">Yatırım ve Şirketler</div><div class="sub">Kendi şirketini kur, kulüp hissesi al, sponsor ağı oluştur. Bu bölüm pasif gelir ve kulüp bağlantısı üretir.</div></div><span id="investmentBadge" class="pill warn">v2.6.5</span></div><div id="investmentPanel"></div></div>
+  <div class="card"><div class="row"><div><div class="name">Yatırım ve Şirketler</div><div class="sub">Kendi şirketini kur, kulüp hissesi al, sponsor ağı oluştur. Bu bölüm pasif gelir ve kulüp bağlantısı üretir.</div></div><span id="investmentBadge" class="pill warn">v2.6.6</span></div><div id="investmentPanel"></div></div>
 </section>
 <section id="records" class="screen">
   <div class="card"><div class="row"><div><div class="name">Dünya Kayıtları ve Ödüller</div><div class="sub">Yılın oyuncusu, gol kralı, en iyi kaleci, ajans rekorları ve piyasa istatistikleri.</div></div><span id="recordBadge" class="pill info">Rekorlar</span></div><div id="recordPanel"></div></div>
@@ -425,6 +425,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal"><div id="sheet" class="sheet"></div></div>
 
+<script src="leagues.js"></script>
 <script>
 const LEAGUES=[
  {name:"İngiltere",power:84,teams:["Man City","Arsenal","Liverpool","Chelsea","Tottenham","Newcastle","Aston Villa","Brighton","West Ham","Man United","Everton","Fulham","Crystal Palace","Brentford","Wolves","Nottingham Forest"]},
@@ -450,7 +451,8 @@ const LEAGUES=[
  {name:"Almanya 2. Lig",power:72,teams:["Schalke","Hertha","Hamburg","Hannover","Kaiserslautern","Nürnberg","Karlsruhe","Düsseldorf"]},
  {name:"Fransa 2. Lig",power:68,teams:["Metz","Caen","Amiens","Pau","Laval","Rodez","Guingamp","Grenoble"]},
  {name:"Portekiz 2. Lig",power:64,teams:["Académico Viseu","Leixões","Feirense","Penafiel","Mafra","Tondela","Vizela","Felgueiras"]},
- {name:"Hollanda 2. Lig",power:64,teams:["Den Bosch","Eindhoven","De Graafschap","Roda JC","Emmen","Helmond Sport","Telstar","Excelsior"]}
+ {name:"Hollanda 2. Lig",power:64,teams:["Den Bosch","Eindhoven","De Graafschap","Roda JC","Emmen","Helmond Sport","Telstar","Excelsior"]},
+ ...WORLD_LEAGUES
 ];
 const RIVALS=[
  {name:"Elite Sports Group",rep:82,style:"Yıldız oyuncu avcısı",aggression:64,market:"İngiltere"},
@@ -477,7 +479,6 @@ const REQUIRED_STARTS=4;
 const PRO_MINUTES=240;
 const GOALS=["Para","Büyük Kulüp","Oynama Süresi","Avrupa","Memleket","Sabır","Kaptanlık","Milli Takım"];
 const PERSONALITIES=["Hırslı","Sakin","Para odaklı","Sadık","Sabırsız","Profesyonel","Ego yüksek","Çalışkan","Kırılgan","Lider"];
-const BRANDS=["Nike","Adidas","Puma","New Balance","EA Sports","Red Bull","Monster","Pepsi","Coca-Cola","Turkish Airlines","Qatar Airways","Samsung","Apple","PlayStation","BMW","Mercedes"];
 const OFFICES=[
  {name:"Küçük Ofis",cost:0,cap:6,bonus:0},
  {name:"Şehir Ofisi",cost:350000,cap:10,bonus:3},
@@ -522,12 +523,13 @@ function generateWorld(){
  seed=98765; let id=1, arr=[];
  LEAGUES.forEach(l=>{
    l.teams.forEach(team=>{
-     for(let i=0;i<68;i++){
-       let age=ri(16,35), pos=choice(POS), ov=Math.max(38,Math.min(93,l.power+ri(-22,12)));
+     for(let i=0;i<(l.expanded?28:68);i++){
+       let age=ri(16,35), rolledPos=choice(POS), ov=Math.max(38,Math.min(93,l.power+ri(-22,12)));
+       const pos=l.expanded&&i<=POS.length?POS[i%POS.length]:rolledPos;
        let pot=Math.min(98,ov+ri(age<=20?10:age<=24?3:0,age<=20?28:age<=24?16:7));
        let value=Math.max(20000,Math.round((ov*ov*880+pot*22500-age*56000+ri(-230000,610000))/50000)*50000);
        let wage=Math.max(800,Math.round((ov*115+value/1200+ri(-900,1800))/500)*500);
-       arr.push({id:id++,name:choice(FIRST)+" "+choice(LAST),league:l.name,club:team,pos,age,ov,pot,value,wage,goal:choice(GOALS),personality:choice(PERSONALITIES),trust:ri(15,58),happiness:ri(35,90),fame:Math.max(6,Math.min(99,ov+ri(-15,16))),contract:ri(1,5),form:ri(45,90),client:false,scouted:false,rival:null,lastTalk:0,agentContract:0,academy:false,injury:0,demand:null,fatigue:ri(0,18),commissionRate:7,history:null,stats:null,live:null});
+       arr.push({id:id++,cohort:l.expanded?(S?.worldExpansionCohort||1)-1:0,name:choice(FIRST)+" "+choice(LAST),league:l.name,club:team,pos,age,ov,pot,value,wage,goal:choice(GOALS),personality:choice(PERSONALITIES),trust:ri(15,58),happiness:ri(35,90),fame:Math.max(6,Math.min(99,ov+ri(-15,16))),contract:ri(1,5),form:ri(45,90),client:false,scouted:false,rival:null,lastTalk:0,agentContract:0,academy:false,injury:0,demand:null,fatigue:ri(0,18),commissionRate:7,history:null,stats:null,live:null});
      }
    })
  });
@@ -535,6 +537,7 @@ function generateWorld(){
 }
 let WORLD_BASE_BY_ID=new Map();
 function buildWorld(){
+ if(S.phase==="career")S.worldExpansionCohort??=(S.worldSeasons||0)+1;
  WORLD=generateWorld().concat((S.clubCohorts||[]).flatMap(academyIntake));
  WORLD_BASE_BY_ID=new Map(WORLD.map(p=>[p.id,playerSaveData(p)]));
  const seasons=S.worldSeasons||0;
@@ -553,7 +556,7 @@ function fresh(){return{phase:"start"}}
 function startCareer(){
  pickedClients.clear();bulkRosterPage=0;
  $("leagueView").value=$("homeMarket").value;
- S={phase:"career",manager:$("managerName").value.trim()||"Menajer",agency:$("agencyName").value.trim()||"Global Agency",home:$("homeMarket").value,difficulty:$("difficulty").value,money:$("difficulty").value==="easy"?1200000:$("difficulty").value==="hard"?250000:650000,rep:$("difficulty").value==="easy"?42:$("difficulty").value==="hard"?17:30,week:1,year:2026,office:0,staff:{},offers:[],sponsors:[],academy:[],mods:{},claimedObjectives:{},clubRelations:{},loans:[],season:1,transferWindow:"summer",financeLog:[],version:"2.6.5",companies:[],clubStocks:{},records:{awards:[],market:[],agent:[]},matchPreviews:[],settings:{transition:"compact"},tournamentHosts:[],inbox:[
+ S={phase:"career",manager:$("managerName").value.trim()||"Menajer",agency:$("agencyName").value.trim()||"Global Agency",home:$("homeMarket").value,difficulty:$("difficulty").value,money:$("difficulty").value==="easy"?1200000:$("difficulty").value==="hard"?250000:650000,rep:$("difficulty").value==="easy"?42:$("difficulty").value==="hard"?17:30,week:1,year:2026,office:0,staff:{},offers:[],sponsors:[],academy:[],mods:{},claimedObjectives:{},clubRelations:{},loans:[],season:1,transferWindow:"summer",financeLog:[],version:"2.6.6",companies:[],clubStocks:{},records:{awards:[],market:[],agent:[]},matchPreviews:[],settings:{transition:"compact"},tournamentHosts:[],inbox:[
  "Ajans kuruldu. Bu oyun sıfırdan temiz temel üzerine kuruldu.",
  "Takım yönetimi yok. Artık sadece futbolcu temsilciliği var.",
  "v2 aktif: Görevler ekranından kariyer hedeflerini takip et.",
@@ -562,7 +565,7 @@ function startCareer(){
  ensureClubWorld();prepareLongCareer();initExpansion();
  save();tab("home");toast("Ajans kuruldu!");
 }
-function playerSaveData(p){return{id:p.id,league:p.league,club:p.club,age:p.age,ov:p.ov,pot:p.pot,value:p.value,wage:p.wage,goal:p.goal,personality:p.personality,trust:p.trust,happiness:p.happiness,fame:p.fame,contract:p.contract,form:p.form,client:p.client,scouted:p.scouted,rival:p.rival,lastTalk:p.lastTalk,agentContract:p.agentContract,academy:p.academy,injury:p.injury||0,demand:p.demand||null,fatigue:p.fatigue||0,commissionRate:p.commissionRate||7,history:p.history||null,stats:p.stats||null,live:p.live||null,role:p.role||null,selectionRole:p.selectionRole||null,selectionSince:p.selectionSince||0,performanceBonus:p.performanceBonus||null,playingPromise:p.playingPromise||null,development:p.development||null,lastClubMove:p.lastClubMove||0,clubNoticeYear:p.clubNoticeYear||0,cohort:p.cohort||0,retiredYear:p.retiredYear||0,retiredClub:p.retiredClub||null,clubContractEnd:p.clubContractEnd||0,clubRenewal:p.clubRenewal||null,contractWarning:p.contractWarning||0,lastRenewalRequest:p.lastRenewalRequest||0,agencyGroup:p.agencyGroup||0,releaseClause:p.releaseClause||0,sellOn:p.sellOn||null,clubListed:p.clubListed||false,nationality:p.nationality||"",secondary:p.secondary||"",edited:p.edited||false,...(p.academy||p.edited?{name:p.name,pos:p.pos}:{})}}
+function playerSaveData(p){return{id:p.id,league:p.league,club:p.club,age:p.age,ov:p.ov,pot:p.pot,value:p.value,wage:p.wage,goal:p.goal,personality:p.personality,trust:p.trust,happiness:p.happiness,fame:p.fame,contract:p.contract,form:p.form,client:p.client,scouted:p.scouted,rival:p.rival,lastTalk:p.lastTalk,agentContract:p.agentContract,academy:p.academy,injury:p.injury||0,demand:p.demand||null,fatigue:p.fatigue||0,commissionRate:p.commissionRate||7,history:p.history||null,stats:p.stats||null,live:p.live||null,role:p.role||null,selectionRole:p.selectionRole||null,selectionSince:p.selectionSince||0,performanceBonus:p.performanceBonus||null,playingPromise:p.playingPromise||null,development:p.development||null,lastClubMove:p.lastClubMove||0,clubNoticeYear:p.clubNoticeYear||0,cohort:p.cohort||0,retiredYear:p.retiredYear||0,retiredClub:p.retiredClub||null,clubContractEnd:p.clubContractEnd||0,clubRenewal:p.clubRenewal||null,contractWarning:p.contractWarning||0,lastRenewalRequest:p.lastRenewalRequest||0,agencyGroup:p.agencyGroup||0,retirementAge:p.retirementAge||0,retirementReason:p.retirementReason||"",releaseClause:p.releaseClause||0,sellOn:p.sellOn||null,clubListed:p.clubListed||false,nationality:p.nationality||"",secondary:p.secondary||"",edited:p.edited||false,...(p.academy||p.edited?{name:p.name,pos:p.pos}:{})}}
 function mark(p){
  const data=playerSaveData(p),base=WORLD_BASE_BY_ID.get(p.id);
  if(!base){S.mods[p.id]=data;return}
@@ -592,13 +595,12 @@ function applyMods(){
  }
 }
 function save(){
- if(S.phase==="career"){S.version="2.6.5";pruneInactiveDeals();if(S.inbox.length>1200)S.inbox.length=1200}
+ if(S.phase==="career"){S.version="2.6.6";pruneInactiveDeals();if(S.inbox.length>1200)S.inbox.length=1200}
  render();
+ const saveFailure=()=>toast("Kariyer kaydedilemedi. Kayıt ekranından bir kopya dışa aktarabilirsin.");
  try{
-   writeCareerSave();
- }catch(e){
-   toast("Kariyer kaydedilemedi. Kayıt ekranından bir kopya dışa aktarabilirsin.");
- }
+   writeCareerSave()?.catch(saveFailure);
+ }catch(error){saveFailure()}
 }
 const AUTOSAVE_FORMAT="aec-2";
 const AUTOSAVE_MAX_BYTES=24*1024*1024;
@@ -705,10 +707,18 @@ function expandAutosave(raw){
 }
 function writeCareerSave(){
  const raw=encodeAutosave(S);
- if(lastSavedRaw===raw&&localStorage.getItem(SAVE_KEY)===raw)return;
- if(lastSavedRaw) localStorage.setItem(BACKUP_KEY,lastSavedRaw);
- localStorage.setItem(SAVE_KEY,raw);
- lastSavedRaw=raw;
+ try{
+   largeSaveMode=largeSaveMode||localStorage.getItem(LARGE_SAVE_KEY)==="1";
+   if(largeSaveMode)return writeLargeCareer(raw);
+   if(lastSavedRaw===raw&&localStorage.getItem(SAVE_KEY)===raw)return;
+   if(lastSavedRaw)localStorage.setItem(BACKUP_KEY,lastSavedRaw);
+   localStorage.setItem(SAVE_KEY,raw);
+   lastSavedRaw=raw;
+ }catch(error){
+   if(error.name!=="QuotaExceededError")throw error;
+   largeSaveMode=true;
+   return writeLargeCareer(raw);
+ }
 }
 function clients(){return WORLD.filter(p=>p.client)}
 function office(){return OFFICES[S.office||0]}
@@ -985,7 +995,6 @@ function showDevelopment(id){
  <button class="ghost" data-act="close">Kapat</button>`);
 }
 
-function randomClub(){let l=choice(divisionLeagues());return{league:l.name,leaguePower:l.power,club:choice(l.teams)}}
 function squadRole(p,club,youth=false,formBoost=0,dynamic=false){
  const peers=(youth?WORLD:roster(club)).filter(other=>other.id!==p.id&&playingClub(other)===club&&formationRoleMatches(other,p.pos)&&(!dynamic||!other.injury)&&(youth?other.age<=20:!other.development?.loan||other.development.loan.youth===false));
  const slots=Math.max(1,clubShape(club).filter(pos=>formationRoleMatches(p,pos)).length);
@@ -1007,16 +1016,18 @@ function competitionText(o){
  return `${label} · mevkisinde ${o.ahead}/${o.peers} oyuncu güç sıralamasında önde`;
 }
 function offerFit(p,o){
+ const market=countryOfLeague(o.league);
+ const geography=transferPreference(p,market);
  let points=0,reason="Oyuncunun önceliğine belirgin katkı görünmüyor.";
  if(p.goal==="Para"&&o.wage>p.wage*1.18){points=18;reason="Maaş beklentisini karşılıyor."}
  if(p.goal==="Büyük Kulüp"&&o.leaguePower>=80){points=18;reason="Güçlü bir ligde oynama fırsatı."}
- if(p.goal==="Avrupa"&&!["Brezilya","Arjantin","Türkiye"].includes(o.league)){points=12;reason="Avrupa hedefiyle uyumlu."}
- if(p.goal==="Memleket"&&o.league===S.home){points=14;reason="Ana pazara dönüş fırsatı."}
+ if(p.goal==="Avrupa"){const europe=market&&nationContinent(market)==="Avrupa";points=europe?12:-10;reason=europe?"Avrupa hedefiyle uyumlu.":"Bu teklif Avrupa hedefiyle uyuşmuyor."; }
+ if(p.goal==="Memleket"&&market===playerNation(p)){points=14;reason="Kendi ülkesine dönüş fırsatı."}
  if(p.goal===PLAYING_TIME){
    points={starter:22,rotation:4,bench:-18}[o.role]??0;
    reason={starter:"İlk 11 rolü, düzenli forma hedefini destekliyor.",rotation:"Rotasyon rolü, oyuncunun süre hedefini kısmen karşılıyor.",bench:"Yedek rolü, oyuncunun düzenli forma hedefiyle çatışıyor."}[o.role];
  }
- return {points,reason};
+ return {points:points+geography.score,reason:reason+" "+geography.reason};
 }
 function calendarWeek(year=S.year||2026,week=S.week){
  return year*52+week-1;
@@ -1055,11 +1066,7 @@ function marketValueCeiling(p){
 function changeMarketValue(p,factor){
  p.value=Math.max(20000,Math.min(marketValueCeiling(p),Math.round(p.value*factor/5000)*5000));
 }
-function createOffer(p,forced=false){let d=randomClub();
-if(d.club===p.club){
-  const league=divisionOfClub(d.club);
-  d.club=choice(league.teams.filter(club=>club!==p.club));
-}
+function createOffer(p,forced=false){let d=transferDestination(p);
 let relation=getRelation(d.club);
 let fee=freeAgent(p)?0:Math.round(p.value*(0.82+rand()*.58+(relation-50)/450)/50000)*50000;
 let wage=Math.round(p.wage*(0.96+rand()*.22+(p.trust>70?.05:0))/500)*500;
@@ -1108,6 +1115,7 @@ function acceptOffer(id){
  if(!affordableClubOffer(p,o))return toast("Kulübün kalan bütçesi bu teklifi karşılamıyor.");
  if(!canTransfer()&&!o.precontract&&!freeAgent(p))return toast("Bu teklif transfer dönemi açılınca kabul edilebilir.");
  if(p.injury>0&&ri(1,100)<=55)return toast("Kulüp sağlık raporu yüzünden beklemeye aldı.");
+ updateOfferFit(p,o);
  const supportsPromise=promiseActive(p)&&o.role==="starter";
  const acceptChance=Math.max(5,Math.min(95,54+o.fit+(p.trust-50)*.45+(o.relation-50)*.15+(supportsPromise?8:0)));
  if(ri(1,100)>acceptChance){
@@ -1237,14 +1245,36 @@ function negotiateOffer(id,mode){
  save();toast("Kulüp karşı teklifi kabul etti.");
 }
 function rejectOffer(id){S.offers=S.offers.filter(x=>x.id!=id||x.agreed);save();toast("Teklif reddedildi.")}
-function generateSponsors(){let list=clients().filter(p=>(p.fame>45||p.ov>68)&&p.injury<=0&&!S.sponsors.some(s=>s.playerId===p.id));
-if(!list.length)return toast("Sponsor için sağlıklı ve ünlü oyuncu lazım.");
-let count=0;list.forEach(p=>{let chance=10+p.fame*.45+commercialBonus()+companyLevel("media")*4+(p.demand?.type==="sponsor"?18:0);if(ri(1,100)<=chance){let brand=choice(BRANDS),weekly=Math.round((p.fame*p.wage*.0035+ri(1000,4500))*(1+companyLevel("agencywear")*.05)/500)*500,bonus=Math.round(weekly*ri(2,5));S.sponsors.unshift({id:Date.now()+ri(1,9999),playerId:p.id,brand,weekly,bonus,weeks:ri(8,24),active:false,offerWeeks:4});count++}});
-S.inbox.unshift(count?`${count} sponsor fırsatı geldi.`:"Sponsor fırsatı çıkmadı.");save();toast(`${count} sponsor fırsatı.`)}
-function acceptSponsor(id){let s=S.sponsors.find(x=>x.id==id),p=WORLD_BY_ID.get(s?.playerId);if(!p?.client||s.active||S.sponsors.some(other=>other.playerId===p.id&&other.active))return;
-s.active=true;
-S.money+=s.bonus;p.fame=Math.min(100,p.fame+2+companyLevel("media"));p.trust=Math.min(100,p.trust+2);if(p.demand?.type==="sponsor"){p.demand=null;p.trust=Math.min(100,p.trust+8)}
-mark(p);S.inbox.unshift(`${p.name}, ${s.brand} sponsorluğunu imzaladı. Peşin komisyon: ${euro(s.bonus)}.`);save();toast("Sponsor imzalandı.")}
+function generateSponsors(){
+ if(S.lastSponsorSearch===calendarWeek())return toast("Bu hafta sponsorluk pazarı zaten kontrol edildi.");
+ const eligible=clients().filter(p=>(p.fame>45||p.ov>68)&&!p.injury&&sponsorOpportunities(p).length);
+ if(!eligible.length)return toast("Yeni sponsorluk kategorisine uygun sağlıklı oyuncu yok.");
+ S.lastSponsorSearch=calendarWeek();
+ let count=0;
+ for(const p of eligible){
+   const chance=10+p.fame*.45+commercialBonus()+companyLevel("media")*4+(p.demand?.type==="sponsor"?18:0);
+   if(ri(1,100)>chance)continue;
+   for(const [category,type] of sponsorOpportunities(p)){
+     S.sponsors.unshift(sponsorDeal(p,category,type));
+     count++;
+   }
+ }
+ S.inbox.unshift(count?`${count} sponsor fırsatı geldi.`:"Sponsor fırsatı çıkmadı.");save();toast(`${count} sponsor fırsatı.`);
+}
+function acceptSponsor(id){
+ const deal=S.sponsors.find(row=>row.id===id);
+ if(!deal||!canSignSponsor(deal))return;
+ const p=WORLD_BY_ID.get(deal.playerId);
+ deal.active=true;
+ S.sponsors=S.sponsors.filter(row=>row===deal||row.playerId!==p.id||row.active||canSignSponsor(row));
+ S.money+=deal.bonus;
+ p.fame=Math.min(100,p.fame+(SPONSOR_TYPES[deal.category]?.fame||2)+companyLevel("media"));
+ p.trust=Math.min(100,p.trust+(p.demand?.type==="sponsor"?10:2));
+ if(p.demand?.type==="sponsor")p.demand=null;
+ mark(p);
+ S.inbox.unshift(`${p.name}, ${deal.brand} sponsorluğunu imzaladı. Peşin komisyon: ${euro(deal.bonus)}.`);
+ save();toast("Sponsor imzalandı.");
+}
 function rejectSponsor(id){if(S.sponsors.some(s=>s.id==id&&s.active))return toast("İmzalı sponsor sözleşmesi süresi dolana kadar geçerli.");S.sponsors=S.sponsors.filter(x=>x.id!=id);save();toast("Sponsor reddedildi.")}
 function buyOffice(i){let next=OFFICES[i];if(!next)return;if(S.money<next.cost)return toast("Para yetmiyor.");S.money-=next.cost;S.office=i;S.inbox.unshift(`Ofis yükseltildi: ${next.name}. Kapasite ${next.cap}.`);save();toast("Ofis yükseldi.")}
 function hireStaff(key){let st=STAFF.find(x=>x.key===key);if(S.staff[key])return;if(S.money<st.cost)return toast("Para yetmiyor.");S.money-=st.cost;S.staff[key]=true;S.inbox.unshift(`${st.name} işe alındı.`);save();toast("Personel alındı.")}
@@ -1282,7 +1312,7 @@ function startSeason(){
    if(p.retiredYear)continue;
    p.age++;
    if(!p.clubContractEnd)p.contract=Math.max(0,p.contract-1);
-   if(p.age>=(p.pos==="GK"?39:37)){retireFootballer(p);continue}
+   if(p.age>=retirementOutlook(p).age){retireFootballer(p);continue}
    const decline=playerDecline(p.age,p.pos);
    if(decline){p.ov=Math.max(35,p.ov-decline);changeMarketValue(p,1-decline*.045)}
    p.lastTalk=0;
@@ -1394,7 +1424,7 @@ const CLUB_STRATEGIES={
 };
 const CLUB_SHAPE=["GK","RB","CB","CB","LB","DM","CM","AM","RW","ST","LW"];
 const CLUBS=LEAGUES.flatMap(league=>league.teams.map((name,index)=>({
- name,league:league.name,power:league.power,index
+ name,league:league.name,power:league.power,index,expanded:league.expanded
 })));
 const CLUB_BY_NAME=new Map(CLUBS.map(club=>[club.name,club]));
 let clubIndexes=null;
@@ -1526,7 +1556,8 @@ function prepareLineup(club){
  state.lineup=lineup.map(entry=>entry.p.id);
  state.bench=available.sort((a,b)=>b.score-a.score).slice(0,7).map(entry=>entry.p.id);
  state.selectionWeek=calendarWeek();
- return lineup.length?lineup.reduce((total,entry)=>total+entry.score,0)/CLUB_SHAPE.length:35;
+ const cohesion=squadDynamics(club,lineup.map(entry=>entry.p)).cohesion;
+ return lineup.length?lineup.reduce((total,entry)=>total+entry.score,0)/CLUB_SHAPE.length+(cohesion-66)*.095:35;
 }
 const MATCH_STATS=new Map();
 const MATCH_LOAD=new Map();
@@ -1622,6 +1653,11 @@ function playSeniorFixture(fixture){
  matchTeamPlan(fixture,fixture.away);
  const gate=Math.round((18000+fixtureStrength(fixture.home)*42000)*(1+(host.manager.stadium-1)*.18));
  host.cash+=gate;book(fixture.home,"gate",gate);
+ const sponsorship=S.sponsorContracts[fixture.home];
+ if(sponsorship?.until>calendarWeek()&&sponsorship.gate){
+   const bonus=Math.round(gate*sponsorship.gate);
+   host.cash+=bonus;book(fixture.home,"sponsor",bonus);
+ }
  const victor=fixture.homeGoals>fixture.awayGoals?fixture.home:fixture.homeGoals<fixture.awayGoals?fixture.away:null;
  if(victor){
    const extra=clubSponsorWin(victor);
@@ -1784,6 +1820,7 @@ function renderCareerArchive(){
 
 function academyIntake(cohort){
  return CLUBS.flatMap((club,index)=>Array.from({length:4},(_,slot)=>{
+   if(club.expanded&&cohort<(S.worldExpansionCohort||1))return null;
    const id=200000+cohort*10000+index*4+slot;
    const roll=key=>fixtureNoise(`intake|${id}|${key}`);
    const pick=(array,key)=>array[Math.floor(roll(key)*array.length)];
@@ -1794,7 +1831,7 @@ function academyIntake(cohort){
      wage:1500+Math.round(roll("wage")*9)*250,contract:3,goal:pick(GOALS,"goal"),personality:pick(PERSONALITIES,"personality"),
      trust:34+Math.round(roll("trust")*19),happiness:66,fame:20,form:65,client:false,scouted:false,rival:null,lastTalk:0,
      agentContract:0,academy:false,injury:0,demand:null,fatigue:0,commissionRate:7,history:null,stats:null,live:null,cohort};
- }));
+ })).filter(Boolean);
 }
 function registerClubYouth(cohort){
  S.clubCohorts.push(cohort);
@@ -1820,6 +1857,8 @@ function baseSeasonValue(base,seasons,key){
 }
 function retireFootballer(p){
  const wasClient=p.client;
+ const retirement=retirementOutlook(p);
+ p.retirementAge=p.age;p.retirementReason=retirement.reason;
  p.retiredYear=S.year-1;
  p.retiredClub=p.club;
  p.club="Emekli";p.contract=0;p.clubContractEnd=0;p.wage=0;p.client=false;p.agentContract=0;p.rival=null;
@@ -1972,6 +2011,7 @@ function prepareLongCareer(){
  S.seasonScorers??={};
  S.seasonArchive??=[];
  archiveStatsCache=new Map();
+ if(S.cups)S.cups.push(...expansionDomesticCups());
  if(!S.cups){
    initializeCups(S.seasonArchive[0]);
    // Preserve elapsed weeks when an older career is opened mid-season.
@@ -2049,7 +2089,7 @@ function aiTransferTerms(p,club,need){
  const valuation=p.contract===0?0:Math.round(p.value*(state.strategy==="contender"?1.04:state.strategy==="development"?.94:.86)/50000)*50000;
  const fee=p.releaseClause?Math.min(p.releaseClause,valuation):valuation;
  const wage=Math.max(500,Math.round(p.wage*(state.strategy==="contender"?1.11:state.strategy==="development"?1.03:.96)/500)*500);
- const o={id:calendarWeek()*100000+p.id*126+club.index,playerId:p.id,club:club.name,league:club.league,leaguePower:club.power,
+ const o={id:calendarWeek()*10000000000+p.id*1000+CLUB_CODE.get(club.name),playerId:p.id,club:club.name,league:club.league,leaguePower:club.power,
    fee,wage,years:state.strategy==="development"?4:2,rounds:0,precontract:false,positionNeeded:true,reason,relation:getRelation(club.name),...role};
  updateOfferFit(p,o);
  o.commission=offerCommission(p,o);
@@ -2072,7 +2112,7 @@ function startClubLoan(p,o){
  if(p.development?.loan||!canTransfer()||!clubCanFund(o.club,0,o.wageShare))return false;
  const plan=ensureDevelopment(p);
  const from=p.club;
- plan.loan={club:o.club,league:o.league,role:o.role,youth:false,selectionSince:calendarWeek(),endsAt:calendarWeek()+o.duration+1,
+ plan.loan={club:o.club,league:o.league,role:o.role,youth:false,start:calendarWeek(),selectionSince:calendarWeek(),endsAt:calendarWeek()+o.duration+1,
    wageShare:o.wageShare,buyOption:o.buyOption||0,apps:0,minutes:0};
  plan.offers=[];mark(p);clubIndexes=null;
  S.offers=S.offers.filter(deal=>deal.playerId!==p.id);
@@ -2092,6 +2132,7 @@ function marketLoan(p,club,need){
 function runClubMarket(freeOnly=false){
  const week=calendarWeek(),allClients=clients().filter(availableForOffers);
  const teams=CLUBS.map(currentClubInfo).sort((a,b)=>fixtureNoise(`market|${week}|${a.name}`)-fixtureNoise(`market|${week}|${b.name}`));
+ const market=transferMarketIndex();
  for(const club of teams){
    const state=S.clubAI[club.name],strategy=CLUB_STRATEGIES[state.strategy];
    if(canManage(club.name)&&state.manager.delegation?.mode==="pause")continue;
@@ -2101,7 +2142,7 @@ function runClubMarket(freeOnly=false){
    state.priority=need;
    const room=clubAvailable(club.name);
    const client=allClients.filter(p=>(!freeOnly||freeAgent(p))&&p.club!==club.name&&formationRoleMatches(p,need.pos)&&p.ov>=need.best-7)
-     .sort((a,b)=>strategyFit(b,state)+b.ov-strategyFit(a,state)-a.ov)[0];
+     .sort((a,b)=>recruitmentScore(b,club,state)-recruitmentScore(a,club,state))[0];
    if(client){
      let offer=aiTransferTerms(client,club,need);
      if(!freeOnly&&state.strategy==="development"&&client.age<=21&&client.contract>0&&offer.role!=="bench"&&fixtureNoise(`loanInterest|${week}|${client.id}|${club.name}`)<.7){
@@ -2113,10 +2154,10 @@ function runClubMarket(freeOnly=false){
        continue;
      }
    }
-   const options=WORLD.filter(p=>!p.retiredYear&&(!freeOnly||freeAgent(p))&&!p.client&&!p.academy&&!p.development?.loan&&formationRoleMatches(p,need.pos)&&p.club!==club.name&&
+   const options=marketCandidates(market,club,need.pos,week).filter(p=>!p.retiredYear&&(!freeOnly||freeAgent(p))&&!p.client&&!p.academy&&!p.development?.loan&&formationRoleMatches(p,need.pos)&&p.club!==club.name&&
        p.age<=34&&p.ov>=need.best-6&&(p.lastClubMove||0)<week-5&&p.wage*.94<=room.wage);
-   options.sort((a,b)=>b.ov+strategyFit(b,state)-a.ov-strategyFit(a,state));
-   for(const p of options.slice(0,32)){
+   const ranked=options.map(p=>({p,score:recruitmentScore(p,club,state)})).sort((a,b)=>b.score-a.score);
+   for(const {p} of ranked.slice(0,32)){
      const seller=S.clubAI[p.club];
      const pressure=seller&&(seller.debt>0||seller.approach==="Temkinli"||seller.strategy==="budget");
      const surplus=!seller||roster(p.club).filter(q=>q.pos===p.pos&&q.ov>=p.ov-5).length>=(pressure?2:3);
@@ -2124,7 +2165,7 @@ function runClubMarket(freeOnly=false){
      if(!surplus&&!p.clubListed&&!(p.releaseClause&&offer.fee>=p.releaseClause))continue;
      const spending=state.approach==="Temkinli"?strategy.spend*.75:strategy.spend;
      if(offer.fee>room.cash*spending||!affordableClubOffer(p,offer))continue;
-     if(moveBetweenClubs(p,offer))break;
+     if(playerConsidersMove(p,offer)&&moveBetweenClubs(p,offer))break;
    }
  }
  if(freeOnly)return;
@@ -2244,7 +2285,7 @@ function trackPerformanceBonus(p,match){
  S.inbox.unshift(`${p.name} performans bonusunu kazandı. Ajans komisyonu ${euro(share)}.`);
 }
 
-function nextWeek(){if(S.phase!=="career")return toast("Önce kariyer aç.");
+function nextWeek(){if(storageTransition)return;if(S.phase!=="career")return toast("Önce kariyer aç.");
 S.week++;
 if(S.week>52)startSeason();
 S.transferWindow=transferWindowName();
@@ -2364,11 +2405,14 @@ function readCareer(raw){
  }
  return obj;
 }
-function previewCareer(source){
+async function previewCareer(source){
  clearSavePreview();
  try{
    const code=$("saveText").value.trim();
-   const raw=source==="backup"?localStorage.getItem(BACKUP_KEY):decodeURIComponent(escape(atob(code)));
+   if(source==="backup"&&largeSaveMode)await saveQueue;
+   const raw=source==="backup"
+     ? (largeSaveMode?(await readLargeCareer())?.backup:localStorage.getItem(BACKUP_KEY))
+     : new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(code),character=>character.charCodeAt(0)));
    if(!raw)throw new Error("No backup");
    const career=readCareer(raw);
    pendingSave={raw,source,code};
@@ -2380,41 +2424,49 @@ function previewCareer(source){
    toast(source==="backup"?"Geçerli bir yedek bulunamadı.":"Kayıt kodu hatalı.");
  }
 }
-function importSave(){
- if(!pendingSave)return;
+async function importSave(){
+ if(!pendingSave||storageTransition)return;
  if(pendingSave.source==="code"&&pendingSave.code!==$("saveText").value.trim()){
    clearSavePreview();
    return toast("Kayıt kodunu tekrar önizle.");
  }
+ storageTransition=true;
  const previous={state:S,world:WORLD,players:WORLD_BY_ID,base:WORLD_BASE_BY_ID,indexes:clubIndexes,statsCache:archiveStatsCache,results:currentResults,seed,page};
  try{
    S=readCareer(pendingSave.raw);
    restoreCareer();
    currentResults=[];page=0;
-   S.version="2.6.5";
+   S.version="2.6.6";
    render();
-   writeCareerSave();
+   const write=writeCareerSave();
+   if(write)await write;
  }catch(e){
    S=previous.state;invalidateDivisions();WORLD=previous.world;WORLD_BY_ID=previous.players;WORLD_BASE_BY_ID=previous.base;clubIndexes=previous.indexes;archiveStatsCache=previous.statsCache;
    currentResults=previous.results;seed=previous.seed;page=previous.page;
    render();toast("Kayıt yüklenemedi. Açık kariyer korundu.");
    return;
- }
+ }finally{storageTransition=false}
  clearSavePreview();
  tab("home");toast("Kayıt yüklendi.");
 }
 function clearInbox(){S.inbox=[];save()}
-function newCareer(){
+async function newCareer(){
  if(!confirm("Yeni kariyer ekranına geçilsin mi? Mevcut kayıt yedekte saklanır."))return;
+ storageTransition=true;
  try{
-   if(lastSavedRaw)localStorage.setItem(BACKUP_KEY,lastSavedRaw);
-   localStorage.setItem(SAVE_KEY,JSON.stringify(fresh()));
+   const reset=JSON.stringify(fresh());
+   if(largeSaveMode)await writeLargeCareer(reset,true);
+   else {
+     if(lastSavedRaw)localStorage.setItem(BACKUP_KEY,lastSavedRaw);
+     localStorage.setItem(SAVE_KEY,reset);
+   }
  }catch(e){return toast("Yedek yazılamadı. Açık kariyer korundu.")}
+ finally{storageTransition=false}
  lastSavedRaw=null;
  clearSavePreview();S=fresh();buildWorld();currentResults=[];page=0;
  render();show("start");toast("Yeni kariyer ekranı.");
 }
-function setup(){
+function setup(slots){
  $("leagueView").replaceChildren(...LEAGUES.map(l=>new Option(l.name,l.name)));
  $("homeMarket").innerHTML=LEAGUES.map(l=>`<option>${l.name}</option>`).join("");
  $("fLeague").innerHTML='<option value="">Hepsi</option>'+LEAGUES.map(l=>`<option>${l.name}</option>`).join("");
@@ -2422,11 +2474,12 @@ function setup(){
  $("fGoal").innerHTML='<option value="">Hepsi</option>'+GOALS.map(g=>`<option>${g}</option>`).join("");
  let loaded=false;
  try{
-   const primary=localStorage.getItem(SAVE_KEY);
-   const keys=primary?[SAVE_KEY,BACKUP_KEY,...OLD_SAVE_KEYS]:[SAVE_KEY,...OLD_SAVE_KEYS,BACKUP_KEY];
+   const primary=slots?.primary??localStorage.getItem(SAVE_KEY);
+   const backup=slots?.backup??localStorage.getItem(BACKUP_KEY);
+   const legacy=OLD_SAVE_KEYS.map(key=>({key,raw:localStorage.getItem(key)}));
+   const records=[{key:SAVE_KEY,raw:primary},...(primary?[{key:BACKUP_KEY,raw:backup},...legacy]:[...legacy,{key:BACKUP_KEY,raw:backup}])];
    if(primary!==JSON.stringify(fresh())){
-     for(const key of keys){
-       const raw=localStorage.getItem(key);
+     for(const {key,raw} of records){
        if(!raw)continue;
        try{
          S=readCareer(raw);
@@ -2518,8 +2571,10 @@ function bestClubFits(p){
    fit+=Math.round((rel-50)/3);
    if(p.goal==="Büyük Kulüp"&&t.power>=80)fit+=14;
    if(p.goal===PLAYING_TIME&&squadRole(p,t.name).role==="starter")fit+=12;
-   if(p.goal==="Avrupa"&&!["Brezilya","Arjantin","Türkiye"].includes(t.league))fit+=8;
-   if(p.goal==="Memleket"&&t.league===S.home)fit+=10;
+   const market=countryOfLeague(t.league);
+   fit+=transferPreference(p,market).score;
+   if(p.goal==="Avrupa")fit+=nationContinent(market)==="Avrupa"?8:-10;
+   if(p.goal==="Memleket"&&market===playerNation(p))fit+=10;
    return {...t,fit:Math.max(0,fit)};
  }).sort((a,b)=>b.fit-a.fit).slice(0,5);
  return teams;
@@ -2674,7 +2729,7 @@ function updateAwards(force=false){
  return true;
 }
 function updateMarketRecords(){ ensureV24(); let topValue=WORLD.filter(p=>!p.retiredYear).sort((a,b)=>b.value-a.value).slice(0,5); let topYoung=WORLD.filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot).slice(0,5); S.records.market=[{title:"En değerli oyuncular",items:topValue.map(p=>`${p.name} — ${short(p.value)} — ${p.club}`)},{title:"En iyi wonderkidler",items:topYoung.map(p=>`${p.name} — POT ${p.pot} — ${p.club}`)},{title:"Ajans rekoru",items:[`Müşteri: ${clients().length}/${cap()}`,`Ajans seviyesi: ${agencyLevel().name}`,`Kulüp hissesi: ${Object.keys(S.clubStocks||{}).length} kulüp`,`Şirket: ${(S.companies||[]).length}`]}]; }
-function actionPanelConsole(){ ensureV24(); return `<div class="console"><div class="console-title">Yönetim Merkezi v2.6.5</div><div class="kpi"><div class="mini"><div class="label">Ajans seviyesi</div><div class="num">${agencyLevel().level}</div><div class="sub">${agencyLevel().name}</div></div><div class="mini"><div class="label">Şirket geliri</div><div class="num">${euro(companyIncome())}</div></div><div class="mini"><div class="label">Hisse geliri</div><div class="num">${euro(clubDividend())}</div></div><div class="mini"><div class="label">Dünya NPC</div><div class="num">${WORLD.length.toLocaleString("tr-TR")}</div></div></div></div>`; }
+function actionPanelConsole(){ ensureV24(); return `<div class="console"><div class="console-title">Yönetim Merkezi v2.6.6</div><div class="kpi"><div class="mini"><div class="label">Ajans seviyesi</div><div class="num">${agencyLevel().level}</div><div class="sub">${agencyLevel().name}</div></div><div class="mini"><div class="label">Şirket geliri</div><div class="num">${euro(companyIncome())}</div></div><div class="mini"><div class="label">Hisse geliri</div><div class="num">${euro(clubDividend())}</div></div><div class="mini"><div class="label">Dünya NPC</div><div class="num">${WORLD.length.toLocaleString("tr-TR")}</div></div></div></div>`; }
 
 function agencyLevel(){
  let pts=(S.rep||0)+(clients().length*2)+Math.min(30,Math.floor((S.money||0)/250000));
@@ -2747,6 +2802,7 @@ function clubProfile(club,league,power){
  </div>
  <div class="event info"><b>İhtiyaçlar:</b> ${needs.join(", ")}</div>
  ${clubIntelligence(club)}
+ ${squadDynamicsCard(club)}
  <button class="gold" data-act="openManagement" data-club="${club}">Kulüp yönetimi</button>
  <button class="primary" data-act="clubMeeting" data-club="${club}">Kulüple toplantı yap - €25.000</button><button class="orange" data-act="buyClubStock" data-club="${club}">Kulüp hissesi al (%${stockPercent(club)})</button>
  <button class="gold" data-act="clubRumor" data-club="${club}">Transfer ihtiyacı sor - €10.000</button>
@@ -2875,7 +2931,7 @@ function restoreCareer(){
    }
    if(o.agreed)o.scheduledAt??=nextWindowWeek();
  }
- if(!["2.5.2","2.6.0","2.6.1","2.6.2","2.6.3","2.6.4","2.6.5"].includes(S.version)){
+ if(!["2.5.2","2.6.0","2.6.1","2.6.2","2.6.3","2.6.4","2.6.5","2.6.6"].includes(S.version)){
    for(const p of WORLD){
      if(S.mods[p.id]&&p.value>marketValueCeiling(p)){
        changeMarketValue(p,1);
@@ -2891,6 +2947,10 @@ function restoreCareer(){
    }
  }
  S.offers=S.offers.filter(offerOpen);
+ for(const offer of S.offers){
+   const player=WORLD_BY_ID.get(offer.playerId);
+   if(player&&!offer.agreed)updateOfferFit(player,offer);
+ }
  pruneInactiveDeals();
  if(legacy)for(const id of Object.keys(S.mods)){
    const player=WORLD_BY_ID.get(Number(id));
@@ -3087,7 +3147,7 @@ function renderOffers(){
    .filter(([id])=>!filter.value||String(id)===filter.value)
    .map(([id,offers])=>{
      const p=WORLD_BY_ID.get(id);
-     const rows=offers.sort((a,b)=>b.commission-a.commission).map(o=>{
+     const rows=offers.sort((a,b)=>b.fit-a.fit||b.commission-a.commission).map(o=>{
        const details=(o.reason?o.reason+". ":"")+offerFit(p,o).reason+(o.positionNeeded?" Kulüp bu pozisyonda oyuncu arıyor.":"")+(o.dataBonus?` Scout veri platformu +${o.dataBonus} uyum.`:"");
        const promiseNote=promiseActive(p)?(o.role==="starter"?"Vaat için uygun rol":"Vaat için düzenli süre riski"):"";
        const deadline=o.agreed
@@ -3098,13 +3158,13 @@ function renderOffers(){
      return `<div class="card"><div class="name">${p.name} · ${offers.length} teklif</div><div class="sub">Oyuncu hedefi: ${p.goal} • Mevcut maaş ${euro(p.wage)}</div>${rows}</div>`;
    }).join("")||'<div class="event">Aktif teklif yok.</div>';
 }
-function render(){let career=S.phase==="career";$("saveBack").hidden=career;document.querySelector('[data-act="exportSave"]').hidden=!career;$("tabs").style.display=career?"flex":"none";$("bottomBar").style.display=career?"block":"none";if(!career){$("agencyLine").textContent="Yeni ajans kariyeri";$("moneyLine").textContent="";$("dateLine").textContent="v2.6.5 Yönetim Merkezi";return}$("agencyLine").textContent=`${S.manager} • ${S.agency}`;$("moneyLine").textContent=euro(S.money);$("dateLine").textContent=`${S.year||2026} • Hafta ${S.week} • ${transferWindowLabel()}`;$("rep").textContent=S.rep;$("repBar").style.width=Math.max(0,Math.min(100,S.rep))+"%";$("clientCount").textContent=`${clients().length}/${cap()}`;$("weeklyIncome").textContent=euro(netWeeklyIncome());$("officeName").textContent=office().name;$("agencySummary").innerHTML=actionPanelConsole()+`<div class="muted">${escapeHTML(S.agency)}, ${S.home} pazarından doğdu. Ajans seviyesi: ${agencyLevel().level} - ${agencyLevel().name}. Dünya havuzu: ${WORLD.length.toLocaleString("tr-TR")} oyuncu NPC. Oyuncu kariyeri, kulüp ilişkileri ve yatırımları yönetiyorsun.</div>`;$("homeNews").innerHTML=`<div class="event good"><b>Bugün Ne Yapmalısın?</b></div>${actionPlanItems().map(x=>`<div class="event advice">${x}</div>`).join("")}`+(S.inbox||[]).slice(0,7).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Haber yok.</div>';
+function render(){let career=S.phase==="career";$("saveBack").hidden=career;document.querySelector('[data-act="exportSave"]').hidden=!career;$("tabs").style.display=career?"flex":"none";$("bottomBar").style.display=career?"block":"none";if(!career){$("agencyLine").textContent="Yeni ajans kariyeri";$("moneyLine").textContent="";$("dateLine").textContent="v2.6.6 Yönetim Merkezi";return}$("agencyLine").textContent=`${S.manager} • ${S.agency}`;$("moneyLine").textContent=euro(S.money);$("dateLine").textContent=`${S.year||2026} • Hafta ${S.week} • ${transferWindowLabel()}`;$("rep").textContent=S.rep;$("repBar").style.width=Math.max(0,Math.min(100,S.rep))+"%";$("clientCount").textContent=`${clients().length}/${cap()}`;$("weeklyIncome").textContent=euro(netWeeklyIncome());$("officeName").textContent=office().name;$("agencySummary").innerHTML=actionPanelConsole()+`<div class="muted">${escapeHTML(S.agency)}, ${S.home} pazarından doğdu. Ajans seviyesi: ${agencyLevel().level} - ${agencyLevel().name}. Dünya havuzu: ${WORLD.length.toLocaleString("tr-TR")} oyuncu NPC. Oyuncu kariyeri, kulüp ilişkileri ve yatırımları yönetiyorsun.</div>`;$("homeNews").innerHTML=`<div class="event good"><b>Bugün Ne Yapmalısın?</b></div>${actionPlanItems().map(x=>`<div class="event advice">${x}</div>`).join("")}`+(S.inbox||[]).slice(0,7).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Haber yok.</div>';
 if($("home").classList.contains("active"))$("agencyAgenda").innerHTML=agendaCard();
 renderExpansion();
 let obs=objectives();
 $("objectiveBadge").textContent=obs.filter(o=>o.done&&!S.claimedObjectives?.[o.id]).length+" ödül";
 $("objectiveList").innerHTML=obs.map(o=>`<div class="row"><div><div class="name">${o.title}</div><div class="sub">${o.desc} • Ödül ${euro(o.reward)} • İtibar +${o.rep}</div></div>${S.claimedObjectives?.[o.id]?'<span class="pill good">Alındı</span>':o.done?`<button class="gold" data-act="claimObjective" data-id="${o.id}">Ödülü al</button>`:'<span class="pill">Bekliyor</span>'}</div>`).join("");
-$("clientBadge").textContent=clients().length+" oyuncu";$("clientMeta").textContent=`Kapasite ${clients().length}/${cap()} • Ortalama güven ${Math.round(avg(clients(),"trust")||0)} • Ortalama değer ${euro(avg(clients(),"value")||0)}`;$("clientList").innerHTML=clients().length?clients().sort((a,b)=>b.value-a.value).map(playerRow).join(""):'<div class="event bad">Henüz oyuncun yok.</div>';renderSearchList();renderOffers();$("sponsorBadge").textContent=S.sponsors.filter(s=>s.active).length+" aktif • "+S.sponsors.filter(s=>!s.active).length+" teklif";$("sponsorList").innerHTML=(S.sponsors||[]).length?S.sponsors.map(s=>{let p=WORLD_BY_ID.get(s.playerId);return `<div class="card"><div class="row"><div><div class="name">${s.brand} x ${p?p.name:"Oyuncu"}</div><div class="sub">Haftalık ${euro(s.weekly)} • ${s.weeks} hafta • Peşin ${euro(s.bonus)}${s.target?" · "+s.target+" maçta 60 dk primi "+euro(s.performance):""}</div></div><span class="pill ${s.active?"good":"warn"}">${s.active?"Aktif":"Teklif"}</span></div>${s.active?"":`<button class="primary" data-act="acceptSponsor" data-id="${s.id}">İmzala ve peşin komisyonu al</button>${s.counter?"":`<div class="split">${[["upfront","Peşin artır"],["steady","Haftalığı artır"],["performance","Performans primi"]].map(([mode,label])=>`<button class="ghost" data-act="sponsorCounter" data-id="${s.id}" data-mode="${mode}">${label}</button>`).join("")}</div>`}`}${s.active?"":`<button class="ghost" data-act="rejectSponsor" data-id="${s.id}">Reddet</button>`}</div>`}).join(""):'<div class="event">Aktif sponsor yok.</div>';$("staffBadge").textContent=office().name;$("officePanel").innerHTML=OFFICES.map((o,i)=>`<div class="row"><div><div class="name">${o.name}</div><div class="sub">Kapasite ${o.cap} • Ajans bonusu +${o.bonus}</div></div>${i<=S.office?'<span class="pill good">Açık</span>':`<button class="gold" data-act="buyOffice" data-id="${i}">${euro(o.cost)}</button>`}</div>`).join("");$("staffList").innerHTML=STAFF.map(st=>`<div class="row"><div><div class="name">${st.name}</div><div class="sub">${st.desc} • ${st.bonus}</div></div>${S.staff?.[st.key]?'<span class="pill good">Alındı</span>':`<button class="primary" data-act="hireStaff" data-key="${st.key}">${euro(st.cost)}</button>`}</div>`).join("");renderAcademyPlans();$("academyBadge").textContent=(S.academy||[]).length+" aday";$("academyList").innerHTML=(S.academy||[]).length?S.academy.map(id=>{let p=WORLD_BY_ID.get(id);return `<div class="row"><div><div class="name">${p.name}</div><div class="sub">${p.pos} • ${p.age} yaş • GEN ${p.ov} • POT ${p.pot} • Güven ${p.trust}</div></div>${p.client?'<span class="pill good">Müşterim</span>':`<button class="gold" data-act="signAcademy" data-id="${p.id}">Bağla</button>`}</div>`}).join(""):'<div class="event">Akademi adayı yok.</div>';$("worldBadge").textContent=LEAGUES.length+" lig";$("worldList").innerHTML=divisionLeagues().map(l=>`<div class="card"><div class="row"><div><div class="name">${l.name}</div><div class="sub">${l.teams.length} takım • Güç ${l.power}</div></div><span class="pill ${l.name===S.home?'good':'info'}">${l.name===S.home?'Ana pazar':'Takip'}</span></div>${l.teams.map(t=>`<div class="row clubcard" data-act="clubProfile" data-club="${t}" data-league="${l.name}" data-power="${l.power}"><div><div class="name">${t}</div><div class="sub">Tıklanabilir kulüp • İlişki ${getRelation(t)} • İhtiyaç ${teamNeeds(t).join(", ")}</div></div><span class="pill">Aç</span></div>`).join("")}</div>`).join("");$("rivalList").innerHTML=RIVALS.map(r=>{let c=WORLD.filter(p=>p.rival===r.name).length;return `<div class="row"><div><div class="name">${r.name}</div><div class="sub">${r.style} • İtibar ${r.rep} • Agresiflik ${r.aggression}</div></div><span class="pill ${c?'bad':'info'}">${c} oyuncu</span></div>`}).join("");
+$("clientBadge").textContent=clients().length+" oyuncu";$("clientMeta").textContent=`Kapasite ${clients().length}/${cap()} • Ortalama güven ${Math.round(avg(clients(),"trust")||0)} • Ortalama değer ${euro(avg(clients(),"value")||0)}`;$("clientList").innerHTML=clients().length?clients().sort((a,b)=>b.value-a.value).map(playerRow).join(""):'<div class="event bad">Henüz oyuncun yok.</div>';renderSearchList();renderOffers();$("sponsorBadge").textContent=S.sponsors.filter(s=>s.active).length+" aktif • "+S.sponsors.filter(s=>!s.active).length+" teklif";$("sponsorList").innerHTML=sponsorRows();$("staffBadge").textContent=office().name;$("officePanel").innerHTML=OFFICES.map((o,i)=>`<div class="row"><div><div class="name">${o.name}</div><div class="sub">Kapasite ${o.cap} • Ajans bonusu +${o.bonus}</div></div>${i<=S.office?'<span class="pill good">Açık</span>':`<button class="gold" data-act="buyOffice" data-id="${i}">${euro(o.cost)}</button>`}</div>`).join("");$("staffList").innerHTML=STAFF.map(st=>`<div class="row"><div><div class="name">${st.name}</div><div class="sub">${st.desc} • ${st.bonus}</div></div>${S.staff?.[st.key]?'<span class="pill good">Alındı</span>':`<button class="primary" data-act="hireStaff" data-key="${st.key}">${euro(st.cost)}</button>`}</div>`).join("");renderAcademyPlans();$("academyBadge").textContent=(S.academy||[]).length+" aday";$("academyList").innerHTML=(S.academy||[]).length?S.academy.map(id=>{let p=WORLD_BY_ID.get(id);return `<div class="row"><div><div class="name">${p.name}</div><div class="sub">${p.pos} • ${p.age} yaş • GEN ${p.ov} • POT ${p.pot} • Güven ${p.trust}</div></div>${p.client?'<span class="pill good">Müşterim</span>':`<button class="gold" data-act="signAcademy" data-id="${p.id}">Bağla</button>`}</div>`}).join(""):'<div class="event">Akademi adayı yok.</div>';$("worldBadge").textContent=LEAGUES.length+" lig";if($("world").classList.contains("active"))$("worldList").innerHTML=divisionLeagues().map(l=>`<div class="card"><div class="row"><div><div class="name">${l.name}</div><div class="sub">${l.teams.length} takım • Güç ${l.power}</div></div><span class="pill ${l.name===S.home?'good':'info'}">${l.name===S.home?'Ana pazar':'Takip'}</span></div>${l.teams.map(t=>`<div class="row clubcard" data-act="clubProfile" data-club="${t}" data-league="${l.name}" data-power="${l.power}"><div><div class="name">${t}</div><div class="sub">Tıklanabilir kulüp • İlişki ${getRelation(t)} • İhtiyaç ${teamNeeds(t).join(", ")}</div></div><span class="pill">Aç</span></div>`).join("")}</div>`).join("");$("rivalList").innerHTML=RIVALS.map(r=>{let c=WORLD.filter(p=>p.rival===r.name).length;return `<div class="row"><div><div class="name">${r.name}</div><div class="sub">${r.style} • İtibar ${r.rep} • Agresiflik ${r.aggression}</div></div><span class="pill ${c?'bad':'info'}">${c} oyuncu</span></div>`}).join("");
 $("financeBadge").textContent=netWeeklyIncome()>=0?"Kâr":"Zarar";
 $("financePanel").innerHTML=`<div class="statgrid">
  <div class="mini"><div class="label">Brüt gelir</div><div class="num">${euro(weeklyIncome())}</div></div>
@@ -3146,7 +3206,7 @@ $("recordPanel").innerHTML=`<div class="card"><div class="name">Ödüller</div><
 
 v22InitFilters(); if($("teams")?.classList.contains("active"))renderTeams();
 $("inboxList").innerHTML=(S.inbox||[]).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Kutu boş.</div>'}
-function act(el){if(managementAction(el)||expansionAction(el))return;let a=el.dataset.act,id=Number(el.dataset.id);if(a==="startCareer")startCareer();if(a==="newCareer")newCareer();if(a==="close")close();if(a==="player")showPlayer(id);if(a==="scoutPlayer")scoutPlayer(id);if(a==="talkMenu")talkMenu(id);if(a==="resolvePlayingPromise")resolvePlayingPromise(id,el.dataset.mode);if(a==="development")showDevelopment(id);if(a==="trainingFocus")setTrainingFocus(id,el.dataset.focus);if(a==="searchLoan")searchLoan(id);if(a==="buyOption")chooseBuyOption(id);if(a==="acceptLoan")acceptLoan(id,el.dataset.club,Number(el.dataset.duration));if(a==="firstProContract")signFirstProContract(id);if(a==="talk")talk(id,el.dataset.type);if(a==="signClient")signClient(id);if(a==="poachPlayer")poachPlayer(id);if(a==="releaseClient")releaseClient(id);if(a==="renewContract")renewContract(id);if(a==="declineClubRenewal")declineClubRenewal(id);if(a==="careerPlan")careerPlan(id);if(a==="forceOffer")forceOffer(id);if(a==="generateOffers")generateOffers();if(a==="acceptOffer")acceptOffer(id);if(a==="negotiateOffer")showNegotiation(id);if(a==="applyTerms")negotiateOffer(id,el.dataset.mode);if(a==="rejectOffer")rejectOffer(id);if(a==="generateSponsors")generateSponsors();if(a==="acceptSponsor")acceptSponsor(id);if(a==="rejectSponsor")rejectSponsor(id);if(a==="buyOffice")buyOffice(id);if(a==="hireStaff")hireStaff(el.dataset.key);if(a==="refreshAcademy")refreshAcademy();if(a==="signAcademy")signAcademy(id);if(a==="searchPlayers")searchPlayers(true);if(a==="nextPage")nextPage();if(a==="prevPage")prevPage();if(a==="nextWeek"&&!simRunning)nextWeek();if(a==="exportSave")exportSave();if(a==="previewSave")previewCareer("code");if(a==="previewBackup")previewCareer("backup");if(a==="importSave")importSave();if(a==="openSave")show("savegame");if(a==="backToStart")show("start");if(a==="clearInbox")clearInbox();if(a==="claimObjective")claimObjective(el.dataset.id);if(a==="takeLoan")takeLoan(el.dataset.amount);if(a==="repayLoan")repayLoan(id);if(a==="resolveDemand")resolveDemand(id,el.dataset.mode);if(a==="healPlayer")healPlayer(id);if(a==="clubProfile")clubProfile(el.dataset.club,el.dataset.league,Number(el.dataset.power));if(a==="clubMeeting")clubMeeting(el.dataset.club);if(a==="clubRumor")clubRumor(el.dataset.club);if(a==="proposePlayer")proposePlayer(id,el.dataset.club);if(a==="renderTeams")renderTeams();if(a==="setContract")setContract(id,el.dataset.years,el.dataset.rate);if(a==="buyCompany")buyCompany(el.dataset.key);if(a==="upgradeCompany")upgradeCompany(el.dataset.key);if(a==="buyClubStock")buyClubStock(el.dataset.club);if(a==="refreshMatchPreviews")refreshMatchPreviews();if(a==="usePreview")usePreview(el.dataset.key);if(a==="forceAwards"){if(!updateAwards(true))return toast("Bu hafta ödüller zaten güncellendi.");updateMarketRecords();save();toast("Ödüller güncellendi.")}}
+function act(el){if(storageTransition)return;if(managementAction(el)||expansionAction(el))return;let a=el.dataset.act,id=Number(el.dataset.id);if(a==="startCareer")startCareer();if(a==="newCareer")newCareer();if(a==="close")close();if(a==="player")showPlayer(id);if(a==="scoutPlayer")scoutPlayer(id);if(a==="talkMenu")talkMenu(id);if(a==="resolvePlayingPromise")resolvePlayingPromise(id,el.dataset.mode);if(a==="development")showDevelopment(id);if(a==="trainingFocus")setTrainingFocus(id,el.dataset.focus);if(a==="searchLoan")searchLoan(id);if(a==="buyOption")chooseBuyOption(id);if(a==="acceptLoan")acceptLoan(id,el.dataset.club,Number(el.dataset.duration));if(a==="firstProContract")signFirstProContract(id);if(a==="talk")talk(id,el.dataset.type);if(a==="signClient")signClient(id);if(a==="poachPlayer")poachPlayer(id);if(a==="releaseClient")releaseClient(id);if(a==="renewContract")renewContract(id);if(a==="declineClubRenewal")declineClubRenewal(id);if(a==="careerPlan")careerPlan(id);if(a==="forceOffer")forceOffer(id);if(a==="generateOffers")generateOffers();if(a==="acceptOffer")acceptOffer(id);if(a==="negotiateOffer")showNegotiation(id);if(a==="applyTerms")negotiateOffer(id,el.dataset.mode);if(a==="rejectOffer")rejectOffer(id);if(a==="generateSponsors")generateSponsors();if(a==="acceptSponsor")acceptSponsor(id);if(a==="rejectSponsor")rejectSponsor(id);if(a==="buyOffice")buyOffice(id);if(a==="hireStaff")hireStaff(el.dataset.key);if(a==="refreshAcademy")refreshAcademy();if(a==="signAcademy")signAcademy(id);if(a==="searchPlayers")searchPlayers(true);if(a==="nextPage")nextPage();if(a==="prevPage")prevPage();if(a==="nextWeek"&&!simRunning)nextWeek();if(a==="exportSave")exportSave();if(a==="previewSave")previewCareer("code");if(a==="previewBackup")previewCareer("backup");if(a==="importSave")importSave();if(a==="openSave")show("savegame");if(a==="backToStart")show("start");if(a==="clearInbox")clearInbox();if(a==="claimObjective")claimObjective(el.dataset.id);if(a==="takeLoan")takeLoan(el.dataset.amount);if(a==="repayLoan")repayLoan(id);if(a==="resolveDemand")resolveDemand(id,el.dataset.mode);if(a==="healPlayer")healPlayer(id);if(a==="clubProfile")clubProfile(el.dataset.club,el.dataset.league,Number(el.dataset.power));if(a==="clubMeeting")clubMeeting(el.dataset.club);if(a==="clubRumor")clubRumor(el.dataset.club);if(a==="proposePlayer")proposePlayer(id,el.dataset.club);if(a==="renderTeams")renderTeams();if(a==="setContract")setContract(id,el.dataset.years,el.dataset.rate);if(a==="buyCompany")buyCompany(el.dataset.key);if(a==="upgradeCompany")upgradeCompany(el.dataset.key);if(a==="buyClubStock")buyClubStock(el.dataset.club);if(a==="refreshMatchPreviews")refreshMatchPreviews();if(a==="usePreview")usePreview(el.dataset.key);if(a==="forceAwards"){if(!updateAwards(true))return toast("Bu hafta ödüller zaten güncellendi.");updateMarketRecords();save();toast("Ödüller güncellendi.")}}
 document.addEventListener("click",e=>{let t=e.target.closest("[data-tab]");if(t){tab(t.dataset.tab);return}let a=e.target.closest("[data-act]");if(a){act(a);return}if(e.target.id==="modal")close()},{passive:true});
 document.addEventListener("touchend",e=>{let t=e.target.closest("[data-tab],[data-act]");if(!t)return;e.preventDefault();if(t.dataset.tab)tab(t.dataset.tab);else act(t)},{passive:false});
 document.addEventListener("change",e=>{if(e.target.id==="localeChoice")setInterfaceLocale();
@@ -3161,6 +3221,8 @@ document.addEventListener("input",e=>{if(e.target.id==="saveText")clearSavePrevi
 <script src="locales.js"></script>
 <script src="expansion.js"></script>
 <script src="management.js"></script>
-<script>setup();if(preferenceLocale!=="tr")new MutationObserver(localizeInterface).observe(document.body,{childList:true,subtree:true});</script>
+<script src="gameplay.js"></script>
+<script src="career-storage.js"></script>
+<script>startWithSavedCareer();if(preferenceLocale!=="tr")new MutationObserver(localizeInterface).observe(document.body,{childList:true,subtree:true});</script>
 </body>
 </html>

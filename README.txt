@@ -141,3 +141,13 @@ Cihaz kodlu bulut kaydı:
 - Aynı sunucuyu başka cihazdan kullanabilmek için erişilebilir bir HTTPS adresi, kalıcı kayıt dizini ve HTTPS ters vekil kur. AER_SAVE_DIR, AER_HOST ve AER_PORT ile dizin ve dinleme ayarları değiştirilebilir.
 - Kayıt ekranından cihaz kodu oluştur, kaydı gönder ve diğer cihazda aynı kodla önizle. Sunucu başka cihaz yeni sürüm yazdıysa eski sürüm üzerine yazmayı reddeder.
 - GitHub Pages gibi statik yayınlarda yerel kayıt, dışa aktarma ve mevcut özel HTTPS dosya kaydı çalışmaya devam eder. Cihaz kodlu özellik sunucuya bağlanınca açılır.
+
+v2.6.6 Transfer Pazarı ve Futbol Dünyası:
+- 46 ülke, 85 lig ve 734 kulüp. Yeni liglerde gerçek şehirler ve kurgusal kulüpler; 39 kademe geçişi.
+- Kuzey ve Güney Amerika için ayrı takvim, Asya ve iki Amerika bölgesinde üçüncü seviye kulüp kupaları, geniş turnuvalarda çok turlu elemeler.
+- Oyuncunun ülke tercihi, kişiliği ve beklenen rolü transfer kararını etkiler. Kulüpler yerel, bölgesel ve uzak pazarlarda aday arar.
+- Kulüp profilinde uyum, form, kondisyon ve moral. Yeni transferlerin uyumu zamanla artar ve ilk 11'in maç gücünü etkiler.
+- Oyunculara üç kategoride karşılaştırılabilir sponsorluk teklifleri, farklı kategorilerde en fazla iki aktif sözleşme. Kulüp sponsorlarında sabit, galibiyet ve gişe gelirine bağlı teklifler.
+- Emeklilik eşiği mevki, lig kademesi, forma süresi ve kulüpsüzlüğe göre değişir. Emekli oyuncunun yaşı ve nedeni kariyer kartında görünür.
+- Eski kayıtlar mevcut sezonun kupa takvimini tamamlar. Yeni turnuvalar ve kademeler bir sonraki sezon tam takvime girer. Yeni ülkelerin ligleri kayıt açıldığında kullanılabilir.
+- Tarayıcıdaki kayıt kotası dolduğunda otomatik kayıt ve yedek IndexedDB'ye geçer.
