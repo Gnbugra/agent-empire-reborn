@@ -533,8 +533,83 @@ function save(){
    toast("Kariyer kaydedilemedi. Kayıt ekranından bir kopya dışa aktarabilirsin.");
  }
 }
+const AUTOSAVE_FORMAT="aec-1";
+const AUTOSAVE_MAX_BYTES=24*1024*1024;
+function bytesToBase64(bytes){
+ let binary="";
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(binary);
+}
+function encodeAutosave(career){
+ const json=JSON.stringify(career);
+ if(career.phase!=="career"||json.length<180000)return json;
+ const input=new TextEncoder().encode(json);
+ if(input.length>AUTOSAVE_MAX_BYTES)throw Error("Save exceeds supported size");
+ const output=new Uint8Array(input.length+Math.ceil(input.length/128)+1);
+ const seen=new Int32Array(65536);
+ seen.fill(-1);
+ let i=0,written=0,lit=0;
+ const hashAt=at=>Math.imul((input[at]|input[at+1]<<8|input[at+2]<<16|input[at+3]<<24),0x9e3779b1)>>>16;
+ const literals=end=>{
+   while(lit<end){
+     const length=Math.min(128,end-lit);
+     output[written++]=length-1;
+     output.set(input.subarray(lit,lit+length),written);
+     written+=length;lit+=length;
+   }
+ };
+ while(i+3<input.length){
+   const hash=hashAt(i),reference=seen[hash];
+   seen[hash]=i;
+   const distance=i-reference;
+   if(reference<0||distance>65535||input[reference]!==input[i]||input[reference+1]!==input[i+1]||
+      input[reference+2]!==input[i+2]||input[reference+3]!==input[i+3]){
+     i++;
+     continue;
+   }
+   literals(i);
+   const cap=Math.min(131,input.length-i);
+   let length=4;
+   while(length<cap&&input[reference+length]===input[i+length])length++;
+   output[written++]=128+length-4;
+   output[written++]=distance&255;output[written++]=distance>>>8;
+   const end=i+length;
+   for(let j=i+1;j+3<input.length&&j<end;j++)seen[hashAt(j)]=j;
+   i=lit=end;
+ }
+ literals(input.length);
+ const packed=JSON.stringify({storage:AUTOSAVE_FORMAT,phase:career.phase,money:career.money,year:career.year,week:career.week,
+   size:input.length,data:bytesToBase64(output.subarray(0,written))});
+ return packed.length<json.length?packed:json;
+}
+function expandAutosave(raw){
+ if(!raw.startsWith('{"storage":"'+AUTOSAVE_FORMAT+'",'))return raw;
+ const entry=JSON.parse(raw),size=entry.size;
+ if(!Number.isSafeInteger(size)||size<1||size>AUTOSAVE_MAX_BYTES||typeof entry.data!=="string"||entry.data.length>size*2){
+   throw Error("Invalid autosave");
+ }
+ const binary=atob(entry.data),out=new Uint8Array(size);
+ let i=0,at=0;
+ while(i<binary.length){
+   const command=binary.charCodeAt(i++);
+   if(command<128){
+     const length=command+1;
+     if(i+length>binary.length||at+length>size)throw Error("Invalid autosave literal");
+     for(let j=0;j<length;j++)out[at++]=binary.charCodeAt(i++);
+   }else{
+     const length=command-128+4;
+     if(i+2>binary.length||at+length>size)throw Error("Invalid autosave reference");
+     const distance=binary.charCodeAt(i++)|(binary.charCodeAt(i++)<<8);
+     if(!distance||distance>at)throw Error("Invalid autosave distance");
+     for(let j=0;j<length;j++){out[at]=out[at-distance];at++}
+   }
+ }
+ if(at!==size)throw Error("Truncated autosave");
+ return new TextDecoder("utf-8",{fatal:true}).decode(out);
+}
+
 function writeCareerSave(){
- const raw=JSON.stringify(S);
+ const raw=encodeAutosave(S);
  if(lastSavedRaw===raw&&localStorage.getItem(SAVE_KEY)===raw)return;
  if(lastSavedRaw) localStorage.setItem(BACKUP_KEY,lastSavedRaw);
  localStorage.setItem(SAVE_KEY,raw);
@@ -2116,11 +2191,11 @@ function clearSavePreview(){
 }
 function exportSave(){
  clearSavePreview();
- $("saveText").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ $("saveText").value=bytesToBase64(new TextEncoder().encode(JSON.stringify(S)));
  toast("Kayıt kodu hazır.");
 }
 function readCareer(raw){
- const obj=JSON.parse(raw,(key,value)=>{
+ const obj=JSON.parse(expandAutosave(raw),(key,value)=>{
    if(["__proto__","prototype","constructor"].includes(key))throw new Error("Invalid save key");
    if(typeof value==="string"&&value.includes("<")&&!["manager","agency"].includes(key))throw new Error("Invalid save text");
    return value;

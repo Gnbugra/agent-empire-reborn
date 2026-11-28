@@ -113,3 +113,4 @@ v2.6.3 Uzun Kariyer:
 - Kulüp yayın, sponsor, gişe ve sezon primleri alır. Mali durum ve lig sırası bütçe hedefini etkiler.
 - Yerel kupalar ve lig sırasından katılımlı Avrupa Kupası eklendi. Son 15 sezonun puan tabloları, şampiyonları ve oyuncu istatistikleri arşivlenir.
 - Ajans gündemi yaklaşan teklifler, vaatler, sözleşmeler ve son Scout raporlarını ana ekrana taşır.
+- Uzun kariyerlerde ana kayıt ve yedek tarayıcıda kayıpsız sıkıştırılır. Dışa aktarılan kayıt kodu ve eski kayıt desteği korunur.
