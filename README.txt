@@ -76,3 +76,10 @@ v2.4.1 Hata Düzeltmeleri:
 - Normal transferler açık dönemde tamamlanır. Kapalı dönemde imzalanan ön anlaşmalar pencerenin açılmasını bekler.
 - Sezon değişiminde yaş ve sözleşme süreleri güncellenir. Sağlıklı ajans oyuncularının maçları haftalık simüle edilir.
 - Aynı akademi oyuncusu iki kez bağlanamaz ve aynı hafta için ikinci ödül kaydı oluşmaz.
+
+
+v2.5.2 Kariyer Dengesi:
+- Oyuncu değeri ve yeni maaşlar piyasa sınırlarına bağlandı. Eski kayıtlardaki aşırı yüksek oyuncu değerleri ve imzasız teklifler yeni sınırlarla açılır.
+- Şirket yükseltmeleri kademeli gelir sağlar. Kulüp hisseleri ve yeni sponsorluk gelirleri yeniden dengelendi.
+- Transfer teklifleri 4 hafta, ön teklifler 6 hafta geçerlidir. Teklifler oyuncu bazında karşılaştırılır ve imzalı ön anlaşmanın planlanan haftası görünür.
+- Kayıt kodu ve yerel yedek yüklemeden önce önizlenebilir. Son sağlam yerel kariyer, ana kayıt açılamazsa otomatik denenir.
