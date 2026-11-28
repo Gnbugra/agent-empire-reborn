@@ -126,3 +126,18 @@ v2.6.4 Kulüp ve Dünya Yönetimi:
 - Sezonluk oyuncu maaş tabloları ve kulüp kâr/zarar dökümleri, ülke ve oyuncu editörü, ücretsiz maç tahmini ve ajans etkinlikleri.
 - Türkçe ve İngilizce menüler. Dinamik haberlerin ve bazı eski metinlerin dili Türkçedir.
 - İsteğe bağlı bulut kayıt kendi HTTPS dosya adresinle çalışır. Sunucu GET, PUT ve tarayıcı CORS erişimine izin vermelidir. Erişim anahtarı saklanmaz, indirme mevcut kariyerin üzerine yazmadan önce önizlenir.
+
+
+v2.6.5 Yönetim Kurulu ve Uluslararası Kariyer:
+- Türkiye ve İngiltere üç kademeli; İspanya, İtalya, Almanya, Fransa, Hollanda ve Portekiz iki kademeli. Toplam 24 lig ve 246 kulüp.
+- Rakip adaylar ve üye oylaması olan kulüp seçimleri. Kurulun transfer, maaş ve tesis ödenekleri; personel süreleri, ücretleri ve tazminatları. Sportif direktöre alım politikası veya duraklatma görevi verilebilir.
+- Kıta kulüp kupalarında iki seviye, eleme ve gruplar. Ülke katsayısı gelecek sezonun katılım kontenjanını etkiler. Milli turnuvalarda eleme ve grup aşamaları.
+- 200 oyuncuya kadar portföy, özel gruplar, çoklu seçim ve personele devredilen toplu antrenman ve Scout raporları.
+- Kulüp görünen adı, lig itibarı, özel ülke kıtası ve oyuncu mevki/genel güç/potansiyel editörü.
+- Türkçe ve İngilizcenin yanında 22 dilde menüler ve temel düğmeler. Ayrıntılı metinler ve dinamik oyun haberleri ağırlıklı olarak Türkçedir.
+
+Cihaz kodlu bulut kaydı:
+- Node.js 20+ ile proje kökünde `node server.mjs` komutunu çalıştır ve tarayıcıda http://127.0.0.1:8080 adresini aç.
+- Aynı sunucuyu başka cihazdan kullanabilmek için erişilebilir bir HTTPS adresi, kalıcı kayıt dizini ve HTTPS ters vekil kur. AER_SAVE_DIR, AER_HOST ve AER_PORT ile dizin ve dinleme ayarları değiştirilebilir.
+- Kayıt ekranından cihaz kodu oluştur, kaydı gönder ve diğer cihazda aynı kodla önizle. Sunucu başka cihaz yeni sürüm yazdıysa eski sürüm üzerine yazmayı reddeder.
+- GitHub Pages gibi statik yayınlarda yerel kayıt, dışa aktarma ve mevcut özel HTTPS dosya kaydı çalışmaya devam eder. Cihaz kodlu özellik sunucuya bağlanınca açılır.
