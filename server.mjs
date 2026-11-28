@@ -11,6 +11,8 @@ const maxSave=12*1024*1024;
 const mime=new Map([
  ["/","text/html; charset=utf-8"],["/index.html","text/html; charset=utf-8"],
  ["/expansion.js","text/javascript; charset=utf-8"],["/management.js","text/javascript; charset=utf-8"],
+ ["/leagues.js","text/javascript; charset=utf-8"],["/gameplay.js","text/javascript; charset=utf-8"],
+ ["/career-storage.js","text/javascript; charset=utf-8"],
  ["/locales.js","text/javascript; charset=utf-8"],["/manifest.json","application/manifest+json"],
  ["/icon.svg","image/svg+xml"]
 ]);

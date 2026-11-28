@@ -225,7 +225,7 @@ function editWorld(type){
    S.editor.leagues[key]=reputation;
  }else if(type==="region"){
    const nation=$("editorNation").value,region=$("editorRegion").value;
-   if(!S.customNations.includes(nation)||!["Avrupa","Asya","Afrika","Güney Amerika"].includes(region))return;
+   if(!S.customNations.includes(nation)||!MARKET_REGIONS.includes(region))return;
    S.editor.regions[nation]=region;
  }else return;
  save();toast("Dünya verisi kaydedildi.");
@@ -324,12 +324,19 @@ function tournamentTeamCount(size){
 }
 function plannedTournament(name,league,participants,kind){
  const teams=[...new Set(participants)],target=tournamentTeamCount(teams.length);
- const matches=Math.min(teams.length-target,Math.floor(teams.length/2));
- const qualifiers=matches>0?teams.slice(-matches*2):[];
- const seed=qualifiers.length?teams.slice(0,-qualifiers.length):teams;
- const cup={name,league,format:kind,teams,seed,qualifiers,phase:qualifiers.length?"qualify":"groups",round:0,history:[],groups:[],host:null,winner:null};
- if(!qualifiers.length)seedCupGroups(cup,seed);
+ const roundCount=Math.max(0,Math.ceil(Math.log2(teams.length/target)));
+ const lastQualifier=kind==="national"?NATIONAL_PHASE_WEEKS.qualify:CLUB_PHASE_WEEKS.qualify;
+ const cup={name,league,format:kind,teams,seed:[],qualifiers:[],phase:"qualify",round:0,history:[],groups:[],host:null,winner:null,
+   target,qualifyingAt:lastQualifier-Math.max(0,roundCount-1)*2};
+ arrangeQualifiers(cup,teams);
  return cup;
+}
+function arrangeQualifiers(cup,teams){
+ if(teams.length<=cup.target){seedCupGroups(cup,teams);return}
+ const matches=Math.min(teams.length-cup.target,Math.floor(teams.length/2));
+ cup.seed=teams.slice(0,-matches*2);
+ cup.qualifiers=teams.slice(-matches*2);
+ cup.teams=teams;
 }
 function seedCupGroups(cup,entrants){
  cup.teams=entrants;
@@ -360,7 +367,7 @@ function tournamentPairs(cup){
 }
 function tournamentWeek(cup){
  const weeks=cup.format==="national"?NATIONAL_PHASE_WEEKS:CLUB_PHASE_WEEKS;
- return cup.phase==="groups"?weeks.groups[cup.round]:weeks[cup.phase];
+ return cup.phase==="qualify"&&cup.qualifyingAt!==undefined?cup.qualifyingAt:cup.phase==="groups"?weeks.groups[cup.round]:weeks[cup.phase];
 }
 function tournamentGroupTable(cup,group){
  const table=new Map(group.map(team=>[team,{team,p:0,pts:0,for:0,against:0}]));
@@ -373,7 +380,12 @@ function tournamentGroupTable(cup,group){
  return [...table.values()].sort((a,b)=>b.pts-a.pts||(b.for-b.against)-(a.for-a.against)||b.for-a.for||a.team.localeCompare(b.team));
 }
 function advanceTournament(cup,winners){
- if(cup.phase==="qualify"){seedCupGroups(cup,[...cup.seed,...winners]);return}
+ if(cup.phase==="qualify"){
+   const teams=[...cup.seed,...winners];
+   if(cup.target){cup.qualifyingAt+=2;arrangeQualifiers(cup,teams)}
+   else seedCupGroups(cup,teams);
+   return;
+ }
  if(cup.phase==="groups"){
    if(++cup.round<3)return;
    const tables=cup.groups.map(group=>tournamentGroupTable(cup,group));
@@ -390,10 +402,6 @@ function groupSummary(cup){
  return cup.groups.map((group,index)=>`<details><summary>Grup ${String.fromCharCode(65+index)}</summary>${tournamentGroupTable(cup,group).map(row=>
    `<div class="sub">${escapePlain(editorClubLabel(row.team))} · ${row.p} maç · ${row.pts} puan · ${row.for-row.against} AV</div>`).join("")}</details>`).join("");
 }
-const REGIONAL_COUNTRIES={
- "Avrupa":["İngiltere","Türkiye","İspanya","İtalya","Almanya","Fransa","Portekiz","Hollanda"],
- "Güney Amerika":["Brezilya","Arjantin"],"Asya":["Japonya","Güney Kore"],"Afrika":["Fas","Mısır"]
-};
 function coefficient(name){return S.continentRatings?.[name]??Math.max(20,(LEAGUES.find(l=>l.name===name)?.power||65)-40)}
 function recordClubCoefficient(fixture,winner){
  const get=name=>countryOfLeague(divisionOfClub(name)?.name);
@@ -408,24 +416,28 @@ function recordClubCoefficient(fixture,winner){
 function regionalClubCups(previous){
  const ranks=Object.fromEntries((previous?.leagues||[]).map(l=>[l.name,l.table.map(row=>row.club)]));
  const cups=[];
- for(const [area,nations] of Object.entries(REGIONAL_COUNTRIES)){
+ for(const [area,nations] of MARKET_COUNTRIES){
    const order=[...nations].sort((a,b)=>coefficient(b)-coefficient(a)||a.localeCompare(b));
-   const primary=[],secondary=[];
+   const primary=[],secondary=[],development=[];
    for(const [index,name] of order.entries()){
      const league=divisionLeagues().find(l=>l.name===name);
      const position=ranks[name]||league.teams;
      const slots=index<Math.ceil(order.length/4)?3:2;
+     const next=slots+2+(index===0?1:0);
      primary.push(...position.slice(0,slots));
-     secondary.push(...position.slice(slots,slots+2+(index===0?1:0)));
+     secondary.push(...position.slice(slots,next));
+     development.push(...position.slice(next,next+2));
    }
    cups.push(plannedTournament(area==="Avrupa"?"Avrupa Kupası":area+" Kulüp Kupası",area,primary,"continental"));
    cups.push(plannedTournament(area+" Mücadele Kupası",area,secondary,"continental"));
+   if(["Asya","Kuzey Amerika","Güney Amerika"].includes(area))
+     cups.push(plannedTournament(area+" Gelişim Kupası",area,development,"continental"));
  }
  return cups;
 }
 function prepareNationalGroups(names,world){
  const groups=world?[["Dünya Kupası",names]]:
-   ["Avrupa","Güney Amerika","Asya","Afrika"].map(area=>[area+" Milli Kupası",names.filter(n=>nationContinent(n)===area)]);
+   MARKET_REGIONS.map(area=>[area+" Milli Kupası",names.filter(n=>nationContinent(n)===area)]);
  return groups.filter(([,teams])=>teams.length>1).map(([name,teams])=>plannedTournament(name,"Milli",
    [...teams].sort((a,b)=>federation(b).rep-federation(a).rep||a.localeCompare(b)),"national"));
 }
