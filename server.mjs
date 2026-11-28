@@ -7,12 +7,13 @@ import {fileURLToPath} from "node:url";
 const dataDir=resolve(process.env.AER_SAVE_DIR||".aer-saves");
 const host=process.env.AER_HOST||"127.0.0.1";
 const port=Number(process.env.AER_PORT||8080);
-const maxSave=12*1024*1024;
+const maxSave=40*1024*1024;
 const mime=new Map([
  ["/","text/html; charset=utf-8"],["/index.html","text/html; charset=utf-8"],
  ["/expansion.js","text/javascript; charset=utf-8"],["/management.js","text/javascript; charset=utf-8"],
  ["/leagues.js","text/javascript; charset=utf-8"],["/club-migration.js","text/javascript; charset=utf-8"],["/gameplay.js","text/javascript; charset=utf-8"],
- ["/career-storage.js","text/javascript; charset=utf-8"],
+ ["/career-operations.js","text/javascript; charset=utf-8"],["/career-storage.js","text/javascript; charset=utf-8"],
+ ["/season-leagues.js","text/javascript; charset=utf-8"],["/world-edition.js","text/javascript; charset=utf-8"],
  ["/locales.js","text/javascript; charset=utf-8"],["/manifest.json","application/manifest+json"],
  ["/icon.svg","image/svg+xml"]
 ]);
@@ -41,6 +42,12 @@ async function bodyText(req,limit){
  if(tooLarge)throw Object.assign(Error("Save too large"),{status:413});
  return Buffer.concat(chunks).toString("utf8");
 }
+function authorizedSlot(id,secret){
+ try{
+   const slot=JSON.parse(readFileSync(devicePath(id),"utf8"));
+   return timingSafeEqual(Buffer.from(slot.digest),Buffer.from(hash(secret)))?slot:null;
+ }catch{return null}
+}
 function created(res){
  if(readdirSync(dataDir).filter(path=>path.endsWith(".json")).length>=1000)return json(res,507,{error:"Save slots full"});
  const id=randomBytes(10).toString("hex"),secret=randomBytes(24).toString("base64url");
@@ -61,23 +68,25 @@ const server=createServer(async(req,res)=>{
      const match=req.headers.authorization?.match(/^Bearer ([a-f0-9]{20})\.([A-Za-z0-9_-]{32})$/);
      if(!match)return json(res,401,{error:"Device code required"});
      const [,id,secret]=match;
+     let slot=authorizedSlot(id,secret);
+     if(!slot)return json(res,401,{error:"Invalid device code"});
      let incoming;
      if(req.method==="PUT"){
+       if(req.headers["if-match"]!==etag(slot.rev))return json(res,409,{error:"Remote save changed"},{ETag:etag(slot.rev)});
        incoming=await bodyText(req,maxSave);
        let parsed;
        try{parsed=JSON.parse(incoming)}catch{return json(res,400,{error:"Invalid save"})}
        if(parsed?.phase!=="career"||!Number.isInteger(parsed.year)||!Number.isInteger(parsed.week)||parsed.week<1||parsed.week>52)
          return json(res,400,{error:"Invalid save metadata"});
      }
-     let slot;
-     try{slot=JSON.parse(readFileSync(devicePath(id),"utf8"))}catch{return json(res,401,{error:"Invalid device code"})}
-     if(!timingSafeEqual(Buffer.from(slot.digest),Buffer.from(hash(secret))))return json(res,401,{error:"Invalid device code"});
      if(req.method==="GET"){
        if(!slot.save)return json(res,404,{error:"No save yet"},{ETag:etag(slot.rev)});
        res.writeHead(200,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",ETag:etag(slot.rev)});
        res.end(slot.save);return;
      }
      if(req.method==="PUT"){
+       slot=authorizedSlot(id,secret);
+       if(!slot)return json(res,401,{error:"Invalid device code"});
        if(req.headers["if-match"]!==etag(slot.rev))return json(res,409,{error:"Remote save changed"},{ETag:etag(slot.rev)});
        slot.rev++;slot.save=incoming;writeSlot(id,slot);
        return json(res,200,{revision:slot.rev},{ETag:etag(slot.rev)});

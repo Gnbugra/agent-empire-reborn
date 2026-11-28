@@ -1,6 +1,6 @@
 // Transfer preferences are derived from stable player identity and current career goals.
 const CLUB_CODE = new Map(CLUBS.map((club, index) => [club.name, index]));
-const MARKET_REGIONS = ["Avrupa", "Kuzey Amerika", "Güney Amerika", "Asya", "Afrika"];
+const MARKET_REGIONS = ["Avrupa", "Kuzey Amerika", "Güney Amerika", "Asya", "Afrika", "Okyanusya"];
 
 const MARKET_COUNTRIES = new Map(MARKET_REGIONS.map(region => [region,LEAGUES.filter(l=>!D2_COUNTRY[l.name]&&(WORLD_MARKETS[l.name]||"Avrupa")===region).map(l=>l.name)]));
 function transferPreference(player, destination) {
@@ -47,9 +47,9 @@ function transferMarketIndex() {
 function marketCandidates(market,club,position,week) {
  const country = countryOfLeague(club.league);
  const region = nationContinent(country);
- const markets = [...MARKET_COUNTRIES.get(region)].filter(name=>name!==country);
- const extra = MARKET_REGIONS.filter(name=>name!==region);
- const rotate = (list,offset) => list.length ? list[offset%list.length] : null;
+ const markets = (MARKET_COUNTRIES.get(region)||[]).filter(name=>name!==country);
+ const extra = [...MARKET_COUNTRIES.keys()].filter(name=>name!==region);
+ const rotate = (list,offset) => list?.length ? list[offset%list.length] : null;
  const offset = week+CLUB_CODE.get(club.name);
  const regions = rotate(extra,offset);
  const countries = [country,rotate(markets,offset),rotate(markets,offset+1),rotate(MARKET_COUNTRIES.get(regions),offset)];
@@ -174,7 +174,8 @@ function canSignSponsor(deal) {
  return active.length<2&&!active.some(other=>other.category===deal.category);
 }
 function clubSponsorOffers(name) {
- const level=S.clubAI[name].manager.commercial;
+ const manager=S.clubAI[name].manager,level=manager.commercial;
+ const venue=facilityFactor(manager,"commercial");
  const rotation=Math.floor(calendarWeek()/4)+CLUB_CODE.get(name);
  const brands=["Tribün Medya","Köşe Finans","Saha Lojistik","Kale Enerji","Pas Teknoloji"];
  const candidates={
@@ -182,7 +183,7 @@ function clubSponsorOffers(name) {
    performance:{name:"Galibiyet primi",weekly:12000+level*3800,win:30000+level*11000,gate:0,term:39},
    attendance:{name:"Gişe payı",weekly:9000+level*3400,win:0,gate:.24+level*.035,term:26}
  };
- return Object.entries(candidates).map(([mode,terms],index)=>({mode,brand:brands[(rotation+index)%brands.length],...terms}));
+ return Object.entries(candidates).map(([mode,terms],index)=>({mode,brand:brands[(rotation+index)%brands.length],...terms,weekly:Math.round(terms.weekly*venue),win:Math.round(terms.win*venue)}));
 }
 function clubSponsorCard(name,active) {
  if(active?.until>calendarWeek()) return `<div class="sub">${escapePlain(active.brand||"Mevcut sözleşme")} · ${euro(active.weekly)}/hafta · Galibiyet ${euro(active.win)}${active.gate?` · Gişe %${Math.round(active.gate*100)}`:""} · Bitiş ${weekLabel(active.until)}</div>`;
