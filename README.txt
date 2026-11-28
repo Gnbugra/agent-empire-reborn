@@ -89,3 +89,11 @@ v2.6.0 Oyuncu Kariyeri:
 - Forma sözü, oyuncunun yeni kulüpte dört maçta en az 60 dakika oynamasıyla tamamlanır. Süre kaçırılırsa oyuncu açıklama ister ve rakip ajanslara yönelebilir.
 - Transfer tekliflerinde ilk 11, rotasyon ve yedek rolleri; mevki rekabeti, maaş ve hedef uyumu ile birlikte gösterilir. Kabul edilen rol haftalık maç süresini belirler.
 - Akademi oyuncuları için genç takım kiralaması, teknik/kondisyon/maç antrenmanı, dört haftalık raporlar ve ilk profesyonel sözleşmenin gereklilikleri eklendi.
+
+
+v2.6.1 Lig Fikstürü ve Kulüp Kariyeri:
+- Liglerde deplasmanlı fikstür, haftalık sonuçlar ve puan tablosu. Oyuncu önizlemesi ve maç kaydı aynı fikstürü kullanır.
+- Form ve mevki rekabeti maç rolünü değiştirebilir. Başlangıç rolü transfer şartlarından gelir.
+- Pazarlıkta role karşı maaş indirimi, 2/4 yıllık sözleşme ve 10 maçlık performans bonusu seçenekleri var.
+- 21 yaş ve altındaki profesyonel oyuncular açık transfer döneminde 8, 12 veya 18 haftalığına A takıma kiralanabilir.
+- Beş şirketin sportif ve ticari bonusları ilgili sistemlere uygulanır.
