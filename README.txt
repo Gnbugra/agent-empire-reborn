@@ -83,3 +83,9 @@ v2.5.2 Kariyer Dengesi:
 - Şirket yükseltmeleri kademeli gelir sağlar. Kulüp hisseleri ve yeni sponsorluk gelirleri yeniden dengelendi.
 - Transfer teklifleri 4 hafta, ön teklifler 6 hafta geçerlidir. Teklifler oyuncu bazında karşılaştırılır ve imzalı ön anlaşmanın planlanan haftası görünür.
 - Kayıt kodu ve yerel yedek yüklemeden önce önizlenebilir. Son sağlam yerel kariyer, ana kayıt açılamazsa otomatik denenir.
+
+
+v2.6.0 Oyuncu Kariyeri:
+- Forma sözü, oyuncunun yeni kulüpte dört maçta en az 60 dakika oynamasıyla tamamlanır. Süre kaçırılırsa oyuncu açıklama ister ve rakip ajanslara yönelebilir.
+- Transfer tekliflerinde ilk 11, rotasyon ve yedek rolleri; mevki rekabeti, maaş ve hedef uyumu ile birlikte gösterilir. Kabul edilen rol haftalık maç süresini belirler.
+- Akademi oyuncuları için genç takım kiralaması, teknik/kondisyon/maç antrenmanı, dört haftalık raporlar ve ilk profesyonel sözleşmenin gereklilikleri eklendi.
