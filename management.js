@@ -9,7 +9,7 @@ let bulkRosterPage=0;
 const pickedClients=new Set();
 
 function prepareManagement(){
- S.agencyGroups??={};S.delegatedWork??=[];S.nextGroupId??=1;S.editor??={clubs:{},leagues:{},regions:{}};
+ S.agencyGroups??={};S.delegatedWork??=[];S.nextGroupId??=1;S.editor??={leagues:{},regions:{}};
  for(const club of CLUBS){
    const m=S.clubAI[club.name].manager;
    m.staff??={};
@@ -209,15 +209,9 @@ function processAgencyWork(){
  S.delegatedWork=S.delegatedWork.filter(task=>task.at>week);
  S.scoutReports=S.scoutReports.slice(0,15);
 }
-function editorClubLabel(club){return S.editor?.clubs?.[club]?.label||club}
 function editWorld(type){
- const key=$(type==="club"?"editorClub":"editorLeague").value;
- if(type==="club"){
-   if(!CLUB_BY_NAME.has(key))return;
-   const label=cleanEditorName($("editorClubName").value,40);
-   if(!label)return toast("Geçerli bir kulüp adı gir.");
-   S.editor.clubs[key]={label};standingsCache=null;
- }else if(type==="league"){
+ if(type==="league"){
+   const key=$("editorLeague").value;
    if(!divisionLeagues().some(l=>l.name===key))return;
    const reputation=Number($("editorReputation").value);
    if(!Number.isInteger(reputation)||reputation<35||reputation>98)return toast("Lig itibarı 35–98 olmalı.");
@@ -288,7 +282,7 @@ function pendingElections(){
 function homeElectionAlerts(){
  if(!$("home").classList.contains("active"))return;
  $("electionAlerts").innerHTML=pendingElections().map(({name})=>
-   `<button class="ghost" data-act="openManagement" data-club="${name}">${escapePlain(editorClubLabel(name))} seçimi · ${weekLabel(S.clubAI[name].manager.election.at)}</button>`).join("");
+   `<button class="ghost" data-act="openManagement" data-club="${name}">${escapePlain(name)} seçimi · ${weekLabel(S.clubAI[name].manager.election.at)}</button>`).join("");
 }
 function managementAction(el){
  const {act:action,club,key,mode}=el.dataset;
@@ -400,7 +394,7 @@ function advanceTournament(cup,winners){
 function groupSummary(cup){
  if(!cup?.groups?.length)return "";
  return cup.groups.map((group,index)=>`<details><summary>Grup ${String.fromCharCode(65+index)}</summary>${tournamentGroupTable(cup,group).map(row=>
-   `<div class="sub">${escapePlain(editorClubLabel(row.team))} · ${row.p} maç · ${row.pts} puan · ${row.for-row.against} AV</div>`).join("")}</details>`).join("");
+   `<div class="sub">${escapePlain(row.team)} · ${row.p} maç · ${row.pts} puan · ${row.for-row.against} AV</div>`).join("")}</details>`).join("");
 }
 function coefficient(name){return S.continentRatings?.[name]??Math.max(20,(LEAGUES.find(l=>l.name===name)?.power||65)-40)}
 function recordClubCoefficient(fixture,winner){

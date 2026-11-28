@@ -273,7 +273,7 @@ function showManagement(name){
  const income=finance?finance.broadcast+finance.sponsor+finance.gate+finance.prize+finance.sales:0;
  const costs=finance?finance.wages+finance.purchases+finance.facilities:0;
  const sponsorship=S.sponsorContracts[name];
- modal(`<div class="card"><div class="name">${escapePlain(editorClubLabel(name))} · Kulüp yönetimi</div>
+ modal(`<div class="card"><div class="name">${escapePlain(name)} · Kulüp yönetimi</div>
  <div class="sub">Pay %${stockPercent(name)} · %1 bedeli ${euro(clubShareValue(name))} · Kulüp kasası ${euro(state.cash)} · Destek ${m.support}/100</div>
  <div class="split">${[1,10,-1,-10].map(amount=>`<button class="ghost" data-act="tradeShares" data-club="${name}" data-amount="${amount}">${amount>0?"Al":"Sat"} %${Math.abs(amount)}</button>`).join("")}</div>
  <div class="sub">Çoğunluk hissesi veya seçimle yönetim yetkisi kazanılır.</div>
@@ -635,7 +635,6 @@ function renderExpansion(){
  alert.hidden=!S.worldEvent;
  if(!$("expansion").classList.contains("active"))return;
  fillSelect($("youthView"),divisionLeagues().map(l=>l.name));
- fillSelect($("editorClub"),CLUBS.map(club=>[club.name,editorClubLabel(club.name)]));
  fillSelect($("editorLeague"),divisionLeagues().map(l=>l.name));
  fillSelect($("editorNation"),S.customNations);
  const division=divisionLeagues().find(l=>l.name===$("youthView").value)||divisionLeagues()[0];

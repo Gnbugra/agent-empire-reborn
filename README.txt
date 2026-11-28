@@ -151,3 +151,9 @@ v2.6.6 Transfer Pazarı ve Futbol Dünyası:
 - Emeklilik eşiği mevki, lig kademesi, forma süresi ve kulüpsüzlüğe göre değişir. Emekli oyuncunun yaşı ve nedeni kariyer kartında görünür.
 - Eski kayıtlar mevcut sezonun kupa takvimini tamamlar. Yeni turnuvalar ve kademeler bir sonraki sezon tam takvime girer. Yeni ülkelerin ligleri kayıt açıldığında kullanılabilir.
 - Tarayıcıdaki kayıt kotası dolduğunda otomatik kayıt ve yedek IndexedDB'ye geçer.
+
+v2.6.7 Gerçek Kulüpler:
+- Genişleme liglerindeki tüm kulüp adları gerçek futbol kulüpleriyle değiştirildi. 85 lig, 46 ülke ve 734 kulüp korunur.
+- v2.6.6 kayıtları aynı kulüp sıralarını ve oyuncu kimliklerini kullanır. Kulüp varlıkları, maç sonuçları, teklifler, hisseler ve arşiv eski adlardan yeni adlara taşınır.
+- Kulüp adları sabittir. Mevcut özel kulüp etiketleri kaldırılır. Oyunun başlangıç kademe dağılımı farklı sezonlardaki gerçek kulüplerden oluşturulmuş bir simülasyon seçkisidir.
+- Kaynaklar: RSSSF sezon arşivi (https://www.rsssf.org/country.html), OpenFootball Clubs (https://github.com/openfootball/clubs), Kanada Premier Ligi (https://www.cplsoccer.com/club-rosters/index), Football Australia (https://australianchampionship.com.au/news/2025-australian-championship-fixtures-announced) ve Ekvador LigaPro (https://ligapro.ec/serie-b-2025/).
