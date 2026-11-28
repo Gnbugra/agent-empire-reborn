@@ -114,3 +114,15 @@ v2.6.3 Uzun Kariyer:
 - Yerel kupalar ve lig sırasından katılımlı Avrupa Kupası eklendi. Son 15 sezonun puan tabloları, şampiyonları ve oyuncu istatistikleri arşivlenir.
 - Ajans gündemi yaklaşan teklifler, vaatler, sözleşmeler ve son Scout raporlarını ana ekrana taşır.
 - Uzun kariyerlerde ana kayıt ve yedek tarayıcıda kayıpsız sıkıştırılır. Dışa aktarılan kayıt kodu ve eski kayıt desteği korunur.
+
+
+v2.6.4 Kulüp ve Dünya Yönetimi:
+- Hisse alım satımı, çoğunluk hissesi veya seçimle kulüp yönetimi, sportif hedefler, diziliş, aktif transfer hedefleri ve satış listesi.
+- Sportif direktör, antrenör, scout ve tesis koordinatörü. Stadyum, antrenman, analiz, ticari ve sağlık yatırımları ile otomatik tesis yenileme.
+- Ayrılma bedeli ve sonraki satıştan pay. Oyuncu sponsorunda peşin, haftalık veya performanslı karşı teklif, yönetilen kulüpte sponsor seçimi.
+- Türkiye ve İngiltere'de birinci ve ikinci kademeler, yükselme/düşme, dinamik lig itibarı ve çoklu mevki. Japonya, Güney Kore, Fas ve Mısır ligleri, toplam 16 lig ve 182 kulüp.
+- Ayrı U21 lig tabloları, bölgesel Scout görevleri ve isteğe bağlı otomatik Scout/antrenman. Ajans kararı gerektiğinde duran dört haftalık hızlı ilerleme.
+- Milli kadrolar, ülke/kıta turnuvaları ve Dünya Kupası. Federasyon başkanlığı, yabancı sınırı ve ev sahipliği adaylığı. Kıta kulüp kupaları.
+- Sezonluk oyuncu maaş tabloları ve kulüp kâr/zarar dökümleri, ülke ve oyuncu editörü, ücretsiz maç tahmini ve ajans etkinlikleri.
+- Türkçe ve İngilizce menüler. Dinamik haberlerin ve bazı eski metinlerin dili Türkçedir.
+- İsteğe bağlı bulut kayıt kendi HTTPS dosya adresinle çalışır. Sunucu GET, PUT ve tarayıcı CORS erişimine izin vermelidir. Erişim anahtarı saklanmaz, indirme mevcut kariyerin üzerine yazmadan önce önizlenir.
