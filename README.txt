@@ -104,3 +104,12 @@ v2.6.2 Kulüp Yapay Zekâsı:
 - Kulüplerin farklı sezon hedefleri, maaş limitleri ve transfer bütçeleri vardır. Puan durumu ve mali duruma göre yaklaşımları değişir.
 - Kulüpler özerk transfer, kiralama ve sözleşme kararı alır. Ajans oyuncularına gerekçeli teklifler ve uygun bütçede satın alma opsiyonlu kiralama gelir.
 - Kulüp profilinde transfer öncelikleri, son kadro, finans ve son hareketler görünür. Önceki kariyerler mevcut kadrolarından yeni sisteme geçer.
+
+
+v2.6.3 Uzun Kariyer:
+- Her kulüpten sezonluk dört genç kadroya katılır. Yaş alan oyuncular geriler, emekliler arşivden görülebilir.
+- Maçta en fazla beş değişiklik yapılır. Gol, asist, dakika, lig gol krallığı ve ödüller aynı maç simülasyonundan hesaplanır.
+- Kulüp sözleşmeleri haftalık takip edilir. Son 26 haftada uyarı ve yenileme görüşmesi, bitişte serbest kalma ve bonservissiz imza.
+- Kulüp yayın, sponsor, gişe ve sezon primleri alır. Mali durum ve lig sırası bütçe hedefini etkiler.
+- Yerel kupalar ve lig sırasından katılımlı Avrupa Kupası eklendi. Son 15 sezonun puan tabloları, şampiyonları ve oyuncu istatistikleri arşivlenir.
+- Ajans gündemi yaklaşan teklifler, vaatler, sözleşmeler ve son Scout raporlarını ana ekrana taşır.
