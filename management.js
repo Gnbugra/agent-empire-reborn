@@ -240,6 +240,7 @@ async function integratedCloud(mode){
  const input=$("slotCode"),code=input.value.trim();
  if(mode!=="create"&&!CLOUD_SLOT_PATTERN.test(code))return toast("Geçerli bir cihaz kodu gir.");
  if(mode==="upload"&&S.phase!=="career")return;
+ if(mode==="upload"&&!integrityCoreOK())return toast("Kayıt durduruldu. Önce son sağlam kariyeri aç.");
  expansionBusy=true;
  const request=(path,options={})=>fetch(path,{credentials:"same-origin",redirect:"error",signal:AbortSignal.timeout(12000),...options});
  try{

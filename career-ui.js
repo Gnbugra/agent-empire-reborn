@@ -30,6 +30,7 @@ function renderCareerChrome(career){
  const screen=document.querySelector(".screen.active");
  if(screen)renderCareerNavigation(screen.id);
  if(!career)return;
+ renderIntegrityStatus();
  const net=netWeeklyIncome();
  $("netLine").textContent=(net>0?"+":"")+compactCareerMoney(net);
  $("netLine").classList.toggle("negative-total",net<0);
@@ -84,6 +85,7 @@ function careerUIAction(el){
    case "newsMore":showOlderNews();return true;
    case "confirmClearNews":confirmClearNews();return true;
    case "clearInbox":clearInbox();return true;
+   case "integrityCheck":showIntegrityReport();return true;
    default:return false;
  }
 }

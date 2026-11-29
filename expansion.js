@@ -511,7 +511,7 @@ async function fastWeeks(){
  try{
    let passed=0;
    for(;passed<4;passed++){
-     nextWeek();
+     if(!nextWeek())return;
      if(agendaRequiresDecision()){passed++;break}
      await new Promise(resolve=>setTimeout(resolve,0));
    }
@@ -584,6 +584,7 @@ async function cloudSave(mode){
  try{url=new URL(urlText)}catch(e){return toast("Geçerli bir HTTPS kayıt adresi gir.")}
  if(url.protocol!=="https:"||url.username||url.password)return toast("HTTPS kayıt adresi gerekli; parolayı URL’ye yazma.");
  if(mode==="upload"&&S.phase!=="career")return;
+ if(mode==="upload"&&!integrityCoreOK())return toast("Kayıt durduruldu. Önce son sağlam kariyeri aç.");
  const token=$("cloudToken").value.trim();
  const headers=token?{Authorization:"Bearer "+token}:{};
  expansionBusy=true;
