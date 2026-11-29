@@ -444,7 +444,7 @@ function playManagedNationalWeek(){
  const active=cups.filter(cup=>!cup.winner&&tournamentWeek(cup)===S.week);
  if(!active.length)return;
  const groups=new Map(nations().map(name=>[name,[]]));
- for(const p of WORLD)if(!p.retiredYear)groups.get(playerNation(p))?.push(p);
+ for(const p of WORLD)if(!p.retiredYear&&(!p.realPlayer||p.nationality))groups.get(playerNation(p))?.push(p);
  for(const cup of active){
    const winners=[];
    for(const [home,away] of tournamentPairs(cup)){
