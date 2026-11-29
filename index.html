@@ -2,9 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Agent Empire Reborn v2.6.8</title>
-<meta name="theme-color" content="#07111f">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent Empire Reborn v2.6.9</title>
+<meta name="theme-color" content="#111d19">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
@@ -94,70 +94,108 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 .title{letter-spacing:.2px}.card{border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.22)}button{border-radius:11px;text-transform:none}input,select,textarea{border-radius:11px}.tab{border-radius:10px;padding:10px 12px;background:#12231d}.tab.active{background:linear-gradient(180deg,#f9d976,#f1b83b);color:#201500}.console{background:linear-gradient(180deg,#1b3129,#102019);border:1px solid #406b58;border-radius:14px;padding:12px;margin-bottom:12px}.console-title{font-weight:950;font-size:15px;margin-bottom:8px;color:#f6c85f}.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.kpi .mini{background:#0d1815;border-color:#2c5144}.financeUp{color:#39e58c}.financeDown{color:#ff7979}.award{border-left:3px solid var(--gold);background:#2b230e}.company{border-left:3px solid var(--blue);background:#0d2030}.preview{border-left:3px solid var(--purple);background:#1c1530}.stock{border-left:3px solid var(--orange);background:#2e1c0c}.record{border-left:3px solid var(--green);background:#0e281b}
 
 </style>
+<link rel="stylesheet" href="career-ui.css">
 </head>
 <body>
 <header>
   <div class="top">
-    <div><h1 class="title">Agent Empire Reborn v2.6.8</h1><div id="agencyLine" class="muted">Yeni ajans kariyeri</div></div>
-    <div class="right"><div id="moneyLine" class="money"></div><div id="dateLine" class="muted">v2.6.8 Yönetim Merkezi</div></div>
+    <div class="app-identity"><span class="app-mark"><span class="ui-icon" aria-hidden="true">sports_soccer</span></span>
+      <div><h1 class="title">Agent Empire Reborn</h1><div id="agencyLine">Yeni ajans kariyeri</div></div>
+    </div>
+    <div id="careerActions" class="top-actions" hidden>
+      <button type="button" data-nav data-tab="inbox" aria-label="Gelen kutusu"><span class="ui-icon" aria-hidden="true">inbox</span><span class="notification-dot" id="inboxDot" hidden></span></button>
+    </div>
   </div>
-  <nav id="tabs">
-    <button class="tab active" data-tab="home">Ajans</button>
-    <button class="tab" data-tab="objectives">Görevler</button>
-    <button class="tab" data-tab="season">Sezon</button>
-    <button class="tab" data-tab="clients">Oyuncularım</button>
-    <button class="tab" data-tab="scout">Scout</button>
-    <button class="tab" data-tab="offers">Teklifler</button>
-    <button class="tab" data-tab="sponsors">Sponsor</button>
-    <button class="tab" data-tab="staff">Personel</button>
-    <button class="tab" data-tab="finance">Finans</button>
-    <button class="tab" data-tab="investments">Yatırım</button>
-    <button class="tab" data-tab="records">Kayıtlar</button>
-    <button class="tab" data-tab="relations">İlişkiler</button>
-    <button class="tab" data-tab="academy">Akademi</button>
-    <button class="tab" data-tab="world">Dünya</button>
-    <button class="tab" data-tab="teams">Takımlar</button>
-    <button class="tab" data-tab="expansion">Yönetim</button>
-    <button class="tab" data-tab="savegame">Kayıt</button>
-    <button class="tab" data-tab="inbox">Kutu</button>
-  </nav>
 </header>
+<dialog id="careerMenu" class="career-menu" aria-labelledby="careerMenuTitle">
+  <div class="menu-head"><h2 id="careerMenuTitle">Menü</h2>
+    <button type="button" class="ghost" data-act="closeCareerMenu" aria-label="Menüyü kapat"><span class="ui-icon" aria-hidden="true">close</span></button>
+  </div>
+  <nav id="tabs" aria-label="Kariyer bölümleri" hidden>
+    <button class="menu-tile" type="button" data-nav data-tab="home" ><span class="ui-icon" aria-hidden="true">home</span><span class="nav-label">Ajans</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="clients" ><span class="ui-icon" aria-hidden="true">groups</span><span class="nav-label">Oyuncularım</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="scout" ><span class="ui-icon" aria-hidden="true">search</span><span class="nav-label">Scout</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="offers" ><span class="ui-icon" aria-hidden="true">work</span><span class="nav-label">Teklifler</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="inbox" ><span class="ui-icon" aria-hidden="true">inbox</span><span class="nav-label">Gelen kutusu</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="finance" ><span class="ui-icon" aria-hidden="true">account_balance_wallet</span><span class="nav-label">Finans</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="investments" ><span class="ui-icon" aria-hidden="true">query_stats</span><span class="nav-label">Yatırımlar</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="academy" ><span class="ui-icon" aria-hidden="true">stars</span><span class="nav-label">Akademi</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="season" ><span class="ui-icon" aria-hidden="true">trophy</span><span class="nav-label">Ligler ve kupalar</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="teams" ><span class="ui-icon" aria-hidden="true">sports_soccer</span><span class="nav-label">Kulüpler</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="world" ><span class="ui-icon" aria-hidden="true">language</span><span class="nav-label">Dünya</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="staff" ><span class="ui-icon" aria-hidden="true">groups</span><span class="nav-label">Personel</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="objectives" ><span class="ui-icon" aria-hidden="true">flag</span><span class="nav-label">Görevler</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="sponsors" ><span class="ui-icon" aria-hidden="true">stars</span><span class="nav-label">Sponsorlar</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="relations" ><span class="ui-icon" aria-hidden="true">work</span><span class="nav-label">İlişkiler</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="records" ><span class="ui-icon" aria-hidden="true">trophy</span><span class="nav-label">Kayıtlar ve ödüller</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="expansion" ><span class="ui-icon" aria-hidden="true">settings</span><span class="nav-label">Yönetim</span></button>
+<button class="menu-tile" type="button" data-nav data-tab="savegame" ><span class="ui-icon" aria-hidden="true">save</span><span class="nav-label">Kayıt ve ayarlar</span></button>
+  </nav>
+  <div class="menu-extras"><button type="button" class="danger" data-act="newCareer">Yeni kariyer</button></div>
+  <div class="menu-version muted">v2.6.9</div>
+</dialog>
 
 <main>
-<section id="start" class="screen active">
-  <div class="card">
-    <h2>Oyuncu menajerliği kariyeri</h2>
-    <p class="muted">Bu oyun sıfırdan kuruldu. Takım yönetmiyorsun; ajans sahibisin. Oyuncu keşfet, güven kazan, temsil et, transfer/sponsor/sözleşme komisyonu al.</p>
-    <label>Menajer adı</label>
-    <input id="managerName" value="Buğra Karadeniz">
-    <label>Ajans adı</label>
-    <input id="agencyName" value="Karadeniz Sports Agency">
-    <label>Başlangıç pazarı</label>
+<div class="screen-heading" id="screenHeading" hidden>
+  <button type="button" class="ghost" data-tab="home" aria-label="Ajansa dön"><span class="ui-icon" aria-hidden="true">arrow_forward</span></button>
+  <h2 id="screenTitle" tabindex="-1"></h2>
+</div>
+<section id="start" class="screen active start-layout">
+  <div class="career-stage start-hero">
+    <div class="calendar-line"><span class="ui-icon" aria-hidden="true">sports_soccer</span> Oyuncu menajerliği</div>
+    <h2>Ajansını kur</h2>
+    <p class="muted">Oyuncu keşfet, sözleşme pazarlığı yap ve kariyerlerini yönet.</p>
+  </div>
+  <div class="card launch-form">
+    <label for="managerName">Menajer adı</label>
+    <input id="managerName" value="Buğra Karadeniz" maxlength="48">
+    <label for="agencyName">Ajans adı</label>
+    <input id="agencyName" value="Karadeniz Sports Agency" maxlength="48">
+    <label for="homeMarket">Başlangıç pazarı</label>
     <select id="homeMarket"></select>
-    <label>Zorluk</label>
+    <label for="difficulty">Zorluk</label>
     <select id="difficulty">
       <option value="normal">Normal</option>
-      <option value="easy">Kolay - daha fazla para ve itibar</option>
-      <option value="hard">Zor - rakipler agresif</option>
+      <option value="easy">Kolay</option>
+      <option value="hard">Zor</option>
     </select>
-    <button class="gold" data-act="startCareer">Ajansı kur</button>
+    <button type="button" class="gold" data-act="startCareer">Ajansı kur</button>
   </div>
-  <div class="card">
-    <h3>Temel sistemler</h3>
-    <div class="event good">Tek dosyalı sağlam yapı: veri yüklenemedi hatası yok.</div>
-    <div class="event">Oyuncular oyun içinde üretilir; kayıt sadece değişiklikleri tutar.</div>
-    <div class="event">Sponsor, personel, ofis, akademi, rakip ajans, pazarlık ve medya olayları var.</div>
-    <div class="event good">v2: Görev sistemi, ödüller, daha dengeli para kazanma ve daha iyi kariyer akışı eklendi.</div>
-    <div class="event good">v2.1: Transfer dönemi, oyuncu istekleri, sakatlık, kulüp ilişkileri, finans giderleri ve kayıt tamiri eklendi.</div>
-    <div class="event good">v2.2: Takımlar tıklanabilir oldu, NPC sayısı 8.568 oldu, oyuncu kariyer geçmişi, ajans seviyesi ve temsil sözleşmesi derinleşti.</div>
-    <div class="event good">v2.3: Oyuncu detay ekranına canlı sezon, son 5 maç, oyuncu mesajı, transfer uyumu ve menajer tavsiyesi eklendi.</div>
-    <div class="event good">v2.6.8: Tesis bakımı, sözleşme pazarlığı, sezon kadroları ve antrenman geçmişi.</div>
-    <div class="event">Cloudflare/GitHub için uygun: index.html tek başına çalışır.</div>
+  <div class="start-links">
+    <button type="button" class="ghost" data-act="openSave">Kayıt kodu veya yedek aç</button>
   </div>
-  <button class="ghost" data-act="openSave">Kayıt kodu veya yedek aç</button>
 </section>
 
 <section id="home" class="screen">
+  <div class="career-stage">
+    <div class="calendar-line"><span class="ui-icon" aria-hidden="true">calendar_month</span><span id="dateLine"></span></div>
+    <h2 id="careerManager">Ajans</h2>
+    <div class="transfer-label" id="transferLine"></div>
+    <div class="career-metrics">
+      <div><span>Kasa</span><strong class="cash-total" id="moneyLine"></strong></div>
+      <div><span>Haftalık net</span><strong id="netLine"></strong></div>
+      <div><span>İtibar</span><strong id="headerReputation"></strong></div>
+    </div>
+  </div>
+  <h3 class="home-section-label">Hızlı erişim</h3>
+  <div class="quick-grid">
+    <button class="app-tile" type="button" data-tab="clients"><span class="tile-symbol"><span class="ui-icon" aria-hidden="true">groups</span></span><span><strong>Oyuncularım</strong><small id="homeRosterCount"></small></span></button>
+    <button class="app-tile" type="button" data-tab="scout"><span class="tile-symbol"><span class="ui-icon" aria-hidden="true">search</span></span><span><strong>Scout</strong><small>Oyuncu keşfet</small></span></button>
+    <button class="app-tile" type="button" data-tab="offers"><span class="tile-symbol"><span class="ui-icon" aria-hidden="true">work</span></span><span><strong>Teklifler</strong><small id="homeOffersCount"></small></span></button>
+    <button class="app-tile" type="button" data-tab="inbox"><span class="tile-symbol"><span class="ui-icon" aria-hidden="true">inbox</span></span><span><strong>Haberler</strong><small><span id="homeNewsCount"></span> mesaj</small></span></button>
+    <button class="app-tile" type="button" data-tab="finance"><span class="tile-symbol"><span class="ui-icon" aria-hidden="true">account_balance_wallet</span></span><span><strong>Finans</strong><small>Gelir ve giderler</small></span></button>
+    <button class="app-tile" type="button" data-tab="investments"><span class="tile-symbol"><span class="ui-icon" aria-hidden="true">query_stats</span></span><span><strong>Yatırımlar</strong><small>Hisseler ve şirketler</small></span></button>
+  </div>
+  <div class="secondary-links">
+    <button class="shortcut" type="button" data-nav data-tab="season" ><span class="ui-icon" aria-hidden="true">trophy</span><span class="nav-label">Ligler</span></button>
+<button class="shortcut" type="button" data-nav data-tab="teams" ><span class="ui-icon" aria-hidden="true">sports_soccer</span><span class="nav-label">Kulüpler</span></button>
+<button class="shortcut" type="button" data-nav data-tab="academy" ><span class="ui-icon" aria-hidden="true">stars</span><span class="nav-label">Akademi</span></button>
+<button class="shortcut" type="button" data-nav data-tab="staff" ><span class="ui-icon" aria-hidden="true">groups</span><span class="nav-label">Personel</span></button>
+<button class="shortcut" type="button" data-nav data-tab="world" ><span class="ui-icon" aria-hidden="true">language</span><span class="nav-label">Dünya</span></button>
+<button class="shortcut" type="button" data-nav data-tab="objectives" ><span class="ui-icon" aria-hidden="true">flag</span><span class="nav-label">Görevler</span></button>
+  </div>
+  <details class="home-details">
+    <summary>Ajans gündemi ve otomasyon</summary>
   <div id="agencyAgenda"></div>
   <div class="card"><h3>Otomasyon</h3><div class="split">
    <button class="ghost" data-act="autoToggle" data-key="training">Otomatik antrenman</button>
@@ -172,6 +210,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
     <div class="card wide"><div class="name">Ajans Özeti</div><div id="agencySummary" class="muted" style="margin-top:7px"></div></div>
     <div class="card wide"><div class="name">Son haberler</div><div id="homeNews"></div></div>
   </div>
+  </details>
 </section>
 
 
@@ -366,7 +405,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 
 
 <section id="investments" class="screen">
-  <div class="card"><div class="row"><div><div class="name">Yatırım ve Şirketler</div><div class="sub">Kendi şirketini kur, kulüp hissesi al, sponsor ağı oluştur. Bu bölüm pasif gelir ve kulüp bağlantısı üretir.</div></div><span id="investmentBadge" class="pill warn">v2.6.8</span></div><div id="investmentPanel"></div></div>
+  <div class="card"><div class="row"><div><div class="name">Yatırım ve Şirketler</div><div class="sub">Kendi şirketini kur, kulüp hissesi al, sponsor ağı oluştur. Bu bölüm pasif gelir ve kulüp bağlantısı üretir.</div></div><span id="investmentBadge" class="pill warn">v2.6.9</span></div><div id="investmentPanel"></div></div>
 </section>
 <section id="records" class="screen">
   <div class="card"><div class="row"><div><div class="name">Dünya Kayıtları ve Ödüller</div><div class="sub">Yılın oyuncusu, gol kralı, en iyi kaleci, ajans rekorları ve piyasa istatistikleri.</div></div><span id="recordBadge" class="pill info">Rekorlar</span></div><div id="recordPanel"></div></div>
@@ -420,15 +459,20 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 </section>
 </main>
 
-<div class="bottom" id="bottomBar">
+<div class="bottom career-dock" id="bottomBar" hidden>
   <div class="bottom-inner">
-    <button class="ghost" data-act="newCareer">Yeni kariyer</button>
-    <button class="gold" data-act="nextWeek">Haftayı ilerlet</button>
+    <button type="button" class="advance-week" data-act="nextWeek"><span class="ui-icon" aria-hidden="true">arrow_forward</span><span>Haftayı ilerlet</span></button>
+    <nav class="dock-tabs" aria-label="Hızlı gezinme">
+      <button class="dock-link" type="button" data-nav data-tab="home" ><span class="ui-icon" aria-hidden="true">home</span><span class="nav-label">Ajans</span></button>
+      <button class="dock-link" type="button" data-nav data-tab="clients" ><span class="ui-icon" aria-hidden="true">groups</span><span class="nav-label">Oyuncular</span></button>
+      <button class="dock-link" type="button" data-nav data-tab="scout" ><span class="ui-icon" aria-hidden="true">search</span><span class="nav-label">Scout</span></button>
+      <button type="button" aria-haspopup="dialog" aria-controls="careerMenu" data-act="openCareerMenu"><span class="ui-icon" aria-hidden="true">menu</span><span>Menü</span></button>
+    </nav>
   </div>
 </div>
 
-<div id="toast" class="toast"></div>
-<div id="modal" class="modal"><div id="sheet" class="sheet"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="İşlem ayrıntıları"><div id="sheet" class="sheet"></div></div>
 
 <script src="leagues.js"></script>
 <script src="season-leagues.js"></script>
@@ -521,10 +565,35 @@ function euro(n){return "€"+Math.round(n||0).toLocaleString("tr-TR")}
 function short(n){return n>999999?"€"+(n/1000000).toFixed(1)+"M":euro(n)}
 function $(id){return document.getElementById(id)}
 function toast(t){let el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2100)}
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
-function tab(id){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));show(id);render()}
-function modal(html){$("sheet").innerHTML=html;$("modal").classList.add("show")}
-function close(){$("modal").classList.remove("show")}
+function show(id){
+ const screen=$(id);
+ if(!screen?.classList.contains("screen"))return;
+ document.querySelectorAll(".screen.active").forEach(s=>s.classList.remove("active"));
+ screen.classList.add("active");
+ renderCareerNavigation(id);
+ window.scrollTo(0,0);
+}
+function tab(id){
+ closeCareerMenu();
+ close();
+ show(id);render();
+ if(!$("screenHeading").hidden)$("screenTitle").focus({preventScroll:true});
+}
+function modal(html){
+ const dialog=$("modal");
+ const alreadyOpen=dialog.classList.contains("show");
+ if(!alreadyOpen)modalReturnFocus=document.activeElement;
+ $("sheet").innerHTML=`<div class="sheet-tools"><button type="button" class="ghost" data-act="close" aria-label="Kapat"><span class="ui-icon" aria-hidden="true">close</span></button></div>`+html;
+ dialog.classList.add("show");
+ $("sheet").scrollTop=0;
+ $("sheet").querySelector(".sheet-tools button").focus({preventScroll:true});
+}
+function close(){
+ if(!$("modal").classList.contains("show"))return;
+ $("modal").classList.remove("show");
+ if(modalReturnFocus?.isConnected)modalReturnFocus.focus({preventScroll:true});
+ modalReturnFocus=null;
+}
 function avg(arr,k){return arr.length?arr.reduce((s,x)=>s+(x[k]||0),0)/arr.length:0}
 
 function generateWorld(){
@@ -565,7 +634,7 @@ function startCareer(){
  configureCareerWorld(FULL_SEASON_EDITION);
  pickedClients.clear();trainingSelection.clear();bulkRosterPage=0;
  $("leagueView").value=$("homeMarket").value;
- S={phase:"career",manager:$("managerName").value.trim()||"Menajer",agency:$("agencyName").value.trim()||"Global Agency",home:$("homeMarket").value,difficulty:$("difficulty").value,money:$("difficulty").value==="easy"?1200000:$("difficulty").value==="hard"?250000:650000,rep:$("difficulty").value==="easy"?42:$("difficulty").value==="hard"?17:30,week:1,year:2026,office:0,staff:{},offers:[],sponsors:[],academy:[],mods:{},claimedObjectives:{},clubRelations:{},loans:[],season:1,transferWindow:"summer",financeLog:[],version:"2.6.8",worldEdition:FULL_SEASON_EDITION,realClubNames:true,companies:[],clubStocks:{},records:{awards:[],market:[],agent:[]},matchPreviews:[],settings:{transition:"compact"},tournamentHosts:[],inbox:[
+ S={phase:"career",manager:$("managerName").value.trim()||"Menajer",agency:$("agencyName").value.trim()||"Global Agency",home:$("homeMarket").value,difficulty:$("difficulty").value,money:$("difficulty").value==="easy"?1200000:$("difficulty").value==="hard"?250000:650000,rep:$("difficulty").value==="easy"?42:$("difficulty").value==="hard"?17:30,week:1,year:2026,office:0,staff:{},offers:[],sponsors:[],academy:[],mods:{},claimedObjectives:{},clubRelations:{},loans:[],season:1,transferWindow:"summer",financeLog:[],version:"2.6.9",worldEdition:FULL_SEASON_EDITION,realClubNames:true,companies:[],clubStocks:{},records:{awards:[],market:[],agent:[]},matchPreviews:[],settings:{transition:"compact"},tournamentHosts:[],inbox:[
  "Ajans kuruldu. Bu oyun sıfırdan temiz temel üzerine kuruldu.",
  "Takım yönetimi yok. Artık sadece futbolcu temsilciliği var.",
  "v2 aktif: Görevler ekranından kariyer hedeflerini takip et.",
@@ -604,7 +673,7 @@ function applyMods(){
  }
 }
 function save(){
- if(S.phase==="career"){S.version="2.6.8";pruneInactiveDeals();if(S.inbox.length>1200)S.inbox.length=1200}
+ if(S.phase==="career"){S.version="2.6.9";pruneInactiveDeals();if(S.inbox.length>1200)S.inbox.length=1200}
  render();
  const saveFailure=()=>toast("Kariyer kaydedilemedi. Kayıt ekranından bir kopya dışa aktarabilirsin.");
  try{
@@ -2452,7 +2521,7 @@ async function importSave(){
    S=readCareer(pendingSave.raw);
    restoreCareer();
    currentResults=[];page=0;
-   S.version="2.6.8";
+   S.version="2.6.9";
    render();
    const write=writeCareerSave();
    if(write)await write;
@@ -2745,7 +2814,7 @@ function updateAwards(force=false){
  return true;
 }
 function updateMarketRecords(){ ensureV24(); let topValue=WORLD.filter(p=>!p.retiredYear).sort((a,b)=>b.value-a.value).slice(0,5); let topYoung=WORLD.filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot).slice(0,5); S.records.market=[{title:"En değerli oyuncular",items:topValue.map(p=>`${p.name} — ${short(p.value)} — ${p.club}`)},{title:"En iyi wonderkidler",items:topYoung.map(p=>`${p.name} — POT ${p.pot} — ${p.club}`)},{title:"Ajans rekoru",items:[`Müşteri: ${clients().length}/${cap()}`,`Ajans seviyesi: ${agencyLevel().name}`,`Kulüp hissesi: ${Object.keys(S.clubStocks||{}).length} kulüp`,`Şirket: ${(S.companies||[]).length}`]}]; }
-function actionPanelConsole(){ ensureV24(); return `<div class="console"><div class="console-title">Yönetim Merkezi v2.6.8</div><div class="kpi"><div class="mini"><div class="label">Ajans seviyesi</div><div class="num">${agencyLevel().level}</div><div class="sub">${agencyLevel().name}</div></div><div class="mini"><div class="label">Şirket geliri</div><div class="num">${euro(companyIncome())}</div></div><div class="mini"><div class="label">Hisse geliri</div><div class="num">${euro(clubDividend())}</div></div><div class="mini"><div class="label">Dünya NPC</div><div class="num">${WORLD.length.toLocaleString("tr-TR")}</div></div></div></div>`; }
+function actionPanelConsole(){ ensureV24(); return `<div class="console"><div class="console-title">Yönetim Merkezi v2.6.9</div><div class="kpi"><div class="mini"><div class="label">Ajans seviyesi</div><div class="num">${agencyLevel().level}</div><div class="sub">${agencyLevel().name}</div></div><div class="mini"><div class="label">Şirket geliri</div><div class="num">${euro(companyIncome())}</div></div><div class="mini"><div class="label">Hisse geliri</div><div class="num">${euro(clubDividend())}</div></div><div class="mini"><div class="label">Dünya NPC</div><div class="num">${WORLD.length.toLocaleString("tr-TR")}</div></div></div></div>`; }
 
 function agencyLevel(){
  let pts=(S.rep||0)+(clients().length*2)+Math.min(30,Math.floor((S.money||0)/250000));
@@ -2953,7 +3022,7 @@ function restoreCareer(){
    }
    if(o.agreed)o.scheduledAt??=nextWindowWeek();
  }
- if(!["2.5.2","2.6.0","2.6.1","2.6.2","2.6.3","2.6.4","2.6.5","2.6.6","2.6.7","2.6.8"].includes(S.version)){
+ if(!["2.5.2","2.6.0","2.6.1","2.6.2","2.6.3","2.6.4","2.6.5","2.6.6","2.6.7","2.6.8","2.6.9"].includes(S.version)){
    for(const p of WORLD){
      if(S.mods[p.id]&&p.value>marketValueCeiling(p)){
        changeMarketValue(p,1);
@@ -3181,7 +3250,7 @@ function renderOffers(){
      return `<div class="card"><div class="name">${p.name} · ${offers.length} teklif</div><div class="sub">Oyuncu hedefi: ${p.goal} • Mevcut maaş ${euro(p.wage)}</div>${rows}</div>`;
    }).join("")||'<div class="event">Aktif teklif yok.</div>';
 }
-function render(){let career=S.phase==="career";$("saveBack").hidden=career;document.querySelector('[data-act="exportSave"]').hidden=!career;$("tabs").style.display=career?"flex":"none";$("bottomBar").style.display=career?"block":"none";if(!career){$("agencyLine").textContent="Yeni ajans kariyeri";$("moneyLine").textContent="";$("dateLine").textContent="v2.6.8 Yönetim Merkezi";return}$("agencyLine").textContent=`${S.manager} • ${S.agency}`;$("moneyLine").textContent=euro(S.money);$("dateLine").textContent=`${S.year||2026} • Hafta ${S.week} • ${transferWindowLabel()}`;$("rep").textContent=S.rep;$("repBar").style.width=Math.max(0,Math.min(100,S.rep))+"%";$("clientCount").textContent=`${clients().length}/${cap()}`;$("weeklyIncome").textContent=euro(netWeeklyIncome());$("officeName").textContent=office().name;$("agencySummary").innerHTML=actionPanelConsole()+`<div class="muted">${escapeHTML(S.agency)}, ${S.home} pazarından doğdu. Ajans seviyesi: ${agencyLevel().level} - ${agencyLevel().name}. Dünya havuzu: ${WORLD.length.toLocaleString("tr-TR")} oyuncu NPC. Oyuncu kariyeri, kulüp ilişkileri ve yatırımları yönetiyorsun.</div>`;$("homeNews").innerHTML=`<div class="event good"><b>Bugün Ne Yapmalısın?</b></div>${actionPlanItems().map(x=>`<div class="event advice">${x}</div>`).join("")}`+(S.inbox||[]).slice(0,7).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Haber yok.</div>';
+function render(){let career=S.phase==="career";$("saveBack").hidden=career;document.querySelector('[data-act="exportSave"]').hidden=!career;renderCareerChrome(career);if(!career){$("agencyLine").textContent="Yeni ajans kariyeri";$("moneyLine").textContent="";$("dateLine").textContent="";return}$("agencyLine").textContent=S.agency;$("careerManager").textContent=S.manager;$("moneyLine").textContent=compactCareerMoney(S.money);$("moneyLine").title=euro(S.money);$("dateLine").textContent=`${S.year||2026} · ${S.week}. hafta`;$("rep").textContent=S.rep;$("repBar").style.width=Math.max(0,Math.min(100,S.rep))+"%";$("clientCount").textContent=`${clients().length}/${cap()}`;$("weeklyIncome").textContent=euro(netWeeklyIncome());$("officeName").textContent=office().name;$("agencySummary").innerHTML=actionPanelConsole()+`<div class="muted">${escapeHTML(S.agency)}, ${S.home} pazarından doğdu. Ajans seviyesi: ${agencyLevel().level} - ${agencyLevel().name}. Dünya havuzu: ${WORLD.length.toLocaleString("tr-TR")} oyuncu NPC. Oyuncu kariyeri, kulüp ilişkileri ve yatırımları yönetiyorsun.</div>`;$("homeNews").innerHTML=`<div class="event good"><b>Bugün Ne Yapmalısın?</b></div>${actionPlanItems().map(x=>`<div class="event advice">${x}</div>`).join("")}`+(S.inbox||[]).slice(0,7).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Haber yok.</div>';
 if($("home").classList.contains("active"))$("agencyAgenda").innerHTML=agendaCard();
 renderExpansion();
 let obs=objectives();
@@ -3229,7 +3298,7 @@ $("recordPanel").innerHTML=`<div class="card"><div class="name">Ödüller</div><
 
 v22InitFilters(); if($("teams")?.classList.contains("active"))renderTeams();
 $("inboxList").innerHTML=(S.inbox||[]).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Kutu boş.</div>'}
-function act(el){if(storageTransition)return;if(careerOperationsAction(el)||managementAction(el)||expansionAction(el))return;let a=el.dataset.act,id=Number(el.dataset.id);if(a==="startCareer")startCareer();if(a==="newCareer")newCareer();if(a==="close")close();if(a==="player")showPlayer(id);if(a==="scoutPlayer")scoutPlayer(id);if(a==="talkMenu")talkMenu(id);if(a==="resolvePlayingPromise")resolvePlayingPromise(id,el.dataset.mode);if(a==="development")showDevelopment(id);if(a==="trainingFocus")setTrainingFocus(id,el.dataset.focus);if(a==="searchLoan")searchLoan(id);if(a==="buyOption")chooseBuyOption(id);if(a==="acceptLoan")acceptLoan(id,el.dataset.club,Number(el.dataset.duration));if(a==="firstProContract")signFirstProContract(id);if(a==="talk")talk(id,el.dataset.type);if(a==="signClient")signClient(id);if(a==="poachPlayer")poachPlayer(id);if(a==="releaseClient")releaseClient(id);if(a==="renewContract")renewContract(id);if(a==="declineClubRenewal")declineClubRenewal(id);if(a==="careerPlan")careerPlan(id);if(a==="forceOffer")forceOffer(id);if(a==="generateOffers")generateOffers();if(a==="acceptOffer")acceptOffer(id);if(a==="negotiateOffer")showNegotiation(id);if(a==="applyTerms")negotiateOffer(id,el.dataset.mode);if(a==="rejectOffer")rejectOffer(id);if(a==="generateSponsors")generateSponsors();if(a==="acceptSponsor")acceptSponsor(id);if(a==="rejectSponsor")rejectSponsor(id);if(a==="buyOffice")buyOffice(id);if(a==="hireStaff")hireStaff(el.dataset.key);if(a==="refreshAcademy")refreshAcademy();if(a==="signAcademy")signAcademy(id);if(a==="searchPlayers")searchPlayers(true);if(a==="nextPage")nextPage();if(a==="prevPage")prevPage();if(a==="nextWeek"&&!simRunning)nextWeek();if(a==="exportSave")exportSave();if(a==="previewSave")previewCareer("code");if(a==="previewBackup")previewCareer("backup");if(a==="importSave")importSave();if(a==="openSave")show("savegame");if(a==="backToStart")show("start");if(a==="clearInbox")clearInbox();if(a==="claimObjective")claimObjective(el.dataset.id);if(a==="takeLoan")takeLoan(el.dataset.amount);if(a==="repayLoan")repayLoan(id);if(a==="resolveDemand")resolveDemand(id,el.dataset.mode);if(a==="healPlayer")healPlayer(id);if(a==="clubProfile")clubProfile(el.dataset.club,el.dataset.league,Number(el.dataset.power));if(a==="clubMeeting")clubMeeting(el.dataset.club);if(a==="clubRumor")clubRumor(el.dataset.club);if(a==="proposePlayer")proposePlayer(id,el.dataset.club);if(a==="renderTeams")renderTeams();if(a==="setContract")setContract(id,el.dataset.years,el.dataset.rate);if(a==="buyCompany")buyCompany(el.dataset.key);if(a==="upgradeCompany")upgradeCompany(el.dataset.key);if(a==="buyClubStock")buyClubStock(el.dataset.club);if(a==="refreshMatchPreviews")refreshMatchPreviews();if(a==="usePreview")usePreview(el.dataset.key);if(a==="forceAwards"){if(!updateAwards(true))return toast("Bu hafta ödüller zaten güncellendi.");updateMarketRecords();save();toast("Ödüller güncellendi.")}}
+function act(el){if(storageTransition)return;if(careerUIAction(el))return;if(el.dataset.act==="newCareer")closeCareerMenu();if(careerOperationsAction(el)||managementAction(el)||expansionAction(el))return;let a=el.dataset.act,id=Number(el.dataset.id);if(a==="startCareer")startCareer();if(a==="newCareer")newCareer();if(a==="close")close();if(a==="player")showPlayer(id);if(a==="scoutPlayer")scoutPlayer(id);if(a==="talkMenu")talkMenu(id);if(a==="resolvePlayingPromise")resolvePlayingPromise(id,el.dataset.mode);if(a==="development")showDevelopment(id);if(a==="trainingFocus")setTrainingFocus(id,el.dataset.focus);if(a==="searchLoan")searchLoan(id);if(a==="buyOption")chooseBuyOption(id);if(a==="acceptLoan")acceptLoan(id,el.dataset.club,Number(el.dataset.duration));if(a==="firstProContract")signFirstProContract(id);if(a==="talk")talk(id,el.dataset.type);if(a==="signClient")signClient(id);if(a==="poachPlayer")poachPlayer(id);if(a==="releaseClient")releaseClient(id);if(a==="renewContract")renewContract(id);if(a==="declineClubRenewal")declineClubRenewal(id);if(a==="careerPlan")careerPlan(id);if(a==="forceOffer")forceOffer(id);if(a==="generateOffers")generateOffers();if(a==="acceptOffer")acceptOffer(id);if(a==="negotiateOffer")showNegotiation(id);if(a==="applyTerms")negotiateOffer(id,el.dataset.mode);if(a==="rejectOffer")rejectOffer(id);if(a==="generateSponsors")generateSponsors();if(a==="acceptSponsor")acceptSponsor(id);if(a==="rejectSponsor")rejectSponsor(id);if(a==="buyOffice")buyOffice(id);if(a==="hireStaff")hireStaff(el.dataset.key);if(a==="refreshAcademy")refreshAcademy();if(a==="signAcademy")signAcademy(id);if(a==="searchPlayers")searchPlayers(true);if(a==="nextPage")nextPage();if(a==="prevPage")prevPage();if(a==="nextWeek"&&!simRunning)nextWeek();if(a==="exportSave")exportSave();if(a==="previewSave")previewCareer("code");if(a==="previewBackup")previewCareer("backup");if(a==="importSave")importSave();if(a==="openSave")show("savegame");if(a==="backToStart")show("start");if(a==="clearInbox")clearInbox();if(a==="claimObjective")claimObjective(el.dataset.id);if(a==="takeLoan")takeLoan(el.dataset.amount);if(a==="repayLoan")repayLoan(id);if(a==="resolveDemand")resolveDemand(id,el.dataset.mode);if(a==="healPlayer")healPlayer(id);if(a==="clubProfile")clubProfile(el.dataset.club,el.dataset.league,Number(el.dataset.power));if(a==="clubMeeting")clubMeeting(el.dataset.club);if(a==="clubRumor")clubRumor(el.dataset.club);if(a==="proposePlayer")proposePlayer(id,el.dataset.club);if(a==="renderTeams")renderTeams();if(a==="setContract")setContract(id,el.dataset.years,el.dataset.rate);if(a==="buyCompany")buyCompany(el.dataset.key);if(a==="upgradeCompany")upgradeCompany(el.dataset.key);if(a==="buyClubStock")buyClubStock(el.dataset.club);if(a==="refreshMatchPreviews")refreshMatchPreviews();if(a==="usePreview")usePreview(el.dataset.key);if(a==="forceAwards"){if(!updateAwards(true))return toast("Bu hafta ödüller zaten güncellendi.");updateMarketRecords();save();toast("Ödüller güncellendi.")}}
 document.addEventListener("click",e=>{let t=e.target.closest("[data-tab]");if(t){tab(t.dataset.tab);return}let a=e.target.closest("[data-act]");if(a){act(a);return}if(e.target.id==="modal")close()},{passive:true});
 document.addEventListener("touchend",e=>{let t=e.target.closest("[data-tab],[data-act]");if(!t)return;e.preventDefault();if(t.dataset.tab)tab(t.dataset.tab);else act(t)},{passive:false});
 document.addEventListener("change",e=>{if(e.target.id==="trainingSort")renderTrainingCentre();if(e.target.id==="localeChoice")setInterfaceLocale();
@@ -3253,6 +3322,7 @@ document.addEventListener("input",e=>{if(e.target.id==="saveText")clearSavePrevi
 <script src="career-storage.js"></script>
 <script src="career-operations.js"></script>
 <script src="world-edition.js"></script>
+<script src="career-ui.js"></script>
 <script>startWithSavedCareer();if(preferenceLocale!=="tr")new MutationObserver(localizeInterface).observe(document.body,{childList:true,subtree:true});</script>
 </body>
 </html>

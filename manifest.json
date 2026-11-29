@@ -1,10 +1,10 @@
 {
-  "name": "Agent Empire Reborn v2.6.8",
-  "short_name": "Agent v2.6.8",
+  "name": "Agent Empire Reborn v2.6.9",
+  "short_name": "Agent v2.6.9",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
+  "background_color": "#111d19",
+  "theme_color": "#111d19",
   "icons": [
     {
       "src": "icon.svg",

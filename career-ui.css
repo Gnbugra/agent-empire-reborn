@@ -1,0 +1,135 @@
+@font-face{
+  font-family:"Career Icons";src:url("career-icons.woff2") format("woff2");font-style:normal;font-weight:500;font-display:block
+}
+.ui-icon{
+  font-family:"Career Icons";font-weight:500;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;
+  font-feature-settings:"liga";white-space:nowrap;display:inline-block;flex:none;width:1em;height:1em;overflow:hidden;
+  direction:ltr;-webkit-font-smoothing:antialiased
+}
+:root{
+  color-scheme:dark;--bg:#0b1413;--bg2:#101d1a;--card:#142420;--card2:#21332c;--line:#395249;
+  --txt:#f5f8ec;--mut:#afc2b6;--gold:#dbef84;--green:#bfe86a;--green2:#90c855;--dock:#101b19;--ink:#17220d
+}
+html,body{background:#0b1413}
+body{min-inline-size:0;background:radial-gradient(ellipse at 50% 0,#173026,transparent 60rem),#0b1413}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e2f78c;outline-offset:3px}
+button{cursor:pointer}button:disabled{cursor:default}
+a{color:#d6ef99}h2{letter-spacing:-.025em}
+header{background:#111d19f7;border-color:#2a4036;padding:max(11px,env(safe-area-inset-top)) 16px 11px;box-shadow:none}
+.top{max-width:1080px;margin:auto;min-height:44px}
+.app-identity,.top-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.app-identity>div{min-width:0}
+.app-mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:#c8ec79;color:#202f13}
+.app-mark .ui-icon{font-size:23px}
+.title{font-size:clamp(14px,3.7vw,17px);line-height:1.2;font-weight:850;white-space:nowrap}
+#agencyLine{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:12px;color:#a7beae}
+.top-actions button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;background:#1c3027;padding:0;position:relative}
+.top-actions [data-tab].active{color:var(--gold)}
+.notification-dot{position:absolute;top:8px;inset-inline-end:8px;width:7px;height:7px;background:#d5ef7c;border-radius:50%;box-shadow:0 0 0 2px #203128}
+main{max-width:1080px;padding:14px 16px 26px}
+body.in-career main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.card{background:#172722;border:1px solid #2d453a;box-shadow:none}
+.card .sub,.muted,.sub{color:#adc0b5}
+.event,.mini{background:#10221b;border-color:#334e3f}
+.event{border-inline-start-width:3px}
+.event.bad{background:#3a252a}.event.info{background:#193336}
+button.ghost{background:#1a2b28}
+input,select,textarea{background:#10211c;border-color:#3a594a;min-height:44px;font-size:16px}
+.row>div{min-width:0}
+.row .name,.row .sub{overflow-wrap:anywhere}
+details>summary{cursor:pointer}
+.screen-heading{display:flex;align-items:center;gap:10px;margin:0 0 13px}
+.screen-heading button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:#1b2e24;transform:none}
+[dir=ltr] .screen-heading .ui-icon{transform:rotate(180deg)}
+.screen-heading h2{font-size:24px}
+.start-layout{max-width:630px;margin:0 auto}
+.start-hero{margin-bottom:14px}
+.start-hero p,.career-stage p{margin:6px 0 0}
+.launch-form{display:grid;gap:2px}
+.launch-form label{display:block;font-weight:700;font-size:13px;margin:0}
+.launch-form input,.launch-form select{margin-bottom:8px}
+.start-links{display:flex;flex-wrap:wrap;gap:8px}
+.launch-form button{min-height:49px;font-size:15px}
+.career-stage{
+  position:relative;isolation:isolate;overflow:hidden;border:1px solid #50745b;border-radius:21px;
+  padding:18px 15px 14px;background:linear-gradient(115deg,#142b22 23%,#264f33 80%);margin:0 0 17px
+}
+.career-stage::before,.start-hero::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-35% -30% -45% 44%;opacity:.64;
+  transform:rotate(-19deg);border:1px solid #a8d1976b;
+  background:radial-gradient(ellipse at 50% 50%,transparent 0 15%,#abd69d9e 15.4% 16.2%,transparent 16.8%),
+  linear-gradient(90deg,transparent 49.6%,#b1d19c91 50%,transparent 50.4%),
+  repeating-linear-gradient(90deg,#51804944 0 8%,#375e3d44 8% 16%)
+}
+.career-stage h2{font-size:clamp(24px,6vw,34px);line-height:1.08;margin-top:7px}
+.career-stage .calendar-line{display:flex;align-items:center;gap:6px;margin:0;color:#dcecd5;font-size:13px;font-weight:750}
+.calendar-line .ui-icon{font-size:18px}
+.transfer-label{display:inline-block;color:#dcecd5;padding:4px 8px;margin:7px 0 0;font-size:11px;font-weight:750;border-radius:7px;background:#11271b9c;border:1px solid #648166}
+.career-metrics{display:grid;grid-template-columns:1.18fr 1fr .74fr;gap:6px;margin-top:13px}
+.career-metrics>div{min-width:0;background:#101f18d9;border-radius:10px;border:1px solid #5b7a5c98;padding:7px 7px 8px}
+.career-metrics span{display:block;color:#c1d1bb;font-size:10px;font-weight:650;white-space:nowrap}
+.career-metrics strong{display:block;color:#f0f8e6;font-size:clamp(13px,3.7vw,18px);font-weight:850;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.career-metrics .cash-total{color:#e1fa9f}.career-metrics .negative-total{color:#ffb6a3}
+.home-section-label{font-size:16px;margin:0 2px 9px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quick-grid .app-tile{
+  position:relative;min-width:0;min-height:77px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;
+  align-content:center;align-items:center;text-align:start;color:#f5f8ec;padding:10px 9px;border-radius:13px;
+  border:1px solid #3c5748;background:linear-gradient(130deg,#20392d,#172920);isolation:isolate
+}
+.quick-grid .app-tile:hover,.menu-tile:hover,.secondary-links button:hover{border-color:#a3bc78}
+.app-tile .tile-symbol{display:grid;place-items:center;width:34px;height:34px;background:#bed482;color:#1b2b15;border-radius:10px}
+.app-tile:nth-child(2n) .tile-symbol{background:#92bbac;color:#122d24}
+.app-tile:nth-child(3n) .tile-symbol{background:#d7ca8b;color:#36290b}
+.app-tile strong{font-size:clamp(11px,3.45vw,16px);line-height:1.12;display:block}
+.app-tile small{display:block;margin-top:4px;color:#bdd0c0;line-height:1.2;font-size:11px;font-weight:500;overflow-wrap:anywhere}
+.tile-forward{position:absolute;inset-inline-end:5px;bottom:4px;font-size:14px;color:#bad1bc}
+.secondary-links{margin:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.secondary-links button{display:flex;align-items:center;justify-content:center;gap:4px;color:#d6e5d8;background:#172923;border:1px solid #395649;border-radius:9px;min-height:42px;padding:6px 3px;font-size:11px}
+.secondary-links .ui-icon{font-size:16px}
+.home-details{padding:10px 12px;background:#182721;border:1px solid #374d40;border-radius:12px}
+.home-details>summary{font-size:14px;font-weight:800;padding:6px 0;color:#e8f0dd}
+.home-details .card{margin:9px 0 0}
+.home-details .grid{margin-top:8px}
+.home-details .grid>.card{margin:0}
+.career-dock{background:#101b19f7;border-color:#344839;padding:7px 14px max(7px,env(safe-area-inset-bottom));box-shadow:0 -8px 32px #09140f40}
+.career-dock .bottom-inner{display:grid;gap:4px;max-width:680px}
+.career-dock .advance-week{width:100%;min-height:43px;border:0;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;background:#d1ed78;color:#16220d;font-weight:900}
+.career-dock .advance-week .ui-icon{font-size:19px}
+.dock-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0;padding:0;overflow:visible}
+.dock-tabs button{min-width:0;display:grid;place-items:center;text-align:center;gap:3px;padding:3px 2px;min-height:44px;border:0;background:transparent;color:#bacfc0;font-size:10px;font-weight:750;border-radius:8px}
+.dock-tabs button .ui-icon{font-size:19px}.dock-tabs button.active{background:#2a4332;color:#eaffae}
+.career-menu{
+  position:fixed;inset:auto 0 0;width:min(100%,620px);max-width:none;max-height:calc(91vh - env(safe-area-inset-top));max-height:calc(91dvh - env(safe-area-inset-top));
+  color:var(--txt);background:#172923;border:1px solid #4a6453;border-radius:22px 22px 0 0;
+  padding:16px 15px max(16px,env(safe-area-inset-bottom));margin:0 auto;overscroll-behavior:contain
+}
+.career-menu::backdrop{background:#060c09bc}
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu-head button{padding:8px}
+#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 0;padding:0;overflow:visible}
+#tabs .menu-tile{min-height:45px;display:flex;align-items:center;gap:8px;text-align:start;white-space:normal;background:#22372d;border:1px solid #425b4e;font-size:13px;padding:7px 9px}
+#tabs .menu-tile.active{color:#eeffc7;background:#39533e}
+#tabs .menu-tile .ui-icon{font-size:19px}
+.menu-extras{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.menu-extras button{flex:1}.menu-version{margin-top:8px;text-align:center;font-size:11px}
+#modal{padding:0}#modal .sheet{position:relative;background:#152721;border:1px solid #3f5c4b;max-height:90dvh;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+#toast{bottom:calc(108px + env(safe-area-inset-bottom))}
+body:not(.in-career) #toast{bottom:calc(15px + env(safe-area-inset-bottom))}
+@media(min-width:720px){
+  main{padding-inline:22px}
+  .career-stage{padding:23px 22px 19px}.career-metrics{max-width:570px;gap:10px}
+  .career-metrics>div{padding:10px 12px}.career-metrics span{font-size:12px}
+  .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .quick-grid .app-tile{min-height:93px;padding:13px;gap:12px;grid-template-columns:43px minmax(0,1fr)}
+  .app-tile .tile-symbol{width:43px;height:43px}.app-tile small{font-size:13px}
+  .secondary-links{gap:9px;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .secondary-links button{font-size:13px}
+  .career-menu{inset:0;margin:auto;border-radius:20px}
+  #tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.sheet-tools{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0;pointer-events:none}
+.sheet-tools button{width:40px;height:40px;padding:0;display:grid;place-items:center;pointer-events:auto;background:#284235;box-shadow:0 2px 12px #08100aba}
+#sheet>.row:first-of-type,#sheet>.card:first-of-type{padding-inline-end:46px}
+#sheet>.sheet-tools+.row,#sheet>.sheet-tools+.card{padding-inline-end:46px}

@@ -507,6 +507,7 @@ async function fastWeeks(){
  if(simRunning)return;
  if(agendaRequiresDecision())return toast("Önce ajans gündemindeki bekleyen kararları değerlendir.");
  simRunning=true;
+ document.querySelector('[data-act="nextWeek"]').disabled=true;
  try{
    let passed=0;
    for(;passed<4;passed++){
@@ -515,7 +516,7 @@ async function fastWeeks(){
      await new Promise(resolve=>setTimeout(resolve,0));
    }
    toast(`${passed} hafta ilerletildi${agendaRequiresDecision()?" · Karar bekleniyor":""}.`);
- }finally{simRunning=false}
+ }finally{simRunning=false;document.querySelector('[data-act="nextWeek"]').disabled=false}
 }
 function makePrediction(mode){
  if(!["home","draw","away"].includes(mode)||S.prediction?.at===calendarWeek()+1)return;
@@ -635,7 +636,12 @@ function renderExpansion(){
  fillSelect($("editorNation"),S.customNations);
  const division=divisionLeagues().find(l=>l.name===$("youthView").value)||divisionLeagues()[0];
  $("youthPanel").innerHTML=youthTable(division).map((row,index)=>`<div class="sub">${index+1}. ${row.club} · ${row.played} maç · ${row.points} puan · ${row.for-row.against} AV</div>`).join("");
- $("prestigePanel").innerHTML=divisionLeagues().map(l=>`<div class="sub">${l.name} · İtibar ${S.leaguePrestige[l.name]} · Kıta katsayısı ${coefficient(countryOfLeague(l.name)).toFixed(2)}${D2_COUNTRY[l.name]?" · "+(TIER_CHAINS[D2_COUNTRY[l.name]].indexOf(l.name)+1)+". kademe":LOWER_DIVISIONS[l.name]?" · 1. kademe":""}</div>`).join("");
+ $("prestigePanel").innerHTML=divisionLeagues().map(league=>{
+   const country=countryOfLeague(league.name);
+   const chain=TIER_CHAINS[country];
+   const tier=league.tier??(chain?chain.indexOf(league.name)+1:0);
+   return `<div class="sub">${escapePlain(league.name)} · İtibar ${S.leaguePrestige[league.name]} · Kıta katsayısı ${coefficient(country).toFixed(2)}${tier?" · "+tier+". kademe":""}</div>`;
+ }).join("");
  const name=$("federationNation").value||nationList[0],state=federation(name);
  const office=S.federationOffice?.nation===name&&S.federationOffice.until>calendarWeek();
  $("federationPanel").innerHTML=`<div class="sub">${escapePlain(name)} · İtibar ${state.rep} · Bütçe ${euro(state.budget)} · Yabancı sınırı ${state.quota===28?"Serbest":state.quota}</div>
@@ -666,6 +672,11 @@ function internationalPlayerCard(p){
  ${p.retiredYear?"":`<button class="ghost" data-act="editPlayer" data-id="${p.id}">Oyuncu editörü</button>`}</div>`;
 }
 const EN_LABELS={
+ "Menü":"Menu","Hızlı erişim":"Quick access","Haberler":"News","Haftalık net":"Weekly net","Kasa":"Cash",
+ "Ligler":"Leagues","Ligler ve kupalar":"Leagues and cups","Kulüpler":"Clubs","Yatırımlar":"Investments",
+ "Kayıt ve ayarlar":"Saves and settings","Kayıtlar ve ödüller":"Records and awards","Ajans gündemi ve otomasyon":"Agency agenda and automation",
+ "Ajansını kur":"Set up your agency","Gelir ve giderler":"Income and expenses","Hisseler ve şirketler":"Shares and companies",
+ "Oyuncu keşfet":"Find players","Oyuncu menajerliği":"Football agency",
  "Ajans":"Agency","Görevler":"Objectives","Sezon":"Season","Oyuncularım":"My players","Teklifler":"Offers","Personel":"Staff",
  "Finans":"Finance","Yatırım":"Investments","Kayıtlar":"Records","İlişkiler":"Relations","Akademi":"Academy","Dünya":"World",
  "Takımlar":"Clubs","Kayıt":"Save","Kutu":"Inbox","Yönetim":"Management","Yeni kariyer":"New career","Haftayı ilerlet":"Advance week",
