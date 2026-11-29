@@ -327,7 +327,7 @@ function sponsorPerformance(p,match){
    if(deal.apps<deal.target)continue;
    deal.performancePaid=true;
    S.money+=deal.performance;
-   S.inbox.unshift(`${p.name} sponsor performans primi: ${euro(deal.performance)}.`);
+   addNews("bonus",`${p.name} sponsor performans primi: ${euro(deal.performance)}.`,p);
  }
 }
 
@@ -389,7 +389,7 @@ function nationalWeek(){
      winners.push(winner);
      for(const [team,goals] of [[h,hg],[a,ag]]){
        for(const p of team){
-         if(p.client&&!S.nationalStats[p.id])S.inbox.unshift(`${p.name} ilk kez ${playerNation(p)} milli kadrosuna çağrıldı.`);
+         if(p.client&&!S.nationalStats[p.id])addNews("honours",`${p.name} ilk kez ${playerNation(p)} milli kadrosuna çağrıldı.`,p);
          const row=S.nationalStats[p.id]??=[0,0,0];row[0]++;row[1]+=90;
          if(p.client){
            p.fatigue=Math.min(100,(p.fatigue||0)+6);
@@ -477,7 +477,7 @@ function processScoutAssignments(){
      .sort((a,b)=>b.pot+b.ov*.38-a.pot-a.ov*.38).slice(0,4);
    for(const p of matches){p.scouted=true;mark(p)}
    S.scoutReports.unshift({nation:job.nation,pos:job.pos,at:now,ids:matches.map(p=>p.id)});
-   S.inbox.unshift(`Scout raporu: ${job.nation} · ${job.pos||"tüm mevkiler"} · ${matches.length} genç aday.`);
+   addNews("academy",`Scout raporu: ${job.nation} · ${job.pos||"tüm mevkiler"} · ${matches.length} genç aday.`);
    if(S.agencyAutomation.scout&&S.staff.scout&&S.money>=24000){job.due=now+4;S.money-=24000}
  }
  S.scoutAssignments=S.scoutAssignments.filter(job=>job.due>now);

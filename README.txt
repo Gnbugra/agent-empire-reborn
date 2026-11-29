@@ -200,3 +200,7 @@ v2.7.3 Gerçek Kadro Genişlemesi
 v2.7.4 Oyuncularım Arayüzü
 - Portföy, isim ve kulüp sütunu sabit kalan bir tabloda gösterilir. Genel, Performans ve Sözleşme düğmeleri ilgili istatistiklere götürür. Oyuncu adına dokunarak profili açabilirsin.
 - Sezon istatistikleri, form, moral, sakatlık, güven, maaş ve sözleşme bilgileri tablodan karşılaştırılabilir. Toplu işlemler Portföy yönetimi altında yer alır.
+
+v2.7.5 Haberler
+- Haberler ekranı en yeni gelişmeleri kompakt, renkli bir akışta gösterir. Transfer, bonus, sözleşme, Scout, ödül ve kariyer haberleri filtrelenebilir.
+- Oyuncuyla ilişkilendirilen yeni haberlerden profil açılır. Eski kariyer haberleri listede kalır. Uzun geçmişte eski haberler isteğe bağlı yüklenir.
