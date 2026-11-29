@@ -165,3 +165,9 @@ v2.6.8 Kulüp Bakımı, Sözleşmeler ve Sezon Kadroları:
 - Yenileme görüşmesinde ilk teklif yanında maaş, süre, imza parası ve maç primi seçenekleri var. Karşı teklif sayısı sınırlıdır. Kulüp bütçesi ve imzalı transfer, imza aşamasında tekrar kontrol edilir.
 - Akademi antrenman merkezi geçmiş seansları gösterir. Oyuncular son gelişime, antrenman tarihine veya yorgunluğa göre sıralanabilir ve topluca bir odağa atanabilir. Haftalık geçmiş katılım, odak, dakika ve gelişimi tutar.
 - Başlangıç kulüp verileri için RSSSF (https://www.rsssf.org/curdom.html) ve ilgili federasyon/liglerin yayımladığı tablolar kullanılır. Türkiye üçüncü kademesi için TFF (https://www.tff.org/Default.aspx?pageID=1769&hafta=38), Japonya için J.LEAGUE (https://www.jleague.jp/en/j2/standings/2025/), Meksika ikinci kademesi için FMF (https://fmf.mx/docs/reglamentos/484.pdf) ve ABD ikinci kademesi için USL Championship (https://www.uslchampionship.com/news_article/show/1326673-usl-championship-reveals-the-2025-season-schedule-) kaynakları kullanılır.
+
+v2.6.9 Mobil Arayüz:
+- Ajans ana ekranı hafta, transfer dönemi, kasa, haftalık net ve itibarı üstte toplar. Oyunculara, Scout'a, tekliflere, haberlere, finansa ve yatırımlara hızlı erişim sunar.
+- Her kariyer ekranında sabit hafta ilerletme düğmesi, alt gezinme ve tüm bölümlere açılan menü var. Kulüp ve oyuncu ayrıntıları üstten kapatılabilir.
+- Önceki kariyer kayıtları, oyun takvimi ve mevcut simülasyon mantığı korunur.
+- Arayüz simgeleri Google Material Symbols Rounded kullanır. Lisans: career-icons-LICENSE.txt.
