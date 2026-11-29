@@ -1,5 +1,7 @@
 // Each snapshot stays pinned to its career so the same IDs are rebuilt on reload.
 const CURRENT_ROSTER_EDITION="2026-11-29";
+const ROSTER_EXTENSION_EDITION="2026-11-expanded-1";
+const FIRST_EXTENDED_PLAYER_ID=150001;
 const ROSTER_POSITIONS={
  GK:["GK"],DF:["CB","RB","LB"],MF:["CM","DM","AM"],FW:["ST","RW","LW"]
 };
@@ -7,9 +9,21 @@ const ROSTER_POSITIONS={
 function startingRosterAvailable(){
  return typeof REAL_ROSTER_SNAPSHOT!=="undefined"&&REAL_ROSTER_SNAPSHOT.date===CURRENT_ROSTER_EDITION;
 }
+function rosterExtensionAvailable(){
+ return typeof REAL_ROSTER_EXTENSION!=="undefined"&&REAL_ROSTER_EXTENSION.edition===ROSTER_EXTENSION_EDITION;
+}
+function rosterEntry(snapshot,club){
+ return Object.hasOwn(snapshot.clubs,club)?snapshot.clubs[club]:null;
+}
+function extendedRosterEntry(edition,club){
+ return edition===ROSTER_EXTENSION_EDITION&&rosterExtensionAvailable()?rosterEntry(REAL_ROSTER_EXTENSION,club):null;
+}
 function startingRoster(edition,club){
- if(edition!==CURRENT_ROSTER_EDITION||!startingRosterAvailable()||!Object.hasOwn(REAL_ROSTER_SNAPSHOT.clubs,club))return null;
- const [,players]=REAL_ROSTER_SNAPSHOT.clubs[club];
+ if(edition!==CURRENT_ROSTER_EDITION||!startingRosterAvailable())return null;
+ const entry=rosterEntry(REAL_ROSTER_SNAPSHOT,club);
+ return entry?rosterProfiles(entry[1]):null;
+}
+function rosterProfiles(players){
  const positionCounts={};
  return players.map(([name,group,age,nationality])=>{
    const alternatives=ROSTER_POSITIONS[group];
@@ -31,16 +45,25 @@ function playerOriginCard(p){
  ].filter(Boolean);
  return `<div class="sub">Gerçek oyuncu${details.length?" • "+details.join(" • "):""}</div>`;
 }
-function rosterCoverageText(){
- const {playerCount,clubCount}=REAL_ROSTER_SNAPSHOT;
+function rosterCoverageText(edition){
+ const extension=edition===ROSTER_EXTENSION_EDITION&&rosterExtensionAvailable()?REAL_ROSTER_EXTENSION:null;
+ const playerCount=REAL_ROSTER_SNAPSHOT.playerCount+(extension?.playerCount||0);
+ const clubCount=REAL_ROSTER_SNAPSHOT.clubCount+(extension?.newClubCount||0);
  const totalClubs=SEASON_LEAGUES.reduce((total,league)=>total+league.teams.length,0);
- return `29 Kasım 2026 kadro anlık görüntüsü · ${playerCount.toLocaleString("tr-TR")} gerçek oyuncu, ${clubCount.toLocaleString("tr-TR")}/${totalClubs.toLocaleString("tr-TR")} kulüp. Kaydı eksik kadrolarda simülasyon oyuncuları kullanılır.`;
+ return `29 Kasım 2026 · ${playerCount.toLocaleString("tr-TR")} gerçek oyuncu, ${clubCount.toLocaleString("tr-TR")}/${totalClubs.toLocaleString("tr-TR")} kulüp. Eksik kayıtlarda simülasyon oyuncuları kullanılır.`;
+}
+function leagueRosterCoverage(league){
+ const clubs=league.teams.filter(club=>rosterEntry(REAL_ROSTER_SNAPSHOT,club)||extendedRosterEntry(S.rosterExtension,club)).length;
+ return `<div class="sub">Başlangıçta gerçek oyuncu kaydı olan kulüpler · ${clubs}/${league.teams.length}</div>`;
 }
 function startingRosterCard(club,players){
- const source=Object.hasOwn(REAL_ROSTER_SNAPSHOT.clubs,club)&&REAL_ROSTER_SNAPSHOT.clubs[club][0];
+ const original=rosterEntry(REAL_ROSTER_SNAPSHOT,club);
+ const addition=extendedRosterEntry(S.rosterExtension,club);
  const realCount=players.filter(p=>p.realPlayer).length;
- if(!source)return `<div class="event info">Bu kulübün başlangıç kadrosu simülasyonla oluşturuldu. Güncel oyun kadrosu · ${realCount}/${players.length} gerçek oyuncu.</div>`;
- return `<div class="event info">Başlangıç kadrosu · <a href="${escapeHTML(source).replaceAll('"',"&quot;")}" target="_blank" rel="noopener noreferrer">29 Kasım 2026 kaynağı</a><br>Güncel oyun kadrosu · ${realCount}/${players.length} gerçek oyuncu.</div>`;
+ const link=([url],label)=>`<a href="${escapePlain(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+ const links=[original&&link(original,"Kadro kaynağı"),addition&&link(addition,original?"Ek oyuncu kaynağı":"Kadro kaynağı")].filter(Boolean);
+ const registration=links.length?"Başlangıç kadrosu · "+links.join(" · "):"Bu kulübün başlangıç kadrosu simülasyonla oluşturuldu.";
+ return `<div class="event info">${registration}<br>Güncel oyun kadrosu · ${realCount}/${players.length} gerçek oyuncu.</div>`;
 }
 
 // Run after all fixtures so injured players miss the entire week, including cup games.
