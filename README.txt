@@ -179,3 +179,7 @@ v2.7.0 Gerçek Oyuncu Havuzu
 - Sakatlık, maç formu, moral, transfer, emeklilik ve temsil kuralları gerçek oyunculara da uygulanır. Maaş, bonservis, sözleşme ve performans değerleri simülasyondur. Eksik yaş ve ayrıntılı mevki oyun tahmini olarak işaretlenir.
 - Oyuncular kaynakta yer aldıkları kulüple eşleştirilir. Liglerin kulüp dağılımı oyunun 2025 ve 2025/26 başlangıç tablolarını temel almaya devam eder. Eski kariyerler kendi oyuncu kimlikleri ve kadrolarıyla açılır.
 - Kaynaklar: ESPN takım kadroları (https://www.espn.com/soccer/), Türkiye Futbol Federasyonu profesyonel maç kadroları (https://www.tff.org/Default.aspx?pageID=198) ve OpenFootballBase Data 1.26.0 (https://github.com/florentfougeres/OpenFootballBase-Data/releases/tag/data-1.26.0). OpenFootballBase verileri Wikipedia katkıcılarına (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/) ve Wikidata katkıcılarına (CC0) dayanır. Bu sürümde kadro verileri oyun kulüpleriyle eşleştirildi, alanlar ayıklandı ve oyun biçimine dönüştürüldü. Wikipedia kaynaklı dönüştürülmüş kadro kayıtları CC BY-SA 4.0 koşullarında paylaşılır. İlgili kulüp kayıtları kaynak sayfalarına veya kaynak revizyonlarına bağlanır.
+
+v2.7.1 Oyuncu Arama
+- Scout ekranındaki isim araması tüm liglerde çalışır. Tam ad eşleşmeleri ilk sırada görünür. Türkçe karakterler ve araya giren fazla boşluklar aramayı engellemez.
+- «Filtreli ara» düğmesi lig, kulüp ve oyuncu havuzu seçimlerini uygular. Scout ekranı eski bir kariyer kendi oyuncu havuzuyla açıldığında bunu gösterir.
