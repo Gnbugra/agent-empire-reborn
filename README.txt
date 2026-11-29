@@ -183,3 +183,10 @@ v2.7.0 Gerçek Oyuncu Havuzu
 v2.7.1 Oyuncu Arama
 - Scout ekranındaki isim araması tüm liglerde çalışır. Tam ad eşleşmeleri ilk sırada görünür. Türkçe karakterler ve araya giren fazla boşluklar aramayı engellemez.
 - «Filtreli ara» düğmesi lig, kulüp ve oyuncu havuzu seçimlerini uygular. Scout ekranı eski bir kariyer kendi oyuncu havuzuyla açıldığında bunu gösterir.
+
+v2.7.2 Oyuncu Adları ve Piyasa Değerleri
+- Yeni kariyerlerin üretilen oyuncuları ve yeni gençler, ülkeye veya yakın adlandırma geleneğine bağlı ad ve soyad havuzlarını kullanır. Türkçe karakterler, birleşik soyadlar ve Doğu Asya soyadı sırası korunur. TFF maç kadrolarıyla eşleşen 68 gerçek oyuncunun yazımı düzeltildi. Eski kayıtlardaki oyuncu kimlikleri korunur.
+- 9.693 gerçek oyuncunun başlangıç piyasa değeri yayımlanmış kaynaklara dayanır. Oyuncu kartı başlangıç tutarını, yayın veya değerleme tarihini ve kaynak bağlantısını gösterir. Arda Güler 100 milyon €, Victor Osimhen 65 milyon €, Erling Haaland 220 milyon € ile başlar. Kaynak eşleşmesi bulunmayan oyuncular için lig, yaş, mevki, beceri, potansiyel ve sözleşme süresiyle oyun tahmini üretilir.
+- Fiyat referansları arasında 2026'nın ilk yarısına ait Transfermarkt arşiv kayıtları, sonbahar Transfermarkt güncellemelerinin kaynaklı haberleri ve CIES'in 24 Kasım tarihli transfer tahminleri var. CIES aralığının orta noktası kullanılır. Tutarlar birer piyasa tahminidir. Gerçek bonservis bedeli, kulüp bütçesi, pazarlık ve sözleşme koşullarına göre oyun içinde oluşur.
+- Eski gerçek kadrolu kariyerlerde başlangıç fiyatı güncellenir. Oyuncunun oyun içinde biriktirdiği oransal fiyat değişimi, imzalı teklif tutarları ve mevcut kulüp finansmanı korunur. Yeni kariyerlerde açılış kulüp bütçeleri kadro değerine göre ayarlanır.
+- Kaynaklar: https://github.com/dcaribou/transfermarkt-datasets/discussions/383 · https://football-observatory.com/IMG/sites/values/ · https://www.futbolradar.com/futbolcu-piyasa-degerleri · https://h.aa.com.tr/en/sports/real-madrid-extend-arda-guler-contract-until-2031-report/4078887

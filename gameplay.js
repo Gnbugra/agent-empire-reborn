@@ -17,7 +17,16 @@ function transferPreference(player, destination) {
 }
 
 function transferDestination(player) {
- const teams = allTeams();
+ let teams = allTeams();
+ if(usesUpdatedMarket(player)){
+   const minimumFee=freeAgent(player)?0:Math.min(player.releaseClause||Infinity,roundedTransferFee(player,player.value*.76));
+   teams=teams.filter(team=>team.name!==player.club&&team.budget>=minimumFee&&incomingNationAllowed(team.name,player));
+   teams=teams.filter(team=>{
+     const room=clubAvailable(team.name);
+     return room.cash>=minimumFee&&room.wage>=player.wage*.93&&boardRemaining(team.name,"purchases")>=minimumFee;
+   });
+   if(!teams.length)return null;
+ }
  const sampled = Array.from({length:12}, () => choice(teams)).filter(team => team.name !== player.club);
  const best = sampled.map(team => {
    const country = countryOfLeague(team.league);
