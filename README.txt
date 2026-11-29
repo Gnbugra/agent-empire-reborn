@@ -172,3 +172,10 @@ v2.6.9 Mobil Arayüz:
 - Önceki kariyer kayıtları, oyun takvimi ve mevcut simülasyon mantığı korunur.
 - Arayüz simgeleri Google Material Symbols Rounded kullanır. Lisans: career-icons-LICENSE.txt.
 - Mobil kaydırmada tarayıcının doğal dokunma davranışı kullanılır. Sürükleme gezinme, satır ayrıntısı veya hafta ilerletme eylemi başlatmaz.
+
+v2.7.0 Gerçek Oyuncu Havuzu
+- Yeni kariyerler 29 Kasım 2026 kadro verisiyle başlar. 3.009 kulübün 1.142'sinde toplam 35.277 gerçek oyuncu var. Veriler 200 ligin 124'üne ulaşıyor. 12 ligde her kulüp için veri var, kadro listeleri kaynaklara göre kısmi olabilir.
+- Kadrosu eksik kulüplerde oyun için simülasyon oyuncuları bulunur. Scout ekranında «Oyuncu havuzu» filtresi, kulüp profilinde tam oyun kadrosu, gerçek oyuncu sayısı ve kaynak bağlantısı var.
+- Sakatlık, maç formu, moral, transfer, emeklilik ve temsil kuralları gerçek oyunculara da uygulanır. Maaş, bonservis, sözleşme ve performans değerleri simülasyondur. Eksik yaş ve ayrıntılı mevki oyun tahmini olarak işaretlenir.
+- Oyuncular kaynakta yer aldıkları kulüple eşleştirilir. Liglerin kulüp dağılımı oyunun 2025 ve 2025/26 başlangıç tablolarını temel almaya devam eder. Eski kariyerler kendi oyuncu kimlikleri ve kadrolarıyla açılır.
+- Kaynaklar: ESPN takım kadroları (https://www.espn.com/soccer/), Türkiye Futbol Federasyonu profesyonel maç kadroları (https://www.tff.org/Default.aspx?pageID=198) ve OpenFootballBase Data 1.26.0 (https://github.com/florentfougeres/OpenFootballBase-Data/releases/tag/data-1.26.0). OpenFootballBase verileri Wikipedia katkıcılarına (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/) ve Wikidata katkıcılarına (CC0) dayanır. Bu sürümde kadro verileri oyun kulüpleriyle eşleştirildi, alanlar ayıklandı ve oyun biçimine dönüştürüldü. Wikipedia kaynaklı dönüştürülmüş kadro kayıtları CC BY-SA 4.0 koşullarında paylaşılır. İlgili kulüp kayıtları kaynak sayfalarına veya kaynak revizyonlarına bağlanır.

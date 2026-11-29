@@ -374,7 +374,7 @@ function nationalWeek(){
  }
  if(!NATIONAL_WEEKS.includes(S.week))return;
  const groups=new Map(nations().map(n=>[n,[]]));
- for(const p of WORLD)if(!p.retiredYear)groups.get(playerNation(p))?.push(p);
+ for(const p of WORLD)if(!p.retiredYear&&(!p.realPlayer||p.nationality))groups.get(playerNation(p))?.push(p);
  for(const cup of S.nationalCup.competitions){
    const offset=cup.teams.length<=2&&cup.round===0?2:0;
    if(cup.winner||cup.teams.length<2||NATIONAL_WEEKS[cup.round+offset]!==S.week)continue;
@@ -663,7 +663,7 @@ function renderExpansion(){
 }
 function internationalPlayerCard(p){
  const row=S.nationalStats?.[p.id]||[0,0,0],history=salaryHistory(p);
- return `<div class="event info"><b>Vatandaşlık</b> · ${escapePlain(playerNation(p))} · ${p.pos}${alternatePosition(p)?" / "+alternatePosition(p):""}
+ return `<div class="event info"><b>Vatandaşlık</b> · ${escapePlain(p.realPlayer&&!p.nationality?"Belirtilmemiş":playerNation(p))} · ${p.pos}${alternatePosition(p)?" / "+alternatePosition(p):""}
  <div class="sub">Milli takım · ${row[0]} maç · ${row[1]} dk · ${row[2]} gol</div>
  ${p.releaseClause?`<div class="sub">Serbest kalma bedeli ${euro(p.releaseClause)}</div>`:""}
  ${p.sellOn?`<div class="sub">Sonraki satış payı %${p.sellOn.rate} · ${p.sellOn.club}</div>`:""}
