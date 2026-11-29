@@ -171,3 +171,4 @@ v2.6.9 Mobil Arayüz:
 - Her kariyer ekranında sabit hafta ilerletme düğmesi, alt gezinme ve tüm bölümlere açılan menü var. Kulüp ve oyuncu ayrıntıları üstten kapatılabilir.
 - Önceki kariyer kayıtları, oyun takvimi ve mevcut simülasyon mantığı korunur.
 - Arayüz simgeleri Google Material Symbols Rounded kullanır. Lisans: career-icons-LICENSE.txt.
+- Mobil kaydırmada tarayıcının doğal dokunma davranışı kullanılır. Sürükleme gezinme, satır ayrıntısı veya hafta ilerletme eylemi başlatmaz.
