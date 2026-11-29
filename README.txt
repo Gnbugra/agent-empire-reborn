@@ -196,3 +196,7 @@ v2.7.3 Gerçek Kadro Genişlemesi
 - 200 ligin her birinde en az bir kulüp için veri bulunuyor. 754 kulüpte güncel oyuncu kaydı doğrulanamadı. Bazı kulüplerde kaynak yalnızca kısmi kadro yayımlıyor. Kısmi kadrolar oynanabilirlik için gerektiğinde simülasyon oyuncularıyla tamamlanır. Lig ekranı kadro kapsamını, kulüp profili kaynak bağlantısını gösterir.
 - Ek oyuncular diğer oyuncular gibi maç, sakatlık, moral, form ve transfer sistemlerine katılır. Önceden yayımlanan oyuncu kimlikleri ve v2.7.2 piyasa referansları korunur. Yeni kadro genişlemesi yeni kariyerlerde kullanılır. Mevcut kayıtlar kendi kadrolarıyla açılır.
 - Kaynaklar 2026 ve 2026/27 müsabaka kayıtlarını içerir. Liglerin oyun içi kulüp dağılımı mevcut başlangıç sezonu tablolarına dayanır. Kaynaklar: Global Sports Archive (https://globalsportsarchive.com/en/soccer/leagues), National Football Teams (https://www.national-football-teams.com/leagues/4/2026/American_Samoa.html), Barbados FA (https://barbadosfa.com/news/bfa-recognises-top-performers-and-clubs-for-the-2026-football-season/) ve La Nation (https://www.lanation.bj/sports/zidane-orou-mossi-et-gerard-bonou-deux-atouts-offensifs-des-guepards-u23).
+
+v2.7.4 Oyuncularım Arayüzü
+- Portföy, isim ve kulüp sütunu sabit kalan bir tabloda gösterilir. Genel, Performans ve Sözleşme düğmeleri ilgili istatistiklere götürür. Oyuncu adına dokunarak profili açabilirsin.
+- Sezon istatistikleri, form, moral, sakatlık, güven, maaş ve sözleşme bilgileri tablodan karşılaştırılabilir. Toplu işlemler Portföy yönetimi altında yer alır.

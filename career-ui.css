@@ -43,6 +43,61 @@ details>summary{cursor:pointer}
 .screen-heading button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:#1b2e24;transform:none}
 [dir=ltr] .screen-heading .ui-icon{transform:rotate(180deg)}
 .screen-heading h2{font-size:24px}
+.client-roster{padding:10px 0 0}
+.client-roster-summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px 8px
+}
+.client-roster-summary .sub{margin:0}
+.client-roster-controls{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px}
+.client-roster-controls button{min-height:44px;padding:6px 9px;border-radius:9px;font-size:12px}
+.client-roster-hint{margin:6px 10px 8px}
+.client-roster-scroll{
+  max-inline-size:100%;overflow-x:auto;border-top:1px solid var(--line);
+  border-radius:0 0 19px 19px;scrollbar-color:#6b8a79 #172722
+}
+.client-roster-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.client-roster-table{
+  inline-size:100%;border-collapse:separate;border-spacing:0;font-size:12px;
+  font-variant-numeric:tabular-nums;text-align:center
+}
+.client-roster-table tr{--roster-row:#152520}
+.client-roster-table tbody tr:nth-child(even){--roster-row:#1c3027}
+.client-roster-table thead tr{--roster-row:#263c31}
+.client-roster-table th,.client-roster-table td{
+  padding:7px 8px;white-space:nowrap;background:var(--roster-row);border-bottom:1px solid #3a514246
+}
+.client-roster-table thead th{color:#deeadc;font-weight:750}
+.client-roster-table th:first-child{
+  position:sticky;inset-inline-start:0;z-index:1;text-align:start;
+  inline-size:clamp(125px,40vw,200px);min-inline-size:clamp(125px,40vw,200px);
+  border-inline-end:1px solid var(--line)
+}
+.client-roster-table tbody th{padding:0}
+.client-roster-table tbody tr:last-child>*{border-bottom:0}
+.client-roster-table abbr{text-decoration:none}
+.client-roster-table .client-roster-divider{border-inline-start:1px solid var(--line)}
+.client-roster-player{
+  display:flex;align-items:center;gap:7px;min-height:46px;width:100%;text-align:start;
+  padding:4px 6px;border:0;border-radius:0;background:transparent;font-size:inherit
+}
+.client-roster-player:focus-visible{outline-offset:-2px}
+.client-roster-initials{
+  display:grid;place-items:center;flex:none;width:25px;height:25px;
+  border-radius:7px;background:#354f3a;color:#e2f4b0;font-size:10px
+}
+.client-roster-identity{min-width:0}
+.client-roster-identity strong{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  white-space:normal;overflow-wrap:anywhere;line-height:1.15
+}
+.client-roster-identity small{
+  display:block;overflow:hidden;text-overflow:ellipsis;color:var(--mut);font-size:10px
+}
+.client-roster-stat{color:#d2ee99;font-weight:750}
+.client-roster-injury{color:#ffb4b3;font-weight:750}
+#clientRosterEmpty{padding:0 10px 10px}
+.client-roster-management summary{font-weight:750}
+.client-roster-management[open] summary{margin-bottom:12px}
 .start-layout{max-width:630px;margin:0 auto}
 .start-hero{margin-bottom:14px}
 .start-hero p,.career-stage p{margin:6px 0 0}
