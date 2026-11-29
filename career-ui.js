@@ -39,10 +39,46 @@ function renderCareerChrome(career){
  $("homeOffersCount").textContent=S.offers.filter(offerOpen).length+" aktif teklif";
  $("homeRosterCount").textContent=clients().length+" / "+cap();
 }
+function clientRosterRow(p){
+ const [matches,minutes,goals,assists,rating]=seasonStat(p.id);
+ const average=matches?(rating/matches/10).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1}):"—";
+ const club=playingClub(p);
+ const initials=p.name.trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join("").toLocaleUpperCase("tr-TR");
+ const remaining=contractRemaining(p);
+ return `<tr>
+   <th scope="row"><button type="button" class="client-roster-player" data-act="player" data-id="${p.id}">
+     <span class="client-roster-initials" aria-hidden="true">${escapeHTML(initials)}</span>
+     <span class="client-roster-identity"><strong>${escapeHTML(p.name)}</strong><small>${escapeHTML(club)} · ${escapeHTML(p.pos)}</small></span>
+   </button></th>
+   <td>${p.age}</td><td class="client-roster-stat">${p.ov}</td><td>${p.pot}</td><td class="client-roster-stat">${short(p.value)}</td>
+   <td class="client-roster-divider">${matches}</td><td>${minutes.toLocaleString("tr-TR")}</td><td>${goals}</td><td>${assists}</td><td>${average}</td>
+   <td>${Math.round(playerCondition(p).form)}</td><td>${p.happiness}</td>
+   <td>${p.injury?`<span class="client-roster-injury">Sakat · ${p.injury} hf.</span>`:p.demand?"Talep var":"Hazır"}</td><td>${p.trust}</td>
+   <td class="client-roster-divider">${euro(p.wage)}</td><td>${remaining?remaining+" hf.":"—"}</td>
+   <td>${p.agentContract?p.agentContract+" yıl":"—"}</td><td>%${commissionRate(p)}</td>
+ </tr>`;
+}
+function renderClientRoster(){
+ const roster=clients().sort((a,b)=>b.value-a.value);
+ $("clientBadge").textContent=`${roster.length} / ${cap()}`;
+ $("clientMeta").textContent=roster.length
+   ?`Ort. güven ${Math.round(avg(roster,"trust"))} · Ort. değer ${short(avg(roster,"value"))}`:"Ajans kapasitesi";
+ $("clientRosterEmpty").hidden=Boolean(roster.length);
+ $("clientRosterData").hidden=!roster.length;
+ $("clientList").innerHTML=roster.map(clientRosterRow).join("");
+}
+function scrollClientColumns(id){
+ const scroll=$("clientRosterScroll");
+ const target=$(id).getBoundingClientRect();
+ const firstColumn=scroll.querySelector("th").getBoundingClientRect();
+ const rtl=getComputedStyle(scroll).direction==="rtl";
+ scroll.scrollBy({left:rtl?target.right-firstColumn.left:target.left-firstColumn.right});
+}
 function careerUIAction(el){
  switch(el.dataset.act){
    case "openCareerMenu":showCareerMenu();return true;
    case "closeCareerMenu":closeCareerMenu();return true;
+   case "clientColumns":scrollClientColumns(el.dataset.column);return true;
    default:return false;
  }
 }
