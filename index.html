@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agent Empire Reborn v2.7.2</title>
+<title>Agent Empire Reborn v2.7.3</title>
 <meta name="theme-color" content="#111d19">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -132,7 +132,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 <button class="menu-tile" type="button" data-nav data-tab="savegame" ><span class="ui-icon" aria-hidden="true">save</span><span class="nav-label">Kayıt ve ayarlar</span></button>
   </nav>
   <div class="menu-extras"><button type="button" class="danger" data-act="newCareer">Yeni kariyer</button></div>
-  <div class="menu-version muted">v2.7.2</div>
+  <div class="menu-version muted">v2.7.3</div>
 </dialog>
 
 <main>
@@ -415,7 +415,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 
 
 <section id="investments" class="screen">
-  <div class="card"><div class="row"><div><div class="name">Yatırım ve Şirketler</div><div class="sub">Kendi şirketini kur, kulüp hissesi al, sponsor ağı oluştur. Bu bölüm pasif gelir ve kulüp bağlantısı üretir.</div></div><span id="investmentBadge" class="pill warn">v2.7.2</span></div><div id="investmentPanel"></div></div>
+  <div class="card"><div class="row"><div><div class="name">Yatırım ve Şirketler</div><div class="sub">Kendi şirketini kur, kulüp hissesi al, sponsor ağı oluştur. Bu bölüm pasif gelir ve kulüp bağlantısı üretir.</div></div><span id="investmentBadge" class="pill warn">v2.7.3</span></div><div id="investmentPanel"></div></div>
 </section>
 <section id="records" class="screen">
   <div class="card"><div class="row"><div><div class="name">Dünya Kayıtları ve Ödüller</div><div class="sub">Yılın oyuncusu, gol kralı, en iyi kaleci, ajans rekorları ve piyasa istatistikleri.</div></div><span id="recordBadge" class="pill info">Rekorlar</span></div><div id="recordPanel"></div></div>
@@ -488,6 +488,7 @@ header{background:linear-gradient(180deg,rgba(8,18,16,.98),rgba(7,16,14,.94));bo
 <script src="season-leagues.js"></script>
 <script src="club-migration.js"></script>
 <script src="real-rosters-2026-11.js" defer></script>
+<script src="real-rosters-expansion-2026-11.js" defer></script>
 <script src="real-rosters.js"></script>
 <script src="player-market-2026-11.js" defer></script>
 <script src="player-model.js"></script>
@@ -620,7 +621,7 @@ function generatePlayer(id,league,club,index,profile,names){
  const wage=Math.max(800,Math.round((ov*115+legacyValue/1200+ri(-900,1800))/500)*500);
  const oldName=choice(FIRST)+" "+choice(LAST);
  const name=profile?.name||(S.localizedNames?generatedPlayerName(league,id,names):oldName);
- const marketQuote=profile&&playerMarketQuote(club,index);
+ const marketQuote=profile&&id<FIRST_EXTENDED_PLAYER_ID&&playerMarketQuote(club,index);
  const player={id,cohort:league.expanded?(S?.worldExpansionCohort||1)-1:0,name,
   league:league.name,club,pos,age,ov,pot,wage,goal:choice(GOALS),personality:choice(PERSONALITIES),
   trust:ri(15,58),happiness:ri(35,90),fame:Math.max(6,Math.min(99,ov+ri(-15,16))),contract:ri(1,5),
@@ -634,21 +635,32 @@ function generatePlayer(id,league,club,index,profile,names){
 function generateWorld(){
  seed=98765;
  let id=1,realId=100001;
- const players=[];
+ const players=[],extensions=[];
  for(const league of LEAGUES){
    for(const club of league.teams){
      const count=league.fullSeason?24:league.expanded?28:68;
      const profiles=startingRoster(S.rosterEdition,club);
+     const extension=extendedRosterEntry(S.rosterExtension,club);
      if(profiles){
        for(const [index,profile] of profiles.entries())players.push(generatePlayer(realId++,league,club,index,profile));
      }
-     const names=S.localizedNames?new Set(profiles?.map(profile=>profile.name)):null;
+     if(extension)extensions.push({club,league,profiles:rosterProfiles(extension[1])});
+     const names=S.localizedNames?new Set([...(profiles?.map(profile=>profile.name)||[]),...(extension?.[1].map(player=>player[0])||[])]):null;
      const firstSimulated=profiles?count-Math.max(0,18-profiles.length):0;
+     const keepSimulated=extension?Math.max(0,18-(profiles?.length||0)-extension[1].length):count;
      for(let index=0;index<count;index++){
-       if(index>=firstSimulated)players.push(generatePlayer(id,league,club,index,null,names));
+       if(index>=firstSimulated){
+         // Consume the original random sequence even when a real registration replaces a slot.
+         const simulated=generatePlayer(id,league,club,index,null,names);
+         if(index>=count-keepSimulated)players.push(simulated);
+       }
        id++;
      }
    }
+ }
+ let newId=FIRST_EXTENDED_PLAYER_ID;
+ for(const {club,league,profiles} of extensions){
+   for(const [index,profile] of profiles.entries())players.push(generatePlayer(newId++,league,club,index,profile));
  }
  return players;
 }
@@ -671,11 +683,11 @@ function buildWorld(){
 }
 function fresh(){return{phase:"start"}}
 function startCareer(){
- if(!startingRosterAvailable()||typeof PLAYER_MARKET_SNAPSHOT==="undefined")return toast("Kadro ve piyasa dosyaları yüklenemedi. Sayfayı yenileyip tekrar dene.");
+ if(!startingRosterAvailable()||!rosterExtensionAvailable()||typeof PLAYER_MARKET_SNAPSHOT==="undefined")return toast("Kadro ve piyasa dosyaları yüklenemedi. Sayfayı yenileyip tekrar dene.");
  configureCareerWorld(FULL_SEASON_EDITION);
  pickedClients.clear();trainingSelection.clear();bulkRosterPage=0;
  $("leagueView").value=$("homeMarket").value;
- S={phase:"career",manager:$("managerName").value.trim()||"Menajer",agency:$("agencyName").value.trim()||"Global Agency",home:$("homeMarket").value,difficulty:$("difficulty").value,money:$("difficulty").value==="easy"?1200000:$("difficulty").value==="hard"?250000:650000,rep:$("difficulty").value==="easy"?42:$("difficulty").value==="hard"?17:30,week:1,year:2026,office:0,staff:{},offers:[],sponsors:[],academy:[],mods:{},claimedObjectives:{},clubRelations:{},loans:[],season:1,transferWindow:"summer",financeLog:[],version:"2.7.2",worldEdition:FULL_SEASON_EDITION,rosterEdition:CURRENT_ROSTER_EDITION,marketEdition:PLAYER_MARKET_EDITION,localizedNames:true,localizedYouthFrom:1,realClubNames:true,companies:[],clubStocks:{},records:{awards:[],market:[],agent:[]},matchPreviews:[],settings:{transition:"compact"},tournamentHosts:[],inbox:[
+ S={phase:"career",manager:$("managerName").value.trim()||"Menajer",agency:$("agencyName").value.trim()||"Global Agency",home:$("homeMarket").value,difficulty:$("difficulty").value,money:$("difficulty").value==="easy"?1200000:$("difficulty").value==="hard"?250000:650000,rep:$("difficulty").value==="easy"?42:$("difficulty").value==="hard"?17:30,week:1,year:2026,office:0,staff:{},offers:[],sponsors:[],academy:[],mods:{},claimedObjectives:{},clubRelations:{},loans:[],season:1,transferWindow:"summer",financeLog:[],version:"2.7.3",worldEdition:FULL_SEASON_EDITION,rosterEdition:CURRENT_ROSTER_EDITION,rosterExtension:ROSTER_EXTENSION_EDITION,marketEdition:PLAYER_MARKET_EDITION,localizedNames:true,localizedYouthFrom:1,realClubNames:true,companies:[],clubStocks:{},records:{awards:[],market:[],agent:[]},matchPreviews:[],settings:{transition:"compact"},tournamentHosts:[],inbox:[
  "Ajans kuruldu. Bu oyun sıfırdan temiz temel üzerine kuruldu.",
  "Takım yönetimi yok. Artık sadece futbolcu temsilciliği var.",
  "v2 aktif: Görevler ekranından kariyer hedeflerini takip et.",
@@ -714,7 +726,7 @@ function applyMods(){
  }
 }
 function save(){
- if(S.phase==="career"){S.version="2.7.2";pruneInactiveDeals();if(S.inbox.length>1200)S.inbox.length=1200}
+ if(S.phase==="career"){S.version="2.7.3";pruneInactiveDeals();if(S.inbox.length>1200)S.inbox.length=1200}
  render();
  const saveFailure=()=>toast("Kariyer kaydedilemedi. Kayıt ekranından bir kopya dışa aktarabilirsin.");
  try{
@@ -1468,8 +1480,10 @@ function searchPlayers(useFilters){
 }
 function renderSearchList(){
  const notice=$("scoutRosterNotice");
- notice.hidden=Boolean(S.rosterEdition);
- if(!notice.hidden)notice.textContent="Bu kariyer eski oyuncu havuzunu kullanıyor. Gerçek kadrolar yeni kariyerlerde açılır.";
+ notice.hidden=Boolean(S.rosterExtension);
+ if(!notice.hidden)notice.textContent=S.rosterEdition
+   ?"Bu kayıt önceki gerçek kadrolarla açıldı. Yeni eklenen kadrolar yeni kariyerde kullanılır."
+   :"Bu kariyer eski oyuncu havuzunu kullanıyor. Gerçek kadrolar yeni kariyerlerde açılır.";
  if(!currentResults)$("playerSearchScope").hidden=true;
  const total=currentResults?.length||0,maxPage=Math.max(0,Math.ceil(total/PAGE_SIZE)-1);
  page=Math.min(page,maxPage);
@@ -1613,7 +1627,7 @@ function renderLeague(){
  const previous=roundFixtures(league,year,S.week);
  const next=roundFixtures(league,year,S.week+1);
  const games=(fixtures,results)=>fixtures.map(f=>`<div class="sub">${escapePlain(f.home)}${results?" "+f.homeGoals+"–"+f.awayGoals+" ":" — "}${escapePlain(f.away)}</div>`).join("")||'<div class="sub">Bu hafta lig maçı yok.</div>';
- $("leagueStandings").innerHTML=`${league.source?`<div class="sub"><a href="${escapePlain(league.source)}" target="_blank" rel="noopener noreferrer">Başlangıç kulüp listesi kaynağı</a></div>`:""}<div class="split"><div><b>Bu haftanın sonuçları</b>${games(previous,true)}</div><div><b>Gelecek hafta</b>${games(next,false)}</div></div>
+ $("leagueStandings").innerHTML=`${S.rosterEdition?leagueRosterCoverage(league):""}${league.source?`<div class="sub"><a href="${escapePlain(league.source)}" target="_blank" rel="noopener noreferrer">Başlangıç kulüp listesi kaynağı</a></div>`:""}<div class="split"><div><b>Bu haftanın sonuçları</b>${games(previous,true)}</div><div><b>Gelecek hafta</b>${games(next,false)}</div></div>
  <div class="league-scroll"><table><thead><tr><th>#</th><th>Kulüp</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>
  ${rows.map((r,i)=>`<tr><td>${i+1}</td><th scope="row">${escapePlain(r.club)}</th><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.losses}</td><td>${r.for-r.against}</td><td>${r.points}</td></tr>`).join("")}</tbody></table></div>`;
  standingsCache={key};
@@ -2652,7 +2666,7 @@ async function importSave(){
    S=readCareer(pendingSave.raw);
    restoreCareer();
    currentResults=null;page=0;
-   S.version="2.7.2";
+   S.version="2.7.3";
    render();
    const write=writeCareerSave();
    if(write)await write;
@@ -2683,7 +2697,7 @@ async function newCareer(){
  render();show("start");toast("Yeni kariyer ekranı.");
 }
 function setup(slots){
- $("startingRosterCoverage").textContent=startingRosterAvailable()?rosterCoverageText():"Başlangıç kadro dosyası yüklenemedi.";
+ $("startingRosterCoverage").textContent=startingRosterAvailable()&&rosterExtensionAvailable()?rosterCoverageText(ROSTER_EXTENSION_EDITION):"Başlangıç kadro dosyası yüklenemedi.";
  $("leagueView").replaceChildren(...LEAGUES.map(l=>new Option(l.name,l.name)));
  $("homeMarket").innerHTML=LEAGUES.map(l=>`<option>${l.name}</option>`).join("");
  $("fLeague").innerHTML='<option value="">Hepsi</option>'+LEAGUES.map(l=>`<option>${l.name}</option>`).join("");
@@ -2946,7 +2960,7 @@ function updateAwards(force=false){
  return true;
 }
 function updateMarketRecords(){ ensureV24(); let topValue=WORLD.filter(p=>!p.retiredYear).sort((a,b)=>b.value-a.value).slice(0,5); let topYoung=WORLD.filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot).slice(0,5); S.records.market=[{title:"En değerli oyuncular",items:topValue.map(p=>`${p.name} — ${short(p.value)} — ${p.club}`)},{title:"En iyi wonderkidler",items:topYoung.map(p=>`${p.name} — POT ${p.pot} — ${p.club}`)},{title:"Ajans rekoru",items:[`Müşteri: ${clients().length}/${cap()}`,`Ajans seviyesi: ${agencyLevel().name}`,`Kulüp hissesi: ${Object.keys(S.clubStocks||{}).length} kulüp`,`Şirket: ${(S.companies||[]).length}`]}]; }
-function actionPanelConsole(){ ensureV24(); return `<div class="console"><div class="console-title">Yönetim Merkezi v2.7.2</div><div class="kpi"><div class="mini"><div class="label">Ajans seviyesi</div><div class="num">${agencyLevel().level}</div><div class="sub">${agencyLevel().name}</div></div><div class="mini"><div class="label">Şirket geliri</div><div class="num">${euro(companyIncome())}</div></div><div class="mini"><div class="label">Hisse geliri</div><div class="num">${euro(clubDividend())}</div></div><div class="mini"><div class="label">Dünya NPC</div><div class="num">${WORLD.length.toLocaleString("tr-TR")}</div></div></div></div>`; }
+function actionPanelConsole(){ ensureV24(); return `<div class="console"><div class="console-title">Yönetim Merkezi v2.7.3</div><div class="kpi"><div class="mini"><div class="label">Ajans seviyesi</div><div class="num">${agencyLevel().level}</div><div class="sub">${agencyLevel().name}</div></div><div class="mini"><div class="label">Şirket geliri</div><div class="num">${euro(companyIncome())}</div></div><div class="mini"><div class="label">Hisse geliri</div><div class="num">${euro(clubDividend())}</div></div><div class="mini"><div class="label">Dünya NPC</div><div class="num">${WORLD.length.toLocaleString("tr-TR")}</div></div></div></div>`; }
 
 function agencyLevel(){
  let pts=(S.rep||0)+(clients().length*2)+Math.min(30,Math.floor((S.money||0)/250000));
@@ -3116,6 +3130,7 @@ function restoreCareer(){
    if(S.worldEdition&&![FULL_SEASON_EDITION,LEGACY_WORLD_EDITION].includes(S.worldEdition))throw Error("Unknown career world");
    S.worldEdition??=LEGACY_WORLD_EDITION;
    if(S.rosterEdition!=null&&(S.rosterEdition!==CURRENT_ROSTER_EDITION||!startingRosterAvailable()||typeof PLAYER_MARKET_SNAPSHOT==="undefined"))throw Error("Career roster unavailable");
+   if(S.rosterExtension!=null&&(!S.rosterEdition||S.worldEdition!==FULL_SEASON_EDITION||S.rosterExtension!==ROSTER_EXTENSION_EDITION||!rosterExtensionAvailable()))throw Error("Career roster extension unavailable");
    configureCareerWorld(S.worldEdition);
    S.localizedYouthFrom??=(S.worldSeasons||0)+1;
    migrateRealClubs(S);
@@ -3160,7 +3175,7 @@ function restoreCareer(){
    }
    if(o.agreed)o.scheduledAt??=nextWindowWeek();
  }
- if(!["2.5.2","2.6.0","2.6.1","2.6.2","2.6.3","2.6.4","2.6.5","2.6.6","2.6.7","2.6.8","2.6.9","2.7.0","2.7.1","2.7.2"].includes(S.version)){
+ if(!["2.5.2","2.6.0","2.6.1","2.6.2","2.6.3","2.6.4","2.6.5","2.6.6","2.6.7","2.6.8","2.6.9","2.7.0","2.7.1","2.7.2","2.7.3"].includes(S.version)){
    for(const p of WORLD){
      if(S.mods[p.id]&&p.value>marketValueCeiling(p)){
        changeMarketValue(p,1);
@@ -3388,7 +3403,7 @@ function renderOffers(){
      return `<div class="card"><div class="name">${p.name} · ${offers.length} teklif</div><div class="sub">Oyuncu hedefi: ${p.goal} • Mevcut maaş ${euro(p.wage)}</div>${rows}</div>`;
    }).join("")||'<div class="event">Aktif teklif yok.</div>';
 }
-function render(){let career=S.phase==="career";$("saveBack").hidden=career;document.querySelector('[data-act="exportSave"]').hidden=!career;renderCareerChrome(career);if(!career){$("agencyLine").textContent="Yeni ajans kariyeri";$("moneyLine").textContent="";$("dateLine").textContent="";return}$("agencyLine").textContent=S.agency;$("careerManager").textContent=S.manager;$("moneyLine").textContent=compactCareerMoney(S.money);$("moneyLine").title=euro(S.money);$("dateLine").textContent=`${S.year||2026} · ${S.week}. hafta`;$("rep").textContent=S.rep;$("repBar").style.width=Math.max(0,Math.min(100,S.rep))+"%";$("clientCount").textContent=`${clients().length}/${cap()}`;$("weeklyIncome").textContent=euro(netWeeklyIncome());$("officeName").textContent=office().name;$("agencySummary").innerHTML=actionPanelConsole()+`<div class="muted">${escapeHTML(S.agency)}, ${S.home} pazarından doğdu. Ajans seviyesi: ${agencyLevel().level} - ${agencyLevel().name}. ${S.rosterEdition?rosterCoverageText():("Dünya havuzu "+WORLD.length.toLocaleString("tr-TR")+" oyuncu.")}</div>`;$("homeNews").innerHTML=`<div class="event good"><b>Bugün Ne Yapmalısın?</b></div>${actionPlanItems().map(x=>`<div class="event advice">${x}</div>`).join("")}`+(S.inbox||[]).slice(0,7).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Haber yok.</div>';
+function render(){let career=S.phase==="career";$("saveBack").hidden=career;document.querySelector('[data-act="exportSave"]').hidden=!career;renderCareerChrome(career);if(!career){$("agencyLine").textContent="Yeni ajans kariyeri";$("moneyLine").textContent="";$("dateLine").textContent="";return}$("agencyLine").textContent=S.agency;$("careerManager").textContent=S.manager;$("moneyLine").textContent=compactCareerMoney(S.money);$("moneyLine").title=euro(S.money);$("dateLine").textContent=`${S.year||2026} · ${S.week}. hafta`;$("rep").textContent=S.rep;$("repBar").style.width=Math.max(0,Math.min(100,S.rep))+"%";$("clientCount").textContent=`${clients().length}/${cap()}`;$("weeklyIncome").textContent=euro(netWeeklyIncome());$("officeName").textContent=office().name;$("agencySummary").innerHTML=actionPanelConsole()+`<div class="muted">${escapeHTML(S.agency)}, ${S.home} pazarından doğdu. Ajans seviyesi: ${agencyLevel().level} - ${agencyLevel().name}. ${S.rosterEdition?rosterCoverageText(S.rosterExtension):("Dünya havuzu "+WORLD.length.toLocaleString("tr-TR")+" oyuncu.")}</div>`;$("homeNews").innerHTML=`<div class="event good"><b>Bugün Ne Yapmalısın?</b></div>${actionPlanItems().map(x=>`<div class="event advice">${x}</div>`).join("")}`+(S.inbox||[]).slice(0,7).map(x=>`<div class="event">${x}</div>`).join("")||'<div class="event">Haber yok.</div>';
 if($("home").classList.contains("active"))$("agencyAgenda").innerHTML=agendaCard();
 renderExpansion();
 let obs=objectives();

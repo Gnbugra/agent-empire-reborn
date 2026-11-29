@@ -15,6 +15,7 @@ const mime=new Map([
  ["/career-operations.js","text/javascript; charset=utf-8"],["/career-storage.js","text/javascript; charset=utf-8"],
  ["/season-leagues.js","text/javascript; charset=utf-8"],["/real-rosters.js","text/javascript; charset=utf-8"],
  ["/real-rosters-2026-11.js","text/javascript; charset=utf-8"],
+ ["/real-rosters-expansion-2026-11.js","text/javascript; charset=utf-8"],
  ["/player-market-2026-11.js","text/javascript; charset=utf-8"],["/player-model.js","text/javascript; charset=utf-8"],["/world-edition.js","text/javascript; charset=utf-8"],
  ["/locales.js","text/javascript; charset=utf-8"],["/manifest.json","application/manifest+json"],
  ["/career-ui.js","text/javascript; charset=utf-8"],["/career-ui.css","text/css; charset=utf-8"],["/career-icons.woff2","font/woff2"],
