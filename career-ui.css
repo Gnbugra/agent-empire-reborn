@@ -192,6 +192,12 @@ details>summary{cursor:pointer}
 .secondary-links button{display:flex;align-items:center;justify-content:center;gap:4px;color:#d6e5d8;background:#172923;border:1px solid #395649;border-radius:9px;min-height:42px;padding:6px 3px;font-size:11px}
 .secondary-links .ui-icon{font-size:16px}
 .home-details{padding:10px 12px;background:#182721;border:1px solid #374d40;border-radius:12px}
+.integrity-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:9px 10px;
+  border:1px solid #395649;border-radius:10px;background:#172923
+}
+.integrity-banner strong{font-size:14px}
+.integrity-banner button{flex:none;min-height:44px;padding:7px 9px;font-size:12px}
 .home-details>summary{font-size:14px;font-weight:800;padding:6px 0;color:#e8f0dd}
 .home-details .card{margin:9px 0 0}
 .home-details .grid{margin-top:8px}

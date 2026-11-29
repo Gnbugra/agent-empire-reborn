@@ -204,3 +204,8 @@ v2.7.4 Oyuncularım Arayüzü
 v2.7.5 Haberler
 - Haberler ekranı en yeni gelişmeleri kompakt, renkli bir akışta gösterir. Transfer, bonus, sözleşme, Scout, ödül ve kariyer haberleri filtrelenebilir.
 - Oyuncuyla ilişkilendirilen yeni haberlerden profil açılır. Eski kariyer haberleri listede kalır. Uzun geçmişte eski haberler isteğe bağlı yüklenir.
+
+v2.7.6 Oyun Denetimi
+- Kariyer açılışında ve dört oyun haftasında bir oyuncu kimlikleri, kulüp kadroları, maç istatistikleri ve haftalık mali hesap denetlenir. Ana ekrandaki Oyun denetimi bölümünden kontrolü elle de çalıştırabilirsin.
+- Aynı oyuncunun çakışan imzalı transferleri, geçersiz transfer bedelleri ve hatalı maç istatistikleri işleme alınmaz. Transfer tamamlanırken yabancı kontenjanı tekrar kontrol edilir.
+- Kasa veya takvim tutarsızlığı haftanın ilerlemesini ve kayıt yazılmasını durdurur. Haftalık mali hesap bozulursa son sağlam kayıt korunur.
