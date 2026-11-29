@@ -459,7 +459,7 @@ function playManagedNationalWeek(){
      winners.push(winner);
      for(const [team,goals] of [[h,hg],[a,ag]]){
        for(const p of team){
-         if(p.client&&!S.nationalStats[p.id])S.inbox.unshift(`${p.name} ilk kez ${playerNation(p)} milli kadrosuna çağrıldı.`);
+         if(p.client&&!S.nationalStats[p.id])addNews("honours",`${p.name} ilk kez ${playerNation(p)} milli kadrosuna çağrıldı.`,p);
          const row=S.nationalStats[p.id]??=[0,0,0];row[0]++;row[1]+=90;
          if(p.client){
            p.fatigue=Math.min(100,(p.fatigue||0)+6);

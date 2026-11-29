@@ -13,6 +13,7 @@ function closeCareerMenu(){
 function renderCareerNavigation(screen){
  const career=S?.phase==="career";
  $("screenHeading").hidden=!career||screen==="home";
+ $("newsHelp").hidden=screen!=="inbox";
  document.querySelectorAll("[data-tab][data-nav]").forEach(button=>{
    const active=button.dataset.tab===screen;
    button.classList.toggle("active",active);
@@ -43,7 +44,7 @@ function clientRosterRow(p){
  const [matches,minutes,goals,assists,rating]=seasonStat(p.id);
  const average=matches?(rating/matches/10).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1}):"—";
  const club=playingClub(p);
- const initials=p.name.trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join("").toLocaleUpperCase("tr-TR");
+ const initials=playerInitials(p.name);
  const remaining=contractRemaining(p);
  return `<tr>
    <th scope="row"><button type="button" class="client-roster-player" data-act="player" data-id="${p.id}">
@@ -79,6 +80,10 @@ function careerUIAction(el){
    case "openCareerMenu":showCareerMenu();return true;
    case "closeCareerMenu":closeCareerMenu();return true;
    case "clientColumns":scrollClientColumns(el.dataset.column);return true;
+   case "newsHelp":showNewsHelp();return true;
+   case "newsMore":showOlderNews();return true;
+   case "confirmClearNews":confirmClearNews();return true;
+   case "clearInbox":clearInbox();return true;
    default:return false;
  }
 }

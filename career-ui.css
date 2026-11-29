@@ -43,6 +43,54 @@ details>summary{cursor:pointer}
 .screen-heading button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:#1b2e24;transform:none}
 [dir=ltr] .screen-heading .ui-icon{transform:rotate(180deg)}
 .screen-heading h2{font-size:24px}
+.screen-heading #newsHelp{
+  margin-inline-start:auto;color:var(--gold);font-size:20px
+}
+.news-toolbar{
+  display:grid;grid-template-columns:auto minmax(0,220px) auto;
+  align-items:center;gap:8px;margin-bottom:10px
+}
+.news-filter-label{margin:0}
+.news-toolbar select{margin:0;padding:6px 8px;font-size:16px}
+#newsCount{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.news-feed{
+  padding:0;margin:0;list-style:none;overflow:hidden;
+  border:1px solid #3a5146;border-radius:13px
+}
+.news-feed:empty{display:none}
+.news-item{
+  --news-accent:#b8cabb;--news-bg:#1a2b25;
+  color:var(--txt);background:var(--news-bg);border-inline-start:3px solid var(--news-accent)
+}
+.news-item+.news-item{border-block-start:1px solid #0b1714}
+.news-transfer{--news-accent:#cdeb93;--news-bg:#243a29}
+.news-bonus{--news-accent:#9ee1d7;--news-bg:#1a3632}
+.news-contract{--news-accent:#f2cf94;--news-bg:#3b3024}
+.news-academy{--news-accent:#acd9ef;--news-bg:#233541}
+.news-honours{--news-accent:#e0c8fa;--news-bg:#342941}
+.news-career{--news-accent:#edbfbf;--news-bg:#392d30}
+.news-row{
+  display:grid;grid-template-columns:29px minmax(0,1fr);
+  align-items:center;gap:8px;min-height:47px;padding:5px 9px;width:100%;
+  text-align:start;font-size:13px;line-height:1.35
+}
+.news-row.news-link{
+  grid-template-columns:29px minmax(0,1fr) auto;
+  color:inherit;font-weight:550;background:transparent;border:0;border-radius:0
+}
+.news-link:hover{background:#ffffff0c}
+.news-link:focus-visible,.news-item:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.news-symbol{
+  display:grid;place-items:center;width:29px;height:29px;
+  border-radius:8px;color:var(--news-accent);background:#0c171566;font-size:18px
+}
+.news-initials{font-size:10px;font-weight:800}
+.news-content{display:grid;gap:1px;overflow-wrap:anywhere}
+.news-content small{font-size:11px;color:var(--news-accent);font-weight:650}
+.news-chevron{font-size:19px;color:var(--news-accent)}
+[dir=rtl] .news-chevron{transform:rotate(180deg)}
+#newsEmpty,#newsMore{margin-top:10px}
+#newsMore{min-height:44px;width:100%}
 .client-roster{padding:10px 0 0}
 .client-roster-summary{
   display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px 8px
