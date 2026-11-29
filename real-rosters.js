@@ -45,7 +45,7 @@ function startingRosterCard(club,players){
 
 // Run after all fixtures so injured players miss the entire week, including cup games.
 function updateSeniorCondition(){
- const week=calendarWeek(),checkMinutes=S.week%4===0;
+ const week=calendarWeek(),checkMinutes=S.week%4===0,reviewMarket=S.week%8===0;
  for(const p of WORLD){
    if(p.client||p.retiredYear)continue;
    if(p.injury>0){
@@ -69,6 +69,11 @@ function updateSeniorCondition(){
      p.goal===PLAYING_TIME&&totalMinutes/Math.max(1,S.week-1)<32?-3:
      minutes&&apps&&ratings/apps<59?-2:0;
    const happiness=Math.max(0,Math.min(100,p.happiness+change));
-   if(happiness!==p.happiness){p.happiness=happiness;mark(p)}
+   const priorValue=p.value;
+   if(reviewMarket&&apps>=5&&usesUpdatedMarket(p)){
+     const rating=ratings/apps;
+     if(rating>=73||rating<=61)changeMarketValue(p,rating>=73?1.035:.96);
+   }
+   if(happiness!==p.happiness||priorValue!==p.value){p.happiness=happiness;mark(p)}
  }
 }
