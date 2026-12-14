@@ -220,3 +220,8 @@ v2.7.8 Oyuncu Piyasası Dengesi
 - Küçük performans değişimleri avro hassasiyetinde birikir. Normal transfer tekliflerinde mevcut bonservis yuvarlaması kullanılır. Yapay zekâ oyuncuları, piyasa değerlendirme haftasında süre aldıklarında performansa göre güncellenir.
 - Yaş, mevki, yetenek ve lig güncel piyasa değerini etkiler. Bonservissiz imza kendi başına değer kaybı yaratmaz. Emekli oyuncuların güncel piyasa değeri sıfırlanır.
 - Eski kariyerlerde yeniden kalibre edilen başlangıç tahminlerine birikmiş oransal değişim aktarılır. İmzalanmış teklif tutarları, kulüp kasaları ve sezon arşivleri korunur.
+
+v2.7.9 Ligler ve Kupalar
+- Ana ekrandaki Ligler düğmesi, ligleri kıta, ülke ve kademe sırasıyla gösteren aramalı bir seçim penceresi açar.
+- Oyundaki ligler, ülke kupaları, kıtasal kulüp kupaları ve milli turnuvalar aynı listeden açılır. U21 ligleri ayrı filtreyle gösterilir.
+- Lig seçildiğinde puan durumu, sonuçlar ve fikstür görüntülenir. Puan durumundan kulüp profiline geçilebilir.

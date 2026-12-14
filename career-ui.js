@@ -89,6 +89,9 @@ function careerUIAction(el){
    case "profileTab":selectPlayerProfileTab(el.dataset.key);return true;
    case "profileHelp":showPlayerProfileHelp();return true;
    case "profileReturn":if(profileSelection)showPlayer(profileSelection.id);return true;
+   case "openCompetitionPicker":openCompetitionPicker();return true;
+   case "closeCompetitionPicker":$("competitionPicker").close();return true;
+   case "chooseCompetition":chooseCompetition(el);return true;
    default:return false;
  }
 }
