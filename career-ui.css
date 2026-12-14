@@ -338,3 +338,66 @@ body.profile-open{overflow:hidden}
 @media(max-width:600px){
   #modal.player-profile-modal #sheet{width:100%;height:100%;height:100dvh;border:0;border-radius:0}
 }
+
+.competition-picker{
+  width:min(calc(100% - 24px),560px);height:min(86dvh,760px);max-width:none;max-height:none;
+  grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding:0;
+  color:var(--txt);background:#162823;border:1px solid #486057;border-radius:16px
+}
+.competition-picker[open]{display:grid}
+.competition-picker::backdrop{background:#07120de0}
+.competition-picker-head{padding:10px 12px;border-bottom:1px solid var(--line);background:#20362e}
+.competition-picker-head h2{font-size:20px;margin:0 0 8px}
+.competition-picker-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.competition-picker-controls :is(input,select){min-width:0;margin:0;padding:6px 8px}
+.competition-picker-controls select{max-width:112px}
+.competition-list{overflow:auto;overscroll-behavior:contain}
+.competition-list:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.competition-group h3{
+  padding:6px 10px;background:#1f3930;color:#d9edc9;font-size:12px;
+  position:sticky;top:0;z-index:1;border-bottom:1px solid #3c5649
+}
+.competition-group ul{list-style:none;padding:0;margin:0}
+.competition-row{
+  width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;
+  gap:8px;min-height:44px;padding:4px 11px;padding-inline-start:calc(10px + var(--level) * 13px);
+  border:0;border-bottom:1px solid #2e453b;border-radius:0;text-align:start;background:#172b24
+}
+.competition-group li:nth-child(even) .competition-row{background:#1b3028}
+.competition-row:hover,.competition-row[aria-current="true"]{box-shadow:inset 3px 0 #c9e795;color:var(--gold);background:#314834!important}
+.competition-row:focus-visible{outline-offset:-2px}
+.competition-label{overflow-wrap:anywhere;line-height:1.15}
+.competition-label strong{display:block;font-size:13px;font-weight:750}
+.competition-label small{display:block;margin-top:3px;color:var(--mut);font-size:11px;font-weight:500}
+.competition-emblem{text-align:center;font-size:16px}
+.competition-emblem .ui-icon{font-size:16px;color:#c6dda1}
+.competition-chevron{color:var(--mut);font-size:18px}
+[dir=rtl] .competition-chevron{transform:rotate(180deg)}
+.competition-empty{padding:12px}
+.competition-picker-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#20362e
+}
+.competition-picker-foot button{min-height:44px;padding:7px 11px}
+.competition-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;
+  padding:10px;background:#1a3027;border:1px solid #3c5549;border-radius:11px
+}
+.competition-toolbar>div{min-width:0;overflow-wrap:anywhere}
+.competition-toolbar button{flex:none;padding:7px 8px;min-height:44px;font-size:12px}
+#season h4{margin:0 0 6px}
+#competitionDetails>h4{margin-top:12px}
+.competition-summary{margin-bottom:10px;color:#dce7d7}
+.competition-fixture{
+  display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #385046;
+  font-size:13px;overflow-wrap:anywhere
+}
+.competition-fixture>span:first-child{flex:none;color:var(--mut);font-size:12px}
+.competition-club{
+  min-height:44px;padding:5px 0;text-align:start;font-size:12px;font-weight:700;background:transparent;
+  color:var(--txt);border:0;border-radius:0
+}
+.competition-club:hover{text-decoration:underline}
+.competition-schedule{margin:12px 0}
+.season-disclosure>summary{font-size:14px;font-weight:750}
+.season-disclosure[open]>summary{margin-bottom:10px}
