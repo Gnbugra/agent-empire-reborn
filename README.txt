@@ -209,3 +209,8 @@ v2.7.6 Oyun Denetimi
 - Kariyer açılışında ve dört oyun haftasında bir oyuncu kimlikleri, kulüp kadroları, maç istatistikleri ve haftalık mali hesap denetlenir. Ana ekrandaki Oyun denetimi bölümünden kontrolü elle de çalıştırabilirsin.
 - Aynı oyuncunun çakışan imzalı transferleri, geçersiz transfer bedelleri ve hatalı maç istatistikleri işleme alınmaz. Transfer tamamlanırken yabancı kontenjanı tekrar kontrol edilir.
 - Kasa veya takvim tutarsızlığı haftanın ilerlemesini ve kayıt yazılmasını durdurur. Haftalık mali hesap bozulursa son sağlam kayıt korunur.
+
+v2.7.7 Oyuncu Profili
+- Oyuncu profili mobilde tam ekran açılır. Bilgi, Görüşme, Konuş ve Sezon bölümleri sabit alt menüden açılır.
+- Oyuncunun mevkileri saha üzerinde, moral, güven, kondisyon ve form yan tarafta gösterilir. Kariyer ve transfer işlemleri ilgili sekmelerden kullanılabilir.
+- Sezon istatistikleri yana kaydırılabilir. Yeni sezon kapanışlarında, o tarihte temsil edilen oyuncular için kulüp, genel puan ve piyasa değeri de arşivlenir.

@@ -86,6 +86,9 @@ function careerUIAction(el){
    case "confirmClearNews":confirmClearNews();return true;
    case "clearInbox":clearInbox();return true;
    case "integrityCheck":showIntegrityReport();return true;
+   case "profileTab":selectPlayerProfileTab(el.dataset.key);return true;
+   case "profileHelp":showPlayerProfileHelp();return true;
+   case "profileReturn":if(profileSelection)showPlayer(profileSelection.id);return true;
    default:return false;
  }
 }
@@ -98,10 +101,21 @@ $("careerMenu").addEventListener("click",event=>{
 
 document.addEventListener("keydown",event=>{
  const dialog=$("modal");
- if(!dialog.classList.contains("show"))return;
- if(event.key==="Escape"){event.preventDefault();close();return}
+ if(!dialog.classList.contains("show")){
+   if((event.key==="Enter"||event.key===" ")&&event.target.matches?.('[role="button"][data-act="player"]')){
+     event.preventDefault();
+     event.target.click();
+   }
+   return;
+ }
+ if(event.key==="Escape"){
+   event.preventDefault();
+   if(profileSelection&&!dialog.classList.contains("player-profile-modal"))showPlayer(profileSelection.id);
+   else close();
+   return;
+ }
  if(event.key!=="Tab")return;
- const controls=[...$("sheet").querySelectorAll("button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary")].filter(el=>el.getClientRects().length);
+ const controls=[...$("sheet").querySelectorAll("button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex='0']")].filter(el=>el.getClientRects().length);
  const first=controls[0],last=controls.at(-1);
  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
