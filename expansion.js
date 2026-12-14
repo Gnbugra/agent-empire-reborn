@@ -663,7 +663,7 @@ function renderExpansion(){
  <div class="split">${[["home","Ev sahibi"],["draw","Beraberlik"],["away","Deplasman"]].map(([mode,label])=>`<button class="ghost" data-act="prediction" data-mode="${mode}" ${S.prediction?.at===calendarWeek()+1?"disabled":""}>${label}</button>`).join("")}</div>`:"<div class='sub'>Bu hafta tahmine açık maç yok.</div>");
 }
 function internationalPlayerCard(p){
- const row=S.nationalStats?.[p.id]||[0,0,0],history=salaryHistory(p);
+ const row=S.nationalStats?.[p.id]||[0,0,0],history=p.scouted||p.client?salaryHistory(p):"";
  return `<div class="event info"><b>Vatandaşlık</b> · ${escapePlain(p.realPlayer&&!p.nationality?"Belirtilmemiş":playerNation(p))} · ${p.pos}${alternatePosition(p)?" / "+alternatePosition(p):""}
  <div class="sub">Milli takım · ${row[0]} maç · ${row[1]} dk · ${row[2]} gol</div>
  ${p.releaseClause?`<div class="sub">Serbest kalma bedeli ${euro(p.releaseClause)}</div>`:""}
