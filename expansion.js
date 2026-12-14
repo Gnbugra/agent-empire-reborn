@@ -574,7 +574,9 @@ function savePlayerEditor(id){
  const p=WORLD_BY_ID.get(id),name=cleanEditorName($("editName").value,48),nation=$("editNation").value;
  const primary=$("editPrimary").value,secondary=$("editSecondary").value,skill=Number($("editSkill").value),pot=Number($("editPotential").value);
  if(!p||!name||!nations().includes(nation)||!EXT_POS.includes(primary)||(secondary&&(!EXT_POS.includes(secondary)||secondary===primary))||!Number.isInteger(skill)||skill<35||skill>98||!Number.isInteger(pot)||pot<skill||pot>98)return toast("Geçerli oyuncu verisi gir.");
+ const previousReference=marketReferenceValue(p);
  p.name=name;p.nationality=nation;p.pos=primary;p.secondary=secondary;p.ov=skill;p.pot=pot;p.edited=true;
+ repriceFromProfile(p,previousReference);
  mark(p);save();showPlayer(id);
 }
 async function cloudSave(mode){
