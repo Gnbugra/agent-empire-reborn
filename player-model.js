@@ -1,4 +1,6 @@
 const PLAYER_MARKET_EDITION="2026-11";
+const MARKET_BALANCE_EDITION=1;
+const CLUB_MARKET_BENCHMARKS=new Map();
 const NAME_POOLS=[
  ["Türkiye","Ahmet Ali Arda Berk Burak Can Deniz Efe Ege Emir Emre Enes Hakan İlker Kağan Kaan Kerem Mert Onur Ozan Ömer Selim Uğur Utku Yağız Yiğit Yusuf","Acar Akın Aksoy Altın Arslan Aydın Ayhan Başaran Bayrak Bilgin Çakır Çelik Demir Deniz Doğan Erdem Erdoğan Göktaş Güneş Karaca Kara Kaya Keskin Kılıç Koç Kurt Özcan Öztürk Sarı Şahin Taş Tekin Yıldırım Yılmaz Yücel"],
  ["İngiltere|İskoçya|İrlanda|Kuzey İrlanda|Galler|ABD|Kanada|Avustralya|Yeni Zelanda|Bermuda|Bahamalar|Anguilla|Cayman Adaları|Belize","Aaron Adam Aidan Callum Charlie Cian Connor Daniel Dylan Elliot Ethan Finn Harry Hugh Jack James Jamie Joel Josh Liam Luke Mason Noah Oliver Owen Ryan Sam Sean Tom Tyler Will","Adams Allen Bennett Blake Brennan Brooks Brown Campbell Clark Collins Davies Doherty Doyle Evans Flynn Foster Fraser Grant Hall Hughes Kelly King Lewis Martin Miller Morgan Murphy Murray Quinn Reid Ross Scott Shaw Smith Taylor Walker White Wilson Wright"],
@@ -75,14 +77,65 @@ function roundMarketValue(value,round=Math.round){
 function roundedTransferFee(player,fee){
  return usesUpdatedMarket(player)?roundMarketValue(fee):Math.round(fee/50000)*50000;
 }
-function estimatePlayerValue(leaguePower,{age,ov,pot,contract,pos},variance=1){
+function marketProfileFactor({age,ov,pot,pos}){
  const ageFactor=age<=22?.66+(age-16)*.048:age<=28?1:Math.max(.16,1-(age-28)*.105);
- const level=2**((leaguePower-68)/5.5);
  const ability=2**((ov-64)/11);
  const potential=1+Math.max(0,pot-ov)*Math.max(0,25-age)*.004;
- const years=.86+Math.min(5,contract)*.058;
  const position=({GK:.67,CB:.85,RB:.9,LB:.9,ST:1.12,RW:1.1,LW:1.1})[pos]||1;
- return Math.max(5000,roundMarketValue(650000*ageFactor*level*ability*potential*years*position*variance));
+ return ageFactor*ability*potential*position;
+}
+
+function estimatePlayerValue(leaguePower,player,variance=1){
+ const level=2**((leaguePower-68)/5.5);
+ const years=.86+Math.min(5,player.contract)*.058;
+ return Math.max(5000,roundMarketValue(650000*marketProfileFactor(player)*level*years*variance));
+}
+
+function openingMarketLimit(club,age){
+ if(!CLUB_MARKET_BENCHMARKS.has(club)){
+   const clubQuotes=typeof PLAYER_MARKET_SNAPSHOT==="undefined"?{}:PLAYER_MARKET_SNAPSHOT.clubs[club]||{};
+   const quotes=Object.values(clubQuotes).map(row=>row[0]).filter(value=>value>0).sort((a,b)=>a-b);
+   CLUB_MARKET_BENCHMARKS.set(club,quotes.length>=5?quotes[Math.floor(quotes.length*.75)]:null);
+ }
+ const benchmark=CLUB_MARKET_BENCHMARKS.get(club);
+ const young=age<=22;
+ if(benchmark===null)return young?12000000:25000000;
+ return Math.max(500000,Math.min(young?18000000:65000000,benchmark*(young?.7:1.6)));
+}
+
+function marketReferenceValue(player){
+ const base=WORLD_BASE_BY_ID.get(player.id);
+ const power=league=>LEAGUES.find(entry=>entry.name===league)?.power??68;
+ if(!base)return estimatePlayerValue(power(player.league),{...player,contract:3},.65);
+ const leagueFactor=player.league===base.league?1:2**((power(player.league)-power(base.league))/30);
+ return base.value*marketProfileFactor(player)/marketProfileFactor(base)*leagueFactor;
+}
+
+function repriceFromProfile(player,previousReference,fee=0){
+ const reference=marketReferenceValue(player);
+ const signal=fee>0?Math.max(-.10,Math.min(.10,(fee/Math.max(1,player.value)-1)*.25)):0;
+ if(reference!==previousReference||signal)changeMarketValue(player,reference/previousReference*(1+signal));
+}
+
+function restoreMarketBalance(){
+ if(S.marketBalance===MARKET_BALANCE_EDITION)return;
+ for(const player of WORLD){
+   if(player.retiredYear){
+     if(player.value!==0){player.value=0;mark(player)}
+     continue;
+   }
+   if(!usesUpdatedMarket(player))continue;
+   const base=WORLD_BASE_BY_ID.get(player.id);
+   if(player.uncalibratedValue&&S.mods[player.id]?.value!=null){
+     player.value*=base.value/player.uncalibratedValue;
+   }
+   const prior=player.value;
+   if(!Number.isFinite(prior)||prior<=0||prior>marketValueCeiling(player)||!Number.isInteger(prior)){
+     changeMarketValue(player,1);
+   }
+   if(prior!==player.value||player.uncalibratedValue)mark(player);
+ }
+ S.marketBalance=MARKET_BALANCE_EDITION;
 }
 
 function playerMarketDetails(player){

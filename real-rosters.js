@@ -93,7 +93,7 @@ function updateSeniorCondition(){
      minutes&&apps&&ratings/apps<59?-2:0;
    const happiness=Math.max(0,Math.min(100,p.happiness+change));
    const priorValue=p.value;
-   if(reviewMarket&&apps>=5&&usesUpdatedMarket(p)){
+   if(reviewMarket&&minutes>=45&&apps>=5&&usesUpdatedMarket(p)){
      const rating=ratings/apps;
      if(rating>=73||rating<=61)changeMarketValue(p,rating>=73?1.035:.96);
    }

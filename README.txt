@@ -214,3 +214,9 @@ v2.7.7 Oyuncu Profili
 - Oyuncu profili mobilde tam ekran açılır. Bilgi, Görüşme, Konuş ve Sezon bölümleri sabit alt menüden açılır.
 - Oyuncunun mevkileri saha üzerinde, moral, güven, kondisyon ve form yan tarafta gösterilir. Kariyer ve transfer işlemleri ilgili sekmelerden kullanılabilir.
 - Sezon istatistikleri yana kaydırılabilir. Yeni sezon kapanışlarında, o tarihte temsil edilen oyuncular için kulüp, genel puan ve piyasa değeri de arşivlenir.
+
+v2.7.8 Oyuncu Piyasası Dengesi
+- Kaynaklı başlangıç değerleri korunur. Kaynaksız başlangıç tahminlerinin üst sınırı yaşa ve yeterli fiyat kaydı varsa kulübün yayımlanmış değerlerine bağlıdır.
+- Küçük performans değişimleri avro hassasiyetinde birikir. Normal transfer tekliflerinde mevcut bonservis yuvarlaması kullanılır. Yapay zekâ oyuncuları, piyasa değerlendirme haftasında süre aldıklarında performansa göre güncellenir.
+- Yaş, mevki, yetenek ve lig güncel piyasa değerini etkiler. Bonservissiz imza kendi başına değer kaybı yaratmaz. Emekli oyuncuların güncel piyasa değeri sıfırlanır.
+- Eski kariyerlerde yeniden kalibre edilen başlangıç tahminlerine birikmiş oransal değişim aktarılır. İmzalanmış teklif tutarları, kulüp kasaları ve sezon arşivleri korunur.
